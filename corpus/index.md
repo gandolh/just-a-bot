@@ -19,6 +19,7 @@ to read on. Conventions: [CLAUDE.md](CLAUDE.md).
 
 <!-- BEGIN GENERATED CATALOG — bash corpus/lint.sh --index -->
 
+- [wiki/ai-tells.md](wiki/ai-tells.md) — What an unslop pass would change in just-a-bot's UI text, researched 2026-12-01 (brief 22, words only, nothing changed). 136 Change rows on 133 lines, 3 Owner calls, 18 Keep rows. Nearly all of it is the em dash (93 lines); no AI vocabulary. The Change rows wait in the todo for the owner's go.
 - [wiki/architecture.md](wiki/architecture.md) — How the repo and the Discord bot are put together: the three workspaces (two runtime, one docs build), the no-build tsx runtime, one-feature-dir-per-capability layout, and the commands→features→shared dependency direction.
 - [wiki/audit-fixes.md](wiki/audit-fixes.md) — What the two 2026-09-26 improvement audits found and how each finding was fixed on 2026-10-02 to 2026-10-07 — crash guard, mention default, timers, trades, atomic JSON writes, the test suite, /help from the registry, quote permissions, date checks, the container's state mounts — with the non-obvious calls and the Discord checks still owed.
 - [wiki/code-graph.md](wiki/code-graph.md) — The code-graph layer — what the benchmark measured on this Discord-only repo (impact is exact, transitive and 13.5x cheaper; explore saves only 1.6x; 9 duplicate names conflate) and therefore what it may and may not be trusted for.
