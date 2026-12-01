@@ -138,3 +138,10 @@ calls stay on the wiki page.
   todo for the owner's go.
 - Widened 2026-12-01 (owner): the other briefs now cover the look too. just-a-bot's look is Discord's, so this one stays
   on the words.
+
+## Outcome (2026-12-01)
+
+Built as written, words only. [wiki/ai-tells.md](../../wiki/ai-tells.md) holds the summary, the greps, 16 before and after
+pairs, 18 Keep rows and 3 Owner calls. [todos/unslop-the-ui.md](../../todos/unslop-the-ui.md) holds the 136 Change rows
+(on 133 lines in 36 files), each checked against the source with the controller's checker. Nine rows change a registered
+command text and need `npm run discord:register`, an owner step. No file outside `corpus/` changed. The bot was not run.
