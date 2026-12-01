@@ -33,7 +33,7 @@ test("an offer of more copies than the inventory still holds fails and changes n
   const t = startTrade(w, "A", "B", "msg", "chan");
   t.aOffer.items = ["sword", "sword"];
   confirmSide(t, "a");
-  w.chars.A!.inventory.splice(0, 1); // one sold after the offer was made
+  w.chars.A!.inventory.splice(0, 1);
   confirmSide(t, "b");
   const before = JSON.stringify(w.chars);
   assert.deepEqual(executeTrade(w, t), { ok: false, reason: "A no longer has sword." });

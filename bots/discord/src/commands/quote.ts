@@ -101,18 +101,6 @@ export const saveQuoteMenu: ContextMenuCommand = {
   },
 };
 
-/**
- * Whether a member may quote from a channel. The bot can read channels the
- * member can't, and saved quotes are posted publicly by /quote random, search
- * and by, so the *member's* access is checked before anything is fetched:
- * otherwise /quote add copies a mod-only message into a public channel.
- *
- * The channel must give them ViewChannel and ReadMessageHistory. For a thread,
- * discord.js answers with the parent's permissions, which say nothing about who
- * is in a private thread, so a private thread also needs the member in it
- * (asked of Discord, not the cache) or Manage Threads on the parent. A member
- * not in cache gets null permissions and is refused: fail closed.
- */
 export async function canQuoteFrom(channel: Channel, userId: string): Promise<boolean> {
   if (channel.isDMBased() || !channel.isTextBased()) return false;
   const perms = channel.permissionsFor(userId);
@@ -140,8 +128,6 @@ async function handleAdd(interaction: ChatInputCommandInteraction): Promise<void
 
   await interaction.deferReply({ ephemeral: true });
 
-  // One reply for "no such channel" and "can't read it", so the refusal
-  // doesn't confirm that a hidden channel exists.
   const channel = await interaction.client.channels.fetch(channelId).catch(() => null);
   if (!channel || !channel.isTextBased() || !(await canQuoteFrom(channel, interaction.user.id))) {
     await interaction.editReply("You can't quote from a channel you can't read.");
@@ -281,7 +267,6 @@ async function handleRemove(interaction: GuildCommandInteraction): Promise<void>
 }
 
 export async function handleQuoteListButton(interaction: ButtonInteraction): Promise<void> {
-  // The list is only ever posted in a server, so its buttons are too.
   if (!interaction.inGuild()) throw new Error("a quote list button was pressed outside a server");
   const parts = interaction.customId.split(":");
   const page = parseInt(parts[2], 10);

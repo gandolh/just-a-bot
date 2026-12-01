@@ -11,10 +11,8 @@ import type { Command } from "./types.ts";
 
 const TIMEOUT_MS = 90_000;
 
-/** Shared across /c4 (solo) and /c42 (PvP) — keyed by message id. */
 const matches = new Map<string, Match>();
 
-/** Bot is always Yellow in solo mode. */
 const BOT_ID = "bot";
 
 function finalize(messageId: string, match: Match): void {
@@ -22,18 +20,11 @@ function finalize(messageId: string, match: Match): void {
   matches.delete(messageId);
 }
 
-/**
- * (Re)start the forfeit clock for whoever's turn it now is. Called when the
- * board is first posted and after every move, so the 90 s is per turn, as the
- * docs say. One timer for the whole match made any game longer than 90 s in
- * total end in a forfeit, even for a player who had just moved.
- */
 function armTurnTimer(messageId: string, match: Match, message: Message): void {
   clearTimeout(match.timeoutHandle);
   match.timeoutHandle = setTimeout(() => void forfeitOnTimeout(messageId, message), TIMEOUT_MS);
 }
 
-/** The turn's time ran out: whoever's turn it is forfeits. */
 async function forfeitOnTimeout(messageId: string, message: Message): Promise<void> {
   const active = matches.get(messageId);
   if (!active || active.game.finished) return;
@@ -74,7 +65,6 @@ export async function handleConnectFourButton(interaction: ButtonInteraction): P
     return;
   }
 
-  // Solo mode: after the human moves and the game continues, let the bot reply.
   if (match.vsBot && !match.game.finished && match.game.turn === "Y") {
     const botCol = chooseMove(match.game);
     if (botCol >= 0) dropDisc(match.game, botCol);
@@ -88,10 +78,6 @@ export async function handleConnectFourButton(interaction: ButtonInteraction): P
   await interaction.update({ embeds: [embed], components });
 }
 
-/**
- * Shared setup: send the initial board, register the match, and arm a turn timer.
- * For solo mode, `redUserId` is the human and `yellowUserId` is the bot sentinel.
- */
 async function startMatch(
   interaction: ChatInputCommandInteraction,
   redUserId: string,
@@ -124,7 +110,6 @@ export const connectFour: Command = {
   data: new SlashCommandBuilder().setName("c4").setDescription("Play Connect Four against the bot"),
 
   async execute(interaction: ChatInputCommandInteraction) {
-    // Human is Red and moves first; bot is Yellow.
     await startMatch(interaction, interaction.user.id, BOT_ID, true);
   },
 };

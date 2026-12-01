@@ -4,7 +4,6 @@ interface BountyTier {
   goal: number;
   xp: number;
   coin: number;
-  // Approximate combat tier; used to weight rolls vs. player level.
   tier: number;
 }
 
@@ -50,8 +49,6 @@ export interface BountyClaim {
   target: string;
 }
 
-// Called whenever a player kills a mob. If the kill counts toward an active
-// bounty and completes it, awards XP + coins and clears the slot.
 export function onKill(char: Character, mobKind: string): BountyClaim | null {
   if (!char.bounty) return null;
   if (char.bounty.target !== mobKind) return null;

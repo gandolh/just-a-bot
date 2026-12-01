@@ -4,25 +4,11 @@ import type { AtriumSession } from "./session.ts";
 const DEFAULT_TIMEOUT_MS = 10_000;
 
 export interface AtriumInit extends Omit<RequestInit, "signal" | "body"> {
-  /** JSON-encoded and sent with a JSON content type. */
   json?: unknown;
-  /**
-   * How long to wait for atrium. For `json()` it covers the whole body; for
-   * `stream()` only the headers, so a long download is never cut off. The
-   * long-poll passes its `wait` plus a margin.
-   */
   timeoutMs?: number;
-  /** The caller's own cancellation, on top of the timeout. */
   signal?: AbortSignal;
 }
 
-/**
- * Atrium, called as the Bot account. Every request carries
- * the `atrium_session` cookie; a 401 gets one new login and one retry. A
- * renewed cookie in any response replaces the old one. Each
- * failure becomes one of the errors in `errors.ts`, so callers decide by type:
- * retry an `Unavailable`, report a `Forbidden` or `SignInFailed` and stop.
- */
 export class AtriumClient {
   private readonly fetchImpl: typeof fetch;
   private readonly config: { atriumUrl: string };
@@ -34,7 +20,6 @@ export class AtriumClient {
     this.fetchImpl = fetchImpl ?? fetch;
   }
 
-  /** A JSON response body. */
   async json<T>(path: string, init: AtriumInit = {}): Promise<T> {
     const { response, done } = await this.request(path, init);
     try {
@@ -46,7 +31,6 @@ export class AtriumClient {
     }
   }
 
-  /** The raw response, for a body to stream (a Track's file into ffmpeg). The caller reads or cancels it. */
   async stream(path: string, init: AtriumInit = {}): Promise<Response> {
     const { response, done } = await this.request(path, init);
     done();
@@ -84,8 +68,6 @@ export class AtriumClient {
       const code = ((await response.json().catch(() => ({}))) as { error?: string }).error;
       done();
       if (response.status === 401) {
-        // An expired or revoked session. One new login and one retry; a
-        // second 401 is not something another attempt fixes now.
         this.session.invalidate(cookie);
         if (attempt === 0) continue;
         throw new JukeboxUnavailable(`atrium refused the Bot account's session twice for ${path}`);

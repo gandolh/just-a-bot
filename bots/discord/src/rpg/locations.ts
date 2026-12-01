@@ -1,32 +1,20 @@
 import type { World } from "./world.ts";
 
-// A location is a named place the player can be. Travel happens place-to-place
-// via exits — there is no tile movement. Locations are derived deterministically
-// from the per-guild world seed so each server has a stable, unique map, but the
-// structure (a safe hub ringed by progressively more dangerous wilds) is fixed.
-
 export interface LocationDef {
   id: string;
   name: string;
   glyph: string;
-  // Flavour text shown when you're here.
   description: string;
-  // 0 = safe hub (plaza). Higher = more dangerous; gates which mobs appear.
   danger: number;
-  // ids of locations reachable from here.
   exits: string[];
-  // Mob kinds that can be encountered here, by slug.
   mobs: string[];
-  // Is this the shop/rest hub?
   hub: boolean;
 }
 
-// Hand-authored location TYPES. Which exist and how they connect is fixed; the
-// names are seeded per guild for variety (see buildLocations).
 interface LocationTemplate {
   id: string;
   glyph: string;
-  names: string[]; // seed picks one
+  names: string[];
   description: string;
   danger: number;
   exits: string[];
@@ -95,7 +83,6 @@ const TEMPLATES: LocationTemplate[] = [
   },
 ];
 
-// Deterministic per-seed picker so a guild always gets the same names.
 function seedHash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) {
@@ -105,7 +92,6 @@ function seedHash(s: string): number {
   return h >>> 0;
 }
 
-// Build the concrete locations for a guild, choosing seeded names.
 export function buildLocations(world: World): Record<string, LocationDef> {
   const base = seedHash(world.guildId);
   const out: Record<string, LocationDef> = {};
@@ -125,8 +111,6 @@ export function buildLocations(world: World): Record<string, LocationDef> {
   return out;
 }
 
-// Convenience: locations don't change at runtime, so callers can derive them
-// fresh from the world whenever needed.
 export function getLocation(world: World, id: string): LocationDef | null {
   return buildLocations(world)[id] ?? null;
 }

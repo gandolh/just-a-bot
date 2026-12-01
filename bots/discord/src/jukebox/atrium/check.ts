@@ -2,19 +2,6 @@ import { jukeboxConfig } from "./config.ts";
 import { AtriumClient, JukeboxForbidden } from "./client.ts";
 import { AtriumSession } from "./session.ts";
 
-/**
- * `npm run discord:jukebox-check`: prove the Bot account can
- * reach atrium, without starting the bot. It logs in, calls `GET /health`, then
- * forgets the session and calls `GET /health` again to see the client log in
- * afresh, and finally calls `GET /library`. That last one must be refused with
- * 403 `JUKEBOX_ROLE_FORBIDDEN`: atrium's allowlist (its D55) and this client
- * working together. It logs out when done.
- *
- * The session is in memory, so this shares nothing with a running bot and it
- * is safe to run beside it. It makes one login, or two at most, and a login
- * that succeeds spends none of atrium's lockout slots.
- */
-
 const config = jukeboxConfig();
 if (!config) {
   console.log(

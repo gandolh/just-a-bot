@@ -24,7 +24,6 @@ test("a cleared cookie (empty value) is not a session", () => {
   assert.equal(parseSessionCookie(["atrium_session=; Path=/atrium-api; Max-Age=0"]), undefined);
 });
 
-/** A local stand-in for atrium: /auth/login, /auth/logout and whatever route a test adds. */
 async function fakeAtrium(handle: (req: IncomingMessage, res: ServerResponse, body: string) => void) {
   const calls: string[] = [];
   const cookies: Array<string | undefined> = [];
@@ -164,7 +163,6 @@ test("the client sends the cookie, and a 401 logs in again once and retries", as
       logins += 1;
       return json(res, 200, {}, { "set-cookie": sessionCookie(`s${logins}`) });
     }
-    // The first session has expired at atrium; the second is fine.
     if (req.headers.cookie === "atrium_session=s1") return json(res, 401, { error: "unauthorized", reason: "expired" });
     json(res, 200, { status: "ok" });
   });
@@ -174,7 +172,6 @@ test("the client sends the cookie, and a 401 logs in again once and retries", as
     assert.deepEqual(await client.json("/health"), { status: "ok" });
     assert.deepEqual(atrium.calls, ["POST /auth/login", "GET /health", "POST /auth/login", "GET /health"]);
     assert.deepEqual(atrium.cookies, [undefined, "atrium_session=s1", undefined, "atrium_session=s2"]);
-    // And it stays on the new session.
     await client.json("/health");
     assert.equal(logins, 2);
   } finally {
@@ -212,9 +209,9 @@ test("a late 401 for an old cookie does not drop the newer session", async () =>
   });
   try {
     const client = new AtriumClient({ atriumUrl: atrium.url }, new AtriumSession(options(atrium.url)));
-    await client.json("/a"); // s1 -> 401 -> s2
+    await client.json("/a");
     const session = client.session;
-    session.invalidate("atrium_session=s1"); // a straggler that still holds s1
+    session.invalidate("atrium_session=s1");
     assert.equal(await session.cookie(), "atrium_session=s2");
     assert.equal(logins, 2);
   } finally {

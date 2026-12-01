@@ -4,7 +4,6 @@ import type { ConfessionEntry, ConfessionStore } from "../confessions/store.ts";
 import { submitConfession, type ConfessionStoreApi } from "./confess.ts";
 import type { GuildCommandInteraction } from "./types.ts";
 
-/** A store that takes a moment on every call, like the fsynced file it stands in for. */
 function slowStore(channelId: string | null): ConfessionStoreApi & { added: number } {
   const later = <T>(value: T) => new Promise<T>((resolve) => setTimeout(() => resolve(value), 5));
   const api = {
@@ -20,7 +19,6 @@ function slowStore(channelId: string | null): ConfessionStoreApi & { added: numb
 
 let nextUser = 1;
 
-/** A `/confess submit` from one member; `posts` counts what reached the channel. */
 function submission(userId: string, posts: string[], replies: string[]) {
   const channel = {
     isTextBased: () => true,

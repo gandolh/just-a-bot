@@ -44,7 +44,7 @@ test("dates that are not on the calendar are rejected, not rolled forward", () =
   assert.equal(parseWhen("2026-13-01"), null);
   assert.equal(parseWhen("2028-02-29")!.toISOString(), "2028-02-29T00:00:00.000Z");
   assert.equal(parseWhen("2026-12-31 23:59")!.toISOString(), "2026-12-31T23:59:00.000Z");
-  assert.equal(parseWhen("2026-02-29"), null); // not a leap year
+  assert.equal(parseWhen("2026-02-29"), null);
 });
 
 test("parseWhen tries a duration first, then an absolute date", () => {

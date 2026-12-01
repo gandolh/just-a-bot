@@ -2,7 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { AloneWatch, type Timers } from "./alone.ts";
 
-/** A clock that only moves when the test says so. */
 function fakeClock() {
   let now = 0;
   let nextId = 1;

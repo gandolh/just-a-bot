@@ -21,8 +21,6 @@ RUN npm ci --omit=dev
 
 FROM node:24.22.1-alpine AS prod
 LABEL org.opencontainers.image.title="just-a-bot"
-# The Jukebox converts each MP3 from atrium to Ogg Opus with the
-# ffmpeg binary. Nothing else in the bot needs it.
 RUN apk add --no-cache ffmpeg
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
@@ -39,19 +37,4 @@ RUN cd node_modules \
  && find . -type d -name prebuilds -exec sh -c \
       'rm -f "$1"/darwin-*.node "$1"/win32-*.node "$1"/android-*.node' _ {} \; || true
 ENV NODE_ENV=production
-# The bot's credentials are NOT baked in. `bots/discord/.env` is bind-mounted at
-# runtime from the host, the same file the deploy pushes today — a token in an
-# image layer is a token in every copy of that image.
-#
-# The bot starts as `node` with tsx's loader, the same TypeScript run as
-# `npm run discord:start` without the two npm processes and the tsx CLI in
-# front of it. On a small shared box those wrappers cost memory, and every hop
-# between `docker stop`'s SIGTERM and the bot was one more place the shutdown
-# drain could be cut off. `node` is PID 1 here (the base image's entrypoint
-# execs it), so the signal reaches the bot's own handler.
-#
-# The working directory stays /app. vps-deploy registers the slash commands
-# with `npm run discord:register` in this image, and that script lives in the
-# root package.json: run from bots/discord, npm would look in the bot
-# workspace's scripts and fail.
 CMD ["node", "--import", "tsx", "bots/discord/src/index.ts"]

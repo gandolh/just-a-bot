@@ -43,7 +43,7 @@ export async function handleDice2Button(interaction: ButtonInteraction): Promise
   const action = interaction.customId.split(":")[1];
 
   if (action === "decline") {
-    await credit(duel.challengerId, duel.bet); // refund challenger's ante
+    await credit(duel.challengerId, duel.bet);
     duels.delete(interaction.message.id);
     await interaction.update({
       content: `<@${duel.opponentId}> declined the dice duel. Ante refunded.`,
@@ -54,7 +54,6 @@ export async function handleDice2Button(interaction: ButtonInteraction): Promise
 
   if (action !== "roll") return;
 
-  // Opponent antes on accept.
   const ok = await tryDebit(duel.opponentId, duel.bet);
   if (!ok) {
     const bal = await getBalance(duel.opponentId);
@@ -73,13 +72,13 @@ export async function handleDice2Button(interaction: ButtonInteraction): Promise
 
   let result: string;
   if (a.total > b.total) {
-    await credit(duel.challengerId, pot); // winner takes both antes
+    await credit(duel.challengerId, pot);
     result = `**${duel.challengerName}** wins the pot of **${pot.toLocaleString()}**! 🎉`;
   } else if (b.total > a.total) {
     await credit(duel.opponentId, pot);
     result = `**${duel.opponentName}** wins the pot of **${pot.toLocaleString()}**! 🎉`;
   } else {
-    await credit(duel.challengerId, duel.bet); // tie — both antes refunded
+    await credit(duel.challengerId, duel.bet);
     await credit(duel.opponentId, duel.bet);
     result = `Tie at **${a.total}** — antes refunded.`;
   }
@@ -118,7 +117,6 @@ export const dice2: Command = {
       return;
     }
 
-    // Challenger antes up front; opponent antes on accept.
     const ok = await tryDebit(challengerId, bet);
     if (!ok) {
       const balance = await getBalance(challengerId);

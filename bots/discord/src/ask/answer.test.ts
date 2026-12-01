@@ -5,7 +5,6 @@ import { WicketError, type WicketClient, type WicketJob } from "../wicket/client
 
 const base: WicketJob = { id: "j1", ticket: 14, nowServing: 11, position: 3, status: "queued" };
 
-/** A Wicket that hands out `states` in order: the first from submit, the rest from get. */
 function stubWicket(states: (WicketJob | undefined | Error)[]) {
   const log: string[] = [];
   const next = () => {
@@ -27,7 +26,6 @@ function stubWicket(states: (WicketJob | undefined | Error)[]) {
   return { client, log };
 }
 
-/** A deferred interaction, recording its calls in order. */
 function interaction() {
   const calls: string[] = [];
   return {
@@ -54,7 +52,7 @@ test("the ticket line, waiting", () => {
 test("queued → running → done edits the reply in that order, once per change", async () => {
   const { done, reply, wicket } = run([
     base,
-    { ...base, position: 2 }, // same line: no edit
+    { ...base, position: 2 },
     { ...base, nowServing: 13, position: 1 },
     { ...base, nowServing: 14, position: 0, status: "running" },
     { ...base, nowServing: 14, position: 0, status: "done", result: { text: "Because.", model: "gpt-oss:120b" } },
@@ -117,7 +115,6 @@ test("an expiring interaction cancels its job, then tells the member", async () 
     () => clock,
     40_000,
   );
-  // Each long-poll takes its full wait on this clock.
   const get = wicket.client.get;
   wicket.client.get = async (id, wait) => {
     clock += wait * 1000;

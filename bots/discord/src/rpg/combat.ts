@@ -2,9 +2,6 @@ import { type Character, MOB_KINDS, type World, crier, effectiveStats, levelFor 
 import { ITEMS } from "./items.ts";
 import { type BountyClaim, onKill } from "./bounty.ts";
 
-// Encounter combat is turn-based and location-based (no tiles). Each "round" the
-// player swings at the encounter mob; if it survives, it swings back.
-
 export interface KillResult {
   xp: number;
   coins: number;
@@ -41,15 +38,11 @@ function computeHit(atk: number, def: number): { hit: boolean; crit: boolean; da
   return { hit: true, crit: d20 === 20, damage };
 }
 
-// Start an encounter against a mob kind (sets char.encounter).
 export function startEncounter(char: Character, mobKind: string): void {
   const kind = MOB_KINDS[mobKind];
   char.encounter = { mobKind, mobHp: kind?.hp ?? 1, log: [] };
 }
 
-// Resolve one combat round: the player attacks the encounter mob, then the mob
-// counter-attacks if it survives. Mutates char/encounter and may award a kill or
-// kill the player.
 export function fightRound(world: World, char: Character): RoundResult {
   const enc = char.encounter;
   if (!enc) return { playerLog: "No foe to fight." };
@@ -58,7 +51,6 @@ export function fightRound(world: World, char: Character): RoundResult {
   const name = kind?.name ?? enc.mobKind;
   const eff = effectiveStats(char);
 
-  // Player swing.
   const a = computeHit(eff.atk, kind?.def ?? 0);
   let playerLog: string;
   if (a.hit) {
@@ -74,7 +66,6 @@ export function fightRound(world: World, char: Character): RoundResult {
     return { playerLog, kill };
   }
 
-  // Mob counter.
   const c = computeHit(kind?.atk ?? 1, eff.def);
   let mobLog: string;
   if (c.hit) {
@@ -91,14 +82,11 @@ export function fightRound(world: World, char: Character): RoundResult {
   return { playerLog, mobLog };
 }
 
-// Flee an encounter. Returns true if you got away, false if the mob gets a
-// parting shot (and may down you).
 export function fleeEncounter(world: World, char: Character): { escaped: boolean; log: string; died?: boolean } {
   const enc = char.encounter;
   if (!enc) return { escaped: true, log: "There is nothing to flee." };
   const kind = MOB_KINDS[enc.mobKind];
   char.encounter = null;
-  // 70% clean getaway; otherwise a parting hit.
   if (Math.random() < 0.7) {
     return { escaped: true, log: "🏃 You slip away to safety." };
   }
@@ -127,7 +115,6 @@ function awardKill(world: World, char: Character, mobKind: string): KillResult {
   for (const entry of kind.loot) {
     if (Math.random() < entry.chance) drops.push(entry.item);
   }
-  // Loot goes straight to the bag, coins to the wallet (no tiles to walk over).
   for (const item of drops) char.inventory.push(item);
   char.coins += coins;
   char.kills++;
@@ -164,9 +151,7 @@ function handleDeath(world: World, char: Character): void {
   crier(world, `💀 ${char.glyph} **${char.name}** fell in the wild and was carried back to the plaza.`);
   char.hp = char.maxHp;
   char.encounter = null;
-  // Drop half their coins as the cost of defeat.
   const dropped = Math.floor(char.coins / 2);
   char.coins -= dropped;
-  // Wake up safe at the hub.
   char.locationId = "plaza";
 }

@@ -83,19 +83,11 @@ async function handleSetChannel(interaction: GuildCommandInteraction): Promise<v
   });
 }
 
-/** The confession store, swappable so a test needs no data directory. */
 export interface ConfessionStoreApi {
   loadStore: typeof loadStore;
   addConfession: typeof addConfession;
 }
 
-/**
- * `/confess submit`. The cooldown is taken before the first await: taken after
- * the post, as it used to be, every one of several submissions fired at once
- * (a double Enter, a script) passed the check and posted, and in an anonymous
- * channel moderators cannot tell who is flooding it. A submission that does
- * not post gives the cooldown back, so a refusal costs nothing.
- */
 export async function submitConfession(
   interaction: GuildCommandInteraction,
   store: ConfessionStoreApi = { loadStore, addConfession },
@@ -120,7 +112,6 @@ export async function submitConfession(
   }
 }
 
-/** Validate and post one confession. True once it is in the channel. */
 async function postConfession(interaction: GuildCommandInteraction, api: ConfessionStoreApi): Promise<boolean> {
   const store = await api.loadStore(interaction.guildId);
   if (!store.channelId) {
@@ -147,8 +138,6 @@ async function postConfession(interaction: GuildCommandInteraction, api: Confess
   });
 
   if (!targetChannel) {
-    // 50001 Missing Access → the bot can't see the channel (permissions).
-    // Anything else (e.g. 10003 Unknown Channel) → it's gone or renamed.
     const code = (fetchError as { code?: number } | undefined)?.code;
     const content =
       code === 50001
@@ -167,7 +156,6 @@ async function postConfession(interaction: GuildCommandInteraction, api: Confess
     return false;
   }
 
-  // Record the confession first so it gets a stable ID.
   const entry = await api.addConfession(interaction.guildId, text);
 
   const embed = new EmbedBuilder()

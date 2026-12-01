@@ -57,7 +57,6 @@ test("a Track that failed to buffer is not fetched while it stays next, and is f
   assert.deepEqual(left.forget, ["b"], "it plays now, from the live pipe");
 });
 
-/** Wait until the buffer has no download in flight. */
 async function drained(buffer: TrackBuffer): Promise<void> {
   for (let i = 0; i < 500 && buffer.size > 0; i++) await new Promise((resolve) => setTimeout(resolve, 2));
   assert.equal(buffer.size, 0, "the failed download finished");
@@ -93,6 +92,6 @@ test("a prefetch that fails is tried once across updates with the same upcoming 
     assert.deepEqual(attempts, ["b", "b", "c", "b"], "and when it comes back after leaving");
   } finally {
     await buffer.clear();
-    await rmdir(BUFFER_ROOT).catch(() => {}); // Only if empty.
+    await rmdir(BUFFER_ROOT).catch(() => {});
   }
 });

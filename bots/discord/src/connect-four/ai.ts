@@ -1,9 +1,8 @@
 import { type C4Game, type Cell, type Disc, COLS, ROWS, dropDisc, isColumnPlayable, newC4Game } from "./game.ts";
 
-const MAX_DEPTH = 6; // plies of lookahead
+const MAX_DEPTH = 6;
 const WIN_SCORE = 1_000_000;
 
-/** Deep-clone a game so the AI can explore moves without mutating the live one. */
 function cloneGame(game: C4Game): C4Game {
   const copy = newC4Game();
   copy.board = game.board.map((row) => [...row]);
@@ -14,12 +13,10 @@ function cloneGame(game: C4Game): C4Game {
   return copy;
 }
 
-/** Count windows of 4 and score them for `me` (higher = better for `me`). */
 function evaluate(board: Cell[][], me: Disc): number {
   const opp: Disc = me === "R" ? "Y" : "R";
   let score = 0;
 
-  // Center column preference — central control wins more games.
   const center = Math.floor(COLS / 2);
   for (let r = 0; r < ROWS; r++) {
     if (board[r][center] === me) score += 3;
@@ -29,11 +26,10 @@ function evaluate(board: Cell[][], me: Disc): number {
     const mine = cells.filter((c) => c === me).length;
     const theirs = cells.filter((c) => c === opp).length;
     const empty = cells.filter((c) => c === null).length;
-    if (mine > 0 && theirs > 0) return; // contested, no value
+    if (mine > 0 && theirs > 0) return;
     if (mine === 3 && empty === 1) score += 50;
     else if (mine === 2 && empty === 2) score += 10;
-    else if (theirs === 3 && empty === 1)
-      score -= 80; // block threats aggressively
+    else if (theirs === 3 && empty === 1) score -= 80;
     else if (theirs === 2 && empty === 2) score -= 8;
   };
 
@@ -58,7 +54,6 @@ function evaluate(board: Cell[][], me: Disc): number {
   return score;
 }
 
-/** Columns ordered center-out — improves alpha-beta pruning. */
 function orderedColumns(game: C4Game): number[] {
   const center = Math.floor(COLS / 2);
   const cols: number[] = [];
@@ -72,9 +67,9 @@ function orderedColumns(game: C4Game): number[] {
 
 function minimax(game: C4Game, depth: number, alpha: number, beta: number, maximizing: boolean, me: Disc): number {
   if (game.finished) {
-    if (game.winner === me) return WIN_SCORE - (MAX_DEPTH - depth); // prefer faster wins
+    if (game.winner === me) return WIN_SCORE - (MAX_DEPTH - depth);
     if (game.winner === "draw" || game.winner === null) return 0;
-    return -WIN_SCORE + (MAX_DEPTH - depth); // prefer slower losses
+    return -WIN_SCORE + (MAX_DEPTH - depth);
   }
   if (depth === 0) return evaluate(game.board, me);
 
@@ -102,10 +97,6 @@ function minimax(game: C4Game, depth: number, alpha: number, beta: number, maxim
   }
 }
 
-/**
- * Pick the best column for the side whose turn it currently is.
- * Returns a playable column index, or -1 if the board is full.
- */
 export function chooseMove(game: C4Game): number {
   const me = game.turn;
   const cols = orderedColumns(game);

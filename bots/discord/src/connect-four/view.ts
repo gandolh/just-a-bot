@@ -9,9 +9,7 @@ export interface Match {
   game: C4Game;
   redUserId: string;
   yellowUserId: string;
-  /** True when yellow is the bot AI (solo mode). */
   vsBot: boolean;
-  /** The current turn's forfeit timer. Unset until the first board is posted. */
   timeoutHandle?: ReturnType<typeof setTimeout> | undefined;
 }
 
@@ -19,7 +17,6 @@ export function userTag(id: string): string {
   return `<@${id}>`;
 }
 
-/** Display label for a side — a mention, or "🤖 Bot" when it's the AI. */
 export function sideLabel(match: Match, disc: "R" | "Y"): string {
   const id = disc === "R" ? match.redUserId : match.yellowUserId;
   if (match.vsBot && disc === "Y") return "🤖 Bot";
@@ -65,8 +62,6 @@ export function buildEmbed(match: Match, statusOverride?: string): EmbedBuilder 
     .setFooter({ text: status });
 }
 
-// Discord allows at most 5 buttons per action row, so the 7 columns are
-// split across two rows (4 + 3).
 const BUTTONS_PER_ROW = 5;
 
 export function buildColumnButtons(game: C4Game): ActionRowBuilder<ButtonBuilder>[] {

@@ -21,7 +21,6 @@ test("an answer that fits in three messages is not cut", () => {
   assert.ok(!messages.at(-1)!.endsWith(CUT_NOTE));
 });
 
-/** A failed question's interaction, recording its calls in order. */
 function failedAsk(deleteFails = false) {
   const calls: string[] = [];
   const interaction = {

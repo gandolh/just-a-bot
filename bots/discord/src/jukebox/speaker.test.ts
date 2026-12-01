@@ -8,7 +8,6 @@ import { DiscordSpeaker } from "./speaker.ts";
 const GUILD = "100000000000000001";
 const CHANNEL = "100000000000000002";
 
-/** A voice connection that never gets past Signalling, the way a channel without Connect behaves. */
 class StuckConnection extends EventEmitter {
   state: { status: VoiceConnectionStatus } = { status: VoiceConnectionStatus.Signalling };
   readonly joinConfig = { channelId: CHANNEL };

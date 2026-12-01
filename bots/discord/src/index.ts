@@ -25,11 +25,6 @@ import { discordHost } from "./jukebox/speaker.ts";
 
 const log = logger.scoped("discord");
 
-// Node's default for an unhandled rejection is to throw, which kills the
-// process and every in-memory game with it. A fire-and-forget promise anywhere
-// (`void flush(...)`, a mafia phase timer) must not be able to do that. There is
-// deliberately no `uncaughtException` handler: a genuine synchronous crash
-// should still exit and be restarted by pm2.
 process.on("unhandledRejection", (reason) => log.error("Unhandled promise rejection", reason));
 
 const client = new Client({
@@ -38,17 +33,10 @@ const client = new Client({
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
     GatewayIntentBits.DirectMessages,
-    // The Jukebox: joining voice, and seeing who is in the channel.
     GatewayIntentBits.GuildVoiceStates,
   ],
   partials: [Partials.Channel],
-  // Bounded caches: see client-cache.ts.
   ...clientCacheOptions,
-  // The default for every send that doesn't pass its own. Users only: reminder
-  // text, `/ask` prompts and RPG character names are user-supplied and posted as
-  // plain content, and without this any member could make the bot ping
-  // @everyone, @here or a role. Deliberate `<@id>` pings (reminders, birthdays,
-  // mafia, give) still work. `parse: []` would silence those too.
   allowedMentions: { parse: ["users"], repliedUser: true },
 });
 
@@ -56,20 +44,12 @@ let jukebox: JukeboxLink | null = null;
 
 client.once(Events.ClientReady, (c) => {
   log.info(`Logged in as ${c.user.tag}`);
-  // Off unless the three JUKEBOX_* variables are set. Never throws.
   jukebox = startJukeboxLink(discordHost(c));
-  // Mafia phase timers live in memory; a restart mid-game would otherwise leave
-  // that game stuck forever. Deadlines are persisted, so re-arm from them.
   rearmMafiaTimers(c).catch((err) => log.error("rearmMafiaTimers failed", err));
 });
 
-// discord.js builds the client with `captureRejections: true`, so a rejected
-// async listener is re-emitted here. With no listener, Node throws it as an
-// uncaught exception and the process exits.
 client.on(Events.Error, (err) => log.error("Client error", err));
 
-// The client has captureRejections on, which sends a rejected async listener to its error event.
-// The listeners catch their own rejections instead, and log them the way that event does.
 client.on(Events.InteractionCreate, (interaction) => {
   handleInteraction(interaction).catch((err: unknown) => log.error("Client error", err));
 });
@@ -192,7 +172,6 @@ async function handleInteraction(interaction: Interaction): Promise<void> {
   }
 }
 
-// As above, the listener catches its own rejections.
 client.on(Events.MessageCreate, (message) => {
   handleMessage(message).catch((err: unknown) => log.error("Client error", err));
 });
@@ -226,23 +205,11 @@ const reminderTimer = setInterval(() => {
   tickBirthdays(client).catch((err) => log.error("tickBirthdays failed", err));
 }, 60_000);
 
-// The RPG town crier drains pending world events more frequently so notable
-// moments are announced while they're still fresh.
 const crierTimer = setInterval(() => {
   tickCrier(client).catch((err) => log.error("tickCrier failed", err));
 }, 20_000);
 
-// Close the gateway connection promptly on exit. Without this, `tsx watch`
-// reloads (and pm2 restarts) leave the old session lingering ~40s, so Discord
-// briefly delivers each interaction to BOTH the old and new process — the loser
-// hits "Interaction has already been acknowledged" (40060). Destroying the
-// client closes the socket immediately, removing that overlap window.
 let shuttingDown = false;
-//
-// Before that, let pending writes land: the RPG's debounced moves (up to 2.5 s
-// old) and anything in flight in any store. Exiting first cut them off, mid-write
-// in the worst case. Bounded, so a stuck disk can't hold the exit forever; pm2's
-// `kill_timeout` (ecosystem.config.cjs) allows for it.
 const SHUTDOWN_FLUSH_MS = 3_000;
 const shutdown = async (signal: string) => {
   if (shuttingDown) return;
@@ -251,10 +218,7 @@ const shutdown = async (signal: string) => {
   clearInterval(reminderTimer);
   clearInterval(crierTimer);
   const flushed = Promise.all([
-    // The worlds' writes are queued synchronously when this starts, so the
-    // pending-writes drain waits for them too.
     drainStores({ "RPG worlds": flushAllWorlds, "pending writes": flushPendingWrites }),
-    // Leave voice and tell atrium, inside the same window.
     jukebox?.stop().catch((err) => log.error("Stopping the Jukebox failed", err)),
   ]);
   const timedOut = new Promise<"timeout">((resolve) => setTimeout(() => resolve("timeout"), SHUTDOWN_FLUSH_MS));

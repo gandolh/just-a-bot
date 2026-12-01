@@ -50,7 +50,6 @@ export async function handleHangmanMessage(message: Message): Promise<void> {
   }
 
   if (outcome.kind === "lost") {
-    // Reveal the full word in revealed before final render
     game.revealed = game.word.split("");
     const finalRender = renderState(game);
     await message.reply(`${finalRender}\n\n💀 Game over! The word was **${game.word}**.`).catch(() => {});

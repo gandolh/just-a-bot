@@ -1,14 +1,3 @@
-/**
- * The empty-channel rule. When nobody but bots is left in the
- * bot's voice channel, pause, and leave if still alone ten minutes later. If
- * someone comes back first, cancel the leave and stay paused: they press play.
- *
- * The decision lives in the bot because the voice events arrive here, but both
- * actions go through atrium (`control` with `pause` and `leave`), so a Player
- * keeps one writer. No discord.js in this file, so the timer can be tested
- * with a fake clock.
- */
-
 export const LEAVE_AFTER_MS = 10 * 60_000;
 
 export interface AloneActions {
@@ -39,7 +28,6 @@ export class AloneWatch {
     this.leaveAfterMs = leaveAfterMs;
   }
 
-  /** The number of people (not bots) in the bot's channel changed, or the bot is in no channel (`null`). */
   update(humans: number | null): void {
     if (humans === null) {
       this.reset();
@@ -58,7 +46,6 @@ export class AloneWatch {
     }
   }
 
-  /** Forget the countdown: someone came back, the bot left, or it is shutting down. */
   reset(): void {
     if (this.leaveTimer !== null) this.timers.clearTimeout(this.leaveTimer);
     this.leaveTimer = null;

@@ -7,12 +7,6 @@ import {
 } from "./atrium/errors.ts";
 import type { Track } from "./types.ts";
 
-/**
- * Pure helpers for `/jukebox`: autocomplete matching and reply
- * text. No discord.js here, so they are tested on their own.
- */
-
-/** The part of atrium's `Player` the replies read. */
 export interface PlayerView {
   online: boolean;
   state: "idle" | "playing" | "paused";
@@ -24,33 +18,25 @@ export interface PlayerView {
   repeat: "off" | "one" | "all";
   queue: { id: number; track: Track; addedBy: { kind: "profile" | "discord"; name: string } }[];
   upcoming: Track[];
-  /** Why playback gave up after atrium's run of failed songs; null otherwise. The next play clears it. */
   failure: string | null;
 }
 
-/** Discord's limits on autocomplete. */
 export const MAX_CHOICES = 25;
 const MAX_CHOICE_NAME = 100;
-/** How many Queue entries `/jukebox queue` lists. */
 export const QUEUE_SHOWN = 10;
-/** Discord refuses a message over 2000 characters; stay under it with room for the "…and N more" line. */
 export const REPLY_BUDGET = 1900;
-/** How long each field of a reply's song line may be. ID3 tags from classical or soundtrack albums run to hundreds. */
 const MAX_FIELD = { title: 60, artist: 40, album: 40, name: 32, failure: 200 } as const;
 
-/** Cut to `max` characters with an ellipsis. Counts code points, so an emoji is never split. */
 export function clip(text: string, max: number): string {
   const chars = [...text];
   return chars.length <= max ? text : `${chars.slice(0, max - 1).join("")}…`;
 }
 
-/** "Title · Artist", or the title alone, cut to Discord's 100 characters. */
 export function choiceLabel(track: Track): string {
   const label = track.artist ? `${track.title} · ${track.artist}` : track.title;
   return label.length <= MAX_CHOICE_NAME ? label : `${label.slice(0, MAX_CHOICE_NAME - 1)}…`;
 }
 
-/** Tracks whose title, artist or album contains the query, case-insensitive, in Playlist order. */
 export function matchTracks(tracks: readonly Track[], query: string, limit = MAX_CHOICES): Track[] {
   const needle = query.trim().toLowerCase();
   const matches = needle
@@ -59,21 +45,14 @@ export function matchTracks(tracks: readonly Track[], query: string, limit = MAX
   return matches.slice(0, limit);
 }
 
-/** Autocomplete choices: the label, and the Track id as the value. */
 export function trackChoices(tracks: readonly Track[], query: string): { name: string; value: string }[] {
   return matchTracks(tracks, query).map((track) => ({ name: choiceLabel(track), value: track.id }));
 }
 
-/**
- * The Track a `play` option names. Autocomplete sends the id; someone who
- * types and sends without picking sends their text, so fall back to the best
- * match for it.
- */
 export function resolveTrack(tracks: readonly Track[], value: string): Track | null {
   return tracks.find((t) => t.id === value) ?? matchTracks(tracks, value, 1)[0] ?? null;
 }
 
-/** `m:ss`, or `h:mm:ss` past an hour. */
 export function formatTime(totalSeconds: number | null): string {
   if (totalSeconds === null || !Number.isFinite(totalSeconds)) return "--:--";
   const s = Math.max(0, Math.floor(totalSeconds));
@@ -83,7 +62,6 @@ export function formatTime(totalSeconds: number | null): string {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
 }
 
-/** Seconds into the current Track: moved on from the bot's last report while playing. */
 export function elapsedSeconds(player: PlayerView, now: number): number {
   let ms = player.positionMs;
   if (player.state === "playing" && player.positionAt) ms += Math.max(0, now - Date.parse(player.positionAt));
@@ -111,10 +89,6 @@ export function nowPlayingText(player: PlayerView, now: number): string {
   return `${trackLine(player.track)}\n\`${time}\`${paused}`;
 }
 
-/**
- * What is playing and the first `QUEUE_SHOWN` Queue entries. Lines stop
- * before the reply would pass `REPLY_BUDGET`, and the rest are counted.
- */
 export function queueText(player: PlayerView, now: number): string {
   const lines = [`Now: ${nowPlayingText(player, now).replace("\n", " ")}`];
   if (player.queue.length === 0) {
@@ -142,7 +116,6 @@ export function repeatText(mode: "off" | "one" | "all"): string {
   return mode === "off" ? "Repeat is off." : `Repeating ${REPEAT_TEXT[mode]}.`;
 }
 
-/** What to tell the person when a `/jukebox` call fails. Always sent ephemerally. */
 export function errorReply(err: unknown): string {
   if (err instanceof JukeboxNotConfigured) return "The Jukebox isn't set up on this bot.";
   if (err instanceof JukeboxSignInFailed || err instanceof JukeboxForbidden) {

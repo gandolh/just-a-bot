@@ -2,7 +2,6 @@ import type { Character, World } from "./world.ts";
 import type { LocationDef } from "./locations.ts";
 import { startEncounter } from "./combat.ts";
 
-// The outcome of pressing Explore at a location.
 export type ExploreResult =
   | { kind: "combat"; mobKind: string; text: string }
   | { kind: "loot"; item: string; text: string }
@@ -20,10 +19,7 @@ function pick<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-// Roll an explore event for the player's current location. Combat is the most
-// likely outcome in dangerous places; the hub (no mobs) only yields flavour.
 export function rollExplore(world: World, char: Character, loc: LocationDef): ExploreResult {
-  // Safe hub or a location with no mobs: only minor finds.
   if (loc.mobs.length === 0) {
     if (Math.random() < 0.2) {
       const amount = 1 + Math.floor(Math.random() * 4);
@@ -34,7 +30,6 @@ export function rollExplore(world: World, char: Character, loc: LocationDef): Ex
   }
 
   const r = Math.random();
-  // 65% combat, 12% loot, 10% coins, 13% flavour.
   if (r < 0.65) {
     const mobKind = pick(loc.mobs);
     startEncounter(char, mobKind);
@@ -56,8 +51,6 @@ export function rollExplore(world: World, char: Character, loc: LocationDef): Ex
   return { kind: "flavor", text: pick(FLAVOR) };
 }
 
-// A travel-encounter roll: chance scales with the destination's danger. Returns
-// a mob kind to fight, or null for a safe trip.
 export function rollTravelEncounter(dest: LocationDef): string | null {
   if (dest.mobs.length === 0) return null;
   const chance = Math.min(0.5, 0.12 * dest.danger);

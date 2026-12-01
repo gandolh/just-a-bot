@@ -28,8 +28,6 @@ export interface SellResult {
   gained?: number;
 }
 
-// Equipping takes an item out of the bag, so a worn item is never in
-// `inventory` and can't be sold here; a spare copy in the bag can.
 export function sellItem(char: Character, slug: string): SellResult {
   const item = getItem(slug);
   if (!item) return { ok: false, reason: `Unknown item **${slug}**.` };

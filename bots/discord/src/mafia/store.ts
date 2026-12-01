@@ -117,8 +117,6 @@ export async function updateGame(
   return game;
 }
 
-/** Every game on disk that still exists (a cancelled game is stored as `null`).
- * For re-arming timers at boot. */
 export async function listPersistedGames(): Promise<MafiaGame[]> {
   let files: string[];
   try {

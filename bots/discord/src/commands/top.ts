@@ -42,8 +42,6 @@ export const top: Command = {
       return;
     }
 
-    // Resolve Discord display names for users still in the guild. Fetch the guild
-    // on demand rather than relying on it being in the cache.
     const ids = entries.map((e) => e.userId);
     const guild = await interaction.client.guilds.fetch(interaction.guildId).catch(() => null);
     const members = (await guild?.members.fetch({ user: ids }).catch(() => null)) ?? null;

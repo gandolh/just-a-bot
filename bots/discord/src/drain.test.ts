@@ -33,7 +33,7 @@ test("a world whose write fails stays dirty, and the other stores still land", a
   });
   try {
     failing = false;
-    await getOrCreateWorld(guild); // Creating a world writes it once.
+    await getOrCreateWorld(guild);
     written.length = 0;
     failing = true;
 
@@ -45,7 +45,6 @@ test("a world whose write fails stays dirty, and the other stores still land", a
     assert.deepEqual(failed, ["RPG worlds"]);
     assert.equal(await readFile(wallet, "utf8"), '{"coins":5}', "another store's write landed");
 
-    // Still dirty: the next flush writes it.
     failing = false;
     await flushAllWorlds();
     assert.equal(written.length, 1);

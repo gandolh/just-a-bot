@@ -7,7 +7,6 @@ export interface FallbackQuestion {
 }
 
 export const fallbackQuestions: FallbackQuestion[] = [
-  // Science
   {
     question: "What is the chemical symbol for gold?",
     correct: "Au",
@@ -78,7 +77,6 @@ export const fallbackQuestions: FallbackQuestion[] = [
     category: "Science",
     difficulty: "easy",
   },
-  // History
   {
     question: "In what year did World War II end?",
     correct: "1945",
@@ -135,7 +133,6 @@ export const fallbackQuestions: FallbackQuestion[] = [
     category: "History",
     difficulty: "medium",
   },
-  // Geography
   {
     question: "What is the capital of Australia?",
     correct: "Canberra",
@@ -178,7 +175,6 @@ export const fallbackQuestions: FallbackQuestion[] = [
     category: "Geography",
     difficulty: "easy",
   },
-  // Entertainment
   {
     question: "In the Harry Potter series, what house is Harry sorted into?",
     correct: "Gryffindor",
@@ -214,7 +210,6 @@ export const fallbackQuestions: FallbackQuestion[] = [
     category: "Entertainment",
     difficulty: "easy",
   },
-  // General Knowledge
   {
     question: "How many sides does a hexagon have?",
     correct: "6",
@@ -285,7 +280,6 @@ export const fallbackQuestions: FallbackQuestion[] = [
     category: "General Knowledge",
     difficulty: "medium",
   },
-  // Sports
   {
     question: "How many players are on a standard soccer team?",
     correct: "11",
@@ -321,7 +315,6 @@ export const fallbackQuestions: FallbackQuestion[] = [
     category: "Sports",
     difficulty: "easy",
   },
-  // Food & Drink
   {
     question: "What is the main ingredient in guacamole?",
     correct: "Avocado",

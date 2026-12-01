@@ -87,7 +87,7 @@ test("closed trades go, open ones stay a day, and an expired duel stays a day fo
   const done = startTrade(w, "A", "C", "m", "c");
   done.state = "completed";
   const legacy = startTrade(w, "B", "C", "m", "c");
-  delete legacy.createdAt; // Saved before trades had one.
+  delete legacy.createdAt;
   const expired = startDuel(w, "A", "B", "m", "c");
   expired.expiresAt = new Date(now - 1).toISOString();
 
@@ -95,7 +95,6 @@ test("closed trades go, open ones stay a day, and an expired duel stays a day fo
   assert.deepEqual(Object.keys(w.trades).sort(), [open.id, legacy.id].sort());
   assert.ok(w.duels[expired.id]);
 
-  // The records were stamped from the real clock after `now`, so a day past them is a day past this.
   pruneDuelsAndTrades(w, Date.now() + SOCIAL_RECORD_TTL_MS + 1);
   assert.deepEqual(Object.keys(w.trades), []);
   assert.deepEqual(Object.keys(w.duels), []);

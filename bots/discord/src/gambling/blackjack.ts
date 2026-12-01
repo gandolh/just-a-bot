@@ -20,7 +20,6 @@ export function freshDeck(): Card[] {
   return deck;
 }
 
-/** Takes the top card. No hand draws past a 52-card deck, so an empty deck is a bug, not a game state. */
 export function draw(deck: Card[]): Card {
   const card = deck.pop();
   if (!card) throw new Error("drew from an empty deck");
@@ -154,11 +153,6 @@ export function hit(game: Game): number {
   return handValue(game.player).total;
 }
 
-/**
- * Resolve a single player's hand against a finished dealer hand and pay out.
- * Used by the multi-player table where one shared dealer is settled against
- * each seat independently. Returns the result label for that seat.
- */
 export async function settleHand(
   userId: string,
   stake: number,

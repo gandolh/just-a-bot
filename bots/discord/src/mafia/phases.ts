@@ -8,26 +8,10 @@ import { postToThread, sendNightActionDms } from "./dm.ts";
 const DAY_MS = 5 * 60_000;
 const NIGHT_MS = 2 * 60_000;
 
-// Track active deadline timers so they can be cancelled. All three are keyed by
-// guild, and arming one always clears the previous handle first: an overwritten
-// handle is a timer nobody can cancel, which later fires into the wrong phase.
 const dayTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const nightTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const lobbyTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
-/**
- * Phase resolutions in flight, as `${guildId}:day` / `${guildId}:night`.
- *
- * The phase only changes inside `startNight`/`startDay`, several awaits after a
- * resolution begins, and `loadGame` hands every caller the same cached object.
- * So two votes that both reach the majority, or a double-clicked night action,
- * used to resolve the same phase twice: a second "no majority" post, a second
- * round of night DMs, a skipped day number, an orphaned timer. The claim is
- * taken synchronously after the phase check, before any await, which makes the
- * check-and-claim atomic. It lives in memory because the cached game does too:
- * a restart clears both. Day and night are claimed separately so a night that
- * completes while `resolveDay` is still sending night DMs is not dropped.
- */
 const resolving = new Set<string>();
 
 function armDayTimer(client: Client, guildId: string, ms: number): void {
@@ -52,8 +36,6 @@ function armNightTimer(client: Client, guildId: string, ms: number): void {
   );
 }
 
-/** Arm (or re-arm) a lobby's expiry. `fire` must check it still has the same
- * game — see `lobbyExpire` in `commands/mafia.ts`. */
 export function armLobbyTimer(guildId: string, ms: number, fire: () => void): void {
   clearTimer(lobbyTimers, guildId);
   lobbyTimers.set(
@@ -116,11 +98,10 @@ async function resolveClaimedDay(client: Client, guildId: string, game: MafiaGam
     }
   }
 
-  // No majority: pick the player with most votes; ties → no elimination
   if (!eliminated && tally.size > 0) {
     const sorted = Array.from(tally.entries()).sort((a, b) => b[1] - a[1]);
     if (sorted.length >= 2 && sorted[0][1] === sorted[1][1]) {
-      eliminated = null; // tied, no one eliminated
+      eliminated = null;
     } else {
       const p = game.players[sorted[0][0]];
       if (p && p.alive) eliminated = p;
@@ -128,7 +109,6 @@ async function resolveClaimedDay(client: Client, guildId: string, game: MafiaGam
   }
 
   if (eliminated) {
-    // A const, so the callback below sees the narrowed player.
     const out = eliminated;
     await updateGame(guildId, (g) => {
       g.players[out.userId].alive = false;
@@ -199,7 +179,6 @@ async function resolveClaimedNight(client: Client, guildId: string, game: MafiaG
   }
 
   if (killed) {
-    // A const, so the callback below sees the narrowed player.
     const victim = killed;
     await updateGame(guildId, (g) => {
       g.players[victim.userId].alive = false;
@@ -240,12 +219,6 @@ export function cancelTimers(guildId: string): void {
   clearTimer(lobbyTimers, guildId);
 }
 
-/**
- * Re-arm every persisted game's timer at boot. Timers live in process memory,
- * so after a deploy or crash a game mid-day never ended and `/mafia start` kept
- * answering "already running". The deadlines are persisted; a deadline that
- * passed while the bot was down resolves now.
- */
 export async function rearmMafiaTimers(client: Client): Promise<void> {
   const remaining = (iso: string | null, fallback: number) =>
     iso === null ? fallback : Math.max(0, new Date(iso).getTime() - Date.now());

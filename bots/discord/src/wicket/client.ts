@@ -1,9 +1,3 @@
-/**
- * Wicket, the estate's one queue for LLM calls: it holds the Ollama Cloud key,
- * runs one call at a time and gives every call a ticket. The bot never talks
- * to Ollama itself. No env here, so the client is tested against a stub.
- */
-
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
   content: string;
@@ -11,39 +5,26 @@ export interface ChatMessage {
 
 export type JobStatus = "queued" | "running" | "done" | "failed" | "cancelled";
 
-/** A job as Wicket reports it. `position` 1 runs next; 0 once it runs. */
 export interface WicketJob {
   id: string;
   ticket: number;
   nowServing: number;
   position: number;
   status: JobStatus;
-  /** On `done` only. */
   result?: { text: string; model: string };
-  /** On `failed`, why; on `cancelled`, who or what cancelled it. Never the prompt. */
   error?: string;
 }
 
-/** A refusal or an unreachable Wicket, with the reason a member can read. */
 export class WicketError extends Error {}
 
 export interface WicketClient {
-  /** Join the queue. Only `messages` goes in the body: Wicket answers 400 to any other field. */
   submit(messages: ChatMessage[]): Promise<WicketJob>;
-  /**
-   * The job now, or after up to `waitSeconds` (at most 25) as soon as it
-   * changes. `undefined` when Wicket no longer knows it: it restarted, or the
-   * answer was older than 10 minutes. Either way the job is gone.
-   */
   get(id: string, waitSeconds: number): Promise<WicketJob | undefined>;
-  /** Cancel the bot's own job. A finished job stays as it was. */
   cancel(id: string): Promise<void>;
 }
 
-/** Longest `?wait=` Wicket honours. */
 export const MAX_WAIT_SECONDS = 25;
 
-/** Slack on top of a long-poll before the request counts as hung. */
 const REQUEST_SLACK_MS = 15_000;
 
 export function wicketClient({

@@ -1,6 +1,5 @@
 import type { HangmanGame } from "./game.ts";
 
-// 7 frames: 0 wrong → 6 wrong
 const GALLOWS = [
   ["    ┌───┐", "    │    ", "    │    ", "    │    ", "    │    ", "    └────"],
   ["    ┌───┐", "    │   O", "    │    ", "    │    ", "    │    ", "    └────"],

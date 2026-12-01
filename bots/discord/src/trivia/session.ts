@@ -12,8 +12,6 @@ export interface TriviaSession {
   startedAt: number;
   expiresAt: number;
   winner: string | null;
-  // Stored so the expiry timer can edit the original reply.
-  // Interaction tokens last 15 minutes; the 20-second timer is well within that window.
   interaction: ChatInputCommandInteraction;
 }
 

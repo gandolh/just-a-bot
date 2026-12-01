@@ -3,13 +3,12 @@ import { fallbackQuestions } from "./fallback.ts";
 
 export interface TriviaQuestion {
   question: string;
-  options: string[]; // length 4, shuffled
+  options: string[];
   correctIdx: number;
   category: string;
   difficulty: "easy" | "medium" | "hard";
 }
 
-// Mapping from slash-option values to OpenTDB category IDs
 export const CATEGORIES: Record<string, { label: string; id: number }> = {
   general: { label: "General Knowledge", id: 9 },
   books: { label: "Books", id: 10 },
@@ -81,9 +80,6 @@ export async function fetchQuestion(category?: string, difficulty?: string): Pro
     if (category && CATEGORIES[category]) params.set("category", String(CATEGORIES[category].id));
     if (difficulty) params.set("difficulty", difficulty);
 
-    // A hung request never reaches the catch below, and the deferred reply would
-    // sit on "thinking…" until Discord's 15-minute window closed. Aborting after
-    // 5 s rejects into the catch, which serves a fallback question.
     const res = await fetch(`https://opentdb.com/api.php?${params.toString()}`, {
       signal: AbortSignal.timeout(5_000),
     });

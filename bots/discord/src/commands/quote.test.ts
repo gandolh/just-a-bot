@@ -6,7 +6,6 @@ import { canQuoteFrom } from "./quote.ts";
 const READ = [PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.ReadMessageHistory];
 const MEMBER = "100000000000000009";
 
-/** A stand-in channel: its type, the member's permissions (the parent's, for a thread), and a thread's members. */
 function channel(type: ChannelType, perms: bigint[] | null, threadMembers: string[] = []) {
   let memberFetches = 0;
   const fake = {

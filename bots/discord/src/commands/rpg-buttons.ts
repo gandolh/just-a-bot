@@ -60,15 +60,12 @@ export async function handleRpgButton(
   }
 }
 
-// ── Character creation (start → modal → controller) ──────────────────────────
-
 async function handleCreate(
   interaction: ButtonInteraction | StringSelectMenuInteraction | ModalSubmitInteraction,
   parts: string[],
 ): Promise<void> {
   const action = parts[2];
 
-  // Step 1: the "Create character" button opens a modal.
   if (action === "open" && interaction.isButton()) {
     const modal = new ModalBuilder().setCustomId("rpg:create:submit").setTitle("Create your character");
 
@@ -96,7 +93,6 @@ async function handleCreate(
     return;
   }
 
-  // Step 2: modal submit creates the character and opens the controller.
   if (action === "submit" && interaction.isModalSubmit()) {
     if (!interaction.inGuild()) {
       await interaction.reply({ content: "Use this in a server.", ephemeral: true });
@@ -111,12 +107,10 @@ async function handleCreate(
     const world = await updateWorld(
       guildId,
       (w) => {
-        // Guard against double-submit / a character created in a race.
         if (w.chars[userId]) {
           w.chars[userId].away = false;
           return;
         }
-        // The name is cleaned of mention syntax; an empty one falls back to the Discord username.
         w.chars[userId] = makeCharacter(w, userId, rawName, glyph, interaction.user.username);
       },
       { urgent: true },
@@ -131,8 +125,6 @@ async function handleCreate(
     return;
   }
 }
-
-// ── Controller (button-driven movement / combat) ────────────────────────────
 
 async function handleControllerButton(
   interaction: ButtonInteraction | StringSelectMenuInteraction,
@@ -163,8 +155,6 @@ async function handleControllerButton(
     return;
   }
 
-  // Duel / trade from the Nearby screen: posts a public proposal in the channel,
-  // then refreshes the (ephemeral) controller back to the Nearby screen.
   if (action === "duel" || action === "trade") {
     await handleSocialInitiation(interaction as ButtonInteraction, action, parts[3], guildId, userId);
     return;
@@ -184,11 +174,6 @@ async function handleControllerButton(
       }
       char.away = false;
 
-      // Mid-fight, only the combat actions run. Players often have an older
-      // controller still open, and without this its Rest healed for free, Explore
-      // swapped a losing fight for a fresh mob, and Travel walked out of it. The
-      // `screen` action is blocked too: it would otherwise override the combat
-      // screen.
       if (char.encounter) {
         screen = "combat";
         if (action !== "fight" && action !== "flee" && action !== "combatpotion") {
@@ -202,7 +187,6 @@ async function handleControllerButton(
           screen = (parts[3] as Screen) ?? "location";
           break;
 
-        // ── Location actions ──
         case "explore": {
           const loc = getLocation(w, char.locationId);
           if (!loc) break;
@@ -227,7 +211,6 @@ async function handleControllerButton(
             break;
           }
           char.locationId = destId;
-          // Travel risk: a wandering foe may intercept.
           const ambush = rollTravelEncounter(dest);
           if (ambush) {
             startEncounter(char, ambush);
@@ -239,7 +222,6 @@ async function handleControllerButton(
           break;
         }
 
-        // ── Combat actions ──
         case "fight": {
           if (!char.encounter) {
             screen = "location";
@@ -274,7 +256,6 @@ async function handleControllerButton(
           break;
         }
 
-        // ── Bag ──
         case "bagsel": {
           screen = "bag";
           banner = applyBagSelection(char, interaction.isStringSelectMenu() ? interaction.values[0] : "").banner;
@@ -285,7 +266,6 @@ async function handleControllerButton(
           banner = doUnequip(char, parts[3] as "weapon" | "armor").banner;
           break;
 
-        // ── Town ──
         case "buysel":
           screen = "town";
           banner = doBuy(char, interaction.isStringSelectMenu() ? interaction.values[0] : "").banner;
@@ -295,7 +275,6 @@ async function handleControllerButton(
           banner = doSell(char, interaction.isStringSelectMenu() ? interaction.values[0] : "").banner;
           break;
 
-        // ── Sheet ──
         case "bounty":
           screen = "sheet";
           banner = doRerollBounty(char).banner;
@@ -322,8 +301,6 @@ async function handleControllerButton(
   });
 }
 
-// Initiate a duel or trade against a nearby player from the Nearby screen.
-// Posts a public proposal in the channel and refreshes the ephemeral controller.
 async function handleSocialInitiation(
   interaction: ButtonInteraction,
   kind: "duel" | "trade",
@@ -331,7 +308,6 @@ async function handleSocialInitiation(
   guildId: string,
   userId: string,
 ): Promise<void> {
-  // Taken before the first await, so a burst of presses posts once.
   const slot = claimProposalSlot(`${guildId}:${userId}`);
   if (!slot.ok) {
     await interaction.reply({ content: `Wait ${slot.waitSeconds} s before proposing again.`, ephemeral: true });
@@ -341,7 +317,6 @@ async function handleSocialInitiation(
   const self = world.chars[userId];
   const target = world.chars[targetId];
 
-  // Re-validate proximity at click time — the target may have wandered off.
   const refreshNearby = async (banner: string): Promise<void> => {
     const w = await getOrCreateWorld(guildId);
     const c = w.chars[userId];
@@ -371,8 +346,6 @@ async function handleSocialInitiation(
     return;
   }
 
-  // Acknowledge on the controller first, then post the public proposal so the
-  // target (and onlookers) can see and respond to it in the channel.
   await refreshNearby(
     kind === "duel"
       ? `⚔️ Challenge sent to ${target.glyph} ${target.name} — see the channel.`
@@ -394,9 +367,6 @@ async function postDuelProposal(
   challenger: Character,
   defender: Character,
 ): Promise<void> {
-  // Names are cleaned, but game text pings nobody by accident: the defender is
-  // the one user named for a ping. The mention is in the first post, because
-  // Discord does not notify for a mention added by an edit.
   const content = `⚔️ ${challenger.glyph} **${challenger.name}** challenges ${defender.glyph} **${defender.name}** to a duel!\n<@${defenderId}> — do you accept? (expires in 60s)`;
   const allowedMentions = { users: [defenderId] };
   const sent = await interaction.followUp({ content, ephemeral: false, allowedMentions });
@@ -469,8 +439,6 @@ async function postTradeProposal(
   await sent.edit({ embeds: [embed], components: rows });
 }
 
-// ── Duel ────────────────────────────────────────────────────────────────────
-
 async function handleDuelButton(interaction: ButtonInteraction, parts: string[]): Promise<void> {
   const action = parts[2];
   const duelId = parts[3];
@@ -512,10 +480,8 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
       return;
     }
 
-    // Defer the update so we can edit repeatedly as the fight plays out.
     await interaction.deferUpdate();
 
-    // Run the duel swing-by-swing, editing the message between swings.
     const worldWithChars = worldBefore;
     const duelData = worldWithChars.duels[duelId];
     if (!duelData) return;
@@ -535,7 +501,6 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
       components: [],
     });
 
-    // Run the combat and collect the log. The mutation happens inside updateWorld.
     let result: DuelRunResult | null = null;
     await updateWorld(guildId, (w) => {
       result = runDuel(w, duelId);
@@ -553,7 +518,6 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
     const winnerName = winnerId === charA.userId ? challengerName : defenderName;
     const loserName = winnerId === charA.userId ? defenderName : challengerName;
 
-    // Show the log incrementally with small pauses.
     for (let i = 0; i < duelLog.length; i++) {
       await sleep(1500);
       await interaction.editReply({
@@ -600,8 +564,6 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
   }
 }
 
-// ── Trade ────────────────────────────────────────────────────────────────────
-
 function buildTradeEmbed(trade: Trade): EmbedBuilder {
   const aOffer = `Coins: ${trade.aOffer.coins}\nItems: ${trade.aOffer.items.length ? trade.aOffer.items.join(", ") : "—"}`;
   const bOffer = `Coins: ${trade.bOffer.coins}\nItems: ${trade.bOffer.items.length ? trade.bOffer.items.join(", ") : "—"}`;
@@ -625,7 +587,6 @@ function buildTradeComponents(
 ): ActionRowBuilder<ButtonBuilder | StringSelectMenuBuilder>[] {
   const rows: ActionRowBuilder<ButtonBuilder | StringSelectMenuBuilder>[] = [];
 
-  // Side A item select (only if A has inventory).
   if (aItems.length > 0) {
     const options = [...new Set(aItems)].slice(0, 25).map((item) => ({
       label: item,
@@ -644,7 +605,6 @@ function buildTradeComponents(
     );
   }
 
-  // Side B item select.
   if (bItems.length > 0) {
     const options = [...new Set(bItems)].slice(0, 25).map((item) => ({
       label: item,
@@ -663,7 +623,6 @@ function buildTradeComponents(
     );
   }
 
-  // Coin adjustment buttons for both sides, plus confirm/cancel.
   rows.push(
     new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder()
@@ -864,7 +823,6 @@ async function handleTradeSelect(interaction: StringSelectMenuInteraction, parts
       return;
     }
 
-    // Validate that selected items are actually owned.
     const inventory = [...char.inventory];
     for (const item of selectedItems) {
       const idx = inventory.indexOf(item);

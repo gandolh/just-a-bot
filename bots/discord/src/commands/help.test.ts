@@ -1,8 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-// `commands/index.ts` pulls in `ask.ts`, which validates the bot's env at
-// import time. Dummy values are enough: nothing here talks to Discord.
 process.env.DISCORD_TOKEN ??= "test-token";
 process.env.CLIENT_ID ??= "1";
 process.env.GUILD_ID ??= "1";

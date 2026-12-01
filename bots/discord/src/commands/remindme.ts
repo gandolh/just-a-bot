@@ -14,8 +14,6 @@ const data = new SlashCommandBuilder()
         o.setName("when").setDescription("e.g. 30m, 2h, 3d, tomorrow 9am, 2026-06-01 15:00").setRequired(true),
       )
       .addStringOption((o) =>
-        // 1000 keeps the delivered "<@id> reminder: …" well under Discord's
-        // 2000-character message limit.
         o.setName("text").setDescription("What to remind you about").setRequired(true).setMaxLength(1000),
       ),
   )
@@ -83,9 +81,6 @@ async function handleList(interaction: GuildCommandInteraction): Promise<void> {
     await interaction.reply({ content: "You have no pending reminders.", ephemeral: true });
     return;
   }
-  // Discord rejects a message over 2000 characters, and a failed list hides the
-  // IDs a user needs to cancel anything. So each text is clipped and the list
-  // stops before the limit, saying how many it left out.
   const lines: string[] = [];
   let length = 0;
   for (const r of reminders) {
@@ -100,9 +95,7 @@ async function handleList(interaction: GuildCommandInteraction): Promise<void> {
   await interaction.reply({ content: lines.join("\n"), ephemeral: true });
 }
 
-/** Characters of each reminder's text shown in `/remindme list`. */
 const LIST_TEXT_MAX = 80;
-/** Room for the list lines, leaving margin under Discord's 2000 for "…and N more". */
 const LIST_BUDGET = 1900;
 
 async function handleCancel(interaction: ChatInputCommandInteraction): Promise<void> {

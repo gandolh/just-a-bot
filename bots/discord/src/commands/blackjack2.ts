@@ -24,7 +24,7 @@ interface Seat {
   name: string;
   hand: Card[];
   doubled: boolean;
-  done: boolean; // stood or busted
+  done: boolean;
 }
 
 interface Table {
@@ -32,12 +32,12 @@ interface Table {
   deck: Card[];
   dealer: Card[];
   seats: Seat[];
-  turn: number; // index into seats whose turn it is
-  started: boolean; // both players accepted
+  turn: number;
+  started: boolean;
   finished: boolean;
-  challengerId: string; // user who issued the command
-  opponentId: string; // user who was challenged
-  results?: string; // final settlement summary
+  challengerId: string;
+  opponentId: string;
+  results?: string;
 }
 
 const tables = new Map<string, Table>();
@@ -108,14 +108,12 @@ function view(table: Table): { content: string; components: ActionRowBuilder<But
   return { content: lines.join("\n"), components: rows(table) };
 }
 
-/** Advance past any seats that are already done; settle the table if all are. */
 async function advanceOrFinish(table: Table): Promise<void> {
   while (table.turn < table.seats.length && table.seats[table.turn].done) {
     table.turn++;
   }
   if (table.turn < table.seats.length) return;
 
-  // All players have acted — dealer plays once and we settle each seat.
   dealerPlay({
     userId: "",
     bet: table.bet,
@@ -146,14 +144,13 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
 
   const action = interaction.customId.split(":")[1];
 
-  // --- Lobby phase ---
   if (!table.started) {
     if (interaction.user.id !== table.opponentId) {
       await interaction.reply({ content: "This invite is for someone else.", ephemeral: true });
       return;
     }
     if (action === "decline") {
-      await credit(table.challengerId, table.bet); // refund challenger's ante
+      await credit(table.challengerId, table.bet);
       tables.delete(interaction.message.id);
       await interaction.update({
         content: `<@${table.opponentId}> declined the challenge. Ante refunded.`,
@@ -171,14 +168,12 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
         });
         return;
       }
-      // Deal the table.
       table.seats[0].hand = [draw(table.deck), draw(table.deck)];
       table.seats[1].hand = [draw(table.deck), draw(table.deck)];
       table.dealer = [draw(table.deck), draw(table.deck)];
       table.started = true;
       table.turn = 0;
 
-      // Auto-skip any player dealt a natural blackjack.
       for (const s of table.seats) if (isBlackjack(s.hand)) s.done = true;
       await advanceOrFinish(table);
 
@@ -190,7 +185,6 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
     return;
   }
 
-  // --- Play phase ---
   if (table.finished) {
     await interaction.reply({ content: "This game is already finished.", ephemeral: true });
     return;
@@ -204,7 +198,7 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
 
   if (action === "hit") {
     seat.hand.push(draw(table.deck));
-    if (handValue(seat.hand).total >= 21) seat.done = true; // bust or 21 ends the turn
+    if (handValue(seat.hand).total >= 21) seat.done = true;
   } else if (action === "stand") {
     seat.done = true;
   } else if (action === "double") {
@@ -222,7 +216,7 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
     }
     seat.doubled = true;
     seat.hand.push(draw(table.deck));
-    seat.done = true; // double = exactly one card, then stand
+    seat.done = true;
   } else {
     return;
   }
@@ -256,7 +250,6 @@ export const blackjack2: Command = {
       return;
     }
 
-    // Challenger antes up front; opponent antes on accept.
     const ok = await tryDebit(challengerId, bet);
     if (!ok) {
       const bal = await getBalance(challengerId);

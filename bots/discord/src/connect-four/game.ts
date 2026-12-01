@@ -24,10 +24,10 @@ export function newC4Game(): C4Game {
 
 function checkWinner(board: Cell[][]): { winner: Disc; cells: Array<[number, number]> } | null {
   const directions: Array<[number, number]> = [
-    [0, 1], // horizontal
-    [1, 0], // vertical
-    [1, 1], // diagonal down-right
-    [1, -1], // diagonal down-left
+    [0, 1],
+    [1, 0],
+    [1, 1],
+    [1, -1],
   ];
 
   for (let r = 0; r < ROWS; r++) {
@@ -50,7 +50,6 @@ function checkWinner(board: Cell[][]): { winner: Disc; cells: Array<[number, num
   return null;
 }
 
-/** Drops a disc into the given column. Returns false if the column is full or game is over. */
 export function dropDisc(game: C4Game, col: number): boolean {
   if (game.finished) return false;
   if (col < 0 || col >= COLS) return false;
@@ -80,7 +79,6 @@ export function dropDisc(game: C4Game, col: number): boolean {
   return true;
 }
 
-/** Returns whether the given column still has room. */
 export function isColumnPlayable(game: C4Game, col: number): boolean {
   return game.board[0][col] === null;
 }

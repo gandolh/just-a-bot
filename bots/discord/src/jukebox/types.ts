@@ -1,9 +1,3 @@
-/**
- * Atrium's Jukebox contract, as the bot uses it. Restated from atrium's
- * `packages/shared/src/jukebox.ts`; the two repos share no package,
- * so a change there needs a matching change here.
- */
-
 export interface Track {
   id: string;
   title: string;
@@ -34,7 +28,6 @@ export type BotCommand = { id: number; guildId: string } & (
   | { kind: "upcoming"; upcoming: Track[] }
 );
 
-/** `POST /jukebox/bot/status` body. */
 export interface StatusReport {
   guildId: string;
   guildName: string;

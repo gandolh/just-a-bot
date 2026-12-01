@@ -17,8 +17,6 @@ test("after that only a newer playId applies", () => {
   assert.equal(shouldApplyPlay(6, 5), false, "a play that lost the race with advance");
 });
 
-// --- A GuildPlayer against stand-ins for the speaker, the buffer and atrium ---
-
 const GUILD = "100000000000000001";
 const CHANNEL: VoiceChannelInfo = { id: "100000000000000002", name: "Music" };
 
@@ -79,7 +77,6 @@ function fakeApi(next: (playId: number) => { play: JukeboxPlay | null; stale?: t
   return { api, calls };
 }
 
-/** Let the player's command chain run to the end. */
 async function settle(): Promise<void> {
   for (let i = 0; i < 20; i++) await new Promise((resolve) => setImmediate(resolve));
 }
@@ -97,7 +94,6 @@ test("a failed join reports no voice channel and stops playing", async () => {
   await settle();
   assert.equal(player.status().state, "playing");
 
-  // Asked to move to a channel it cannot get into.
   speaker.joinFails = true;
   const reportsBefore = calls.reports;
   player.apply(command({ kind: "join", channelId: "100000000000000003" }));
@@ -109,7 +105,6 @@ test("a failed join reports no voice channel and stops playing", async () => {
   assert.equal(calls.reports, reportsBefore + 1, "one report, from the join");
 });
 
-/** A player already playing play 1 (Track `a`), with atrium answering `advance` from `next`. */
 async function playing(next: (playId: number) => { play: JukeboxPlay | null; stale?: true }, buffer = fakeBuffer) {
   const speaker = new FakeSpeaker();
   const { api, calls } = fakeApi(next);
@@ -157,7 +152,7 @@ test("the old song ending while the next one opens does not advance the next one
   const { speaker, player, calls } = await playing(nextPlay, slowB);
   player.apply(playCommand(2, "b"));
   await settle();
-  speaker.handlers.ended?.(); // Song a runs out while b is still downloading.
+  speaker.handlers.ended?.();
   release();
   await settle();
   assert.deepEqual(calls.advance, []);

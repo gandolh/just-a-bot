@@ -20,7 +20,6 @@ function pickGlyph(world: World): string {
   return PC_GLYPHS[Math.floor(Math.random() * PC_GLYPHS.length)];
 }
 
-// Build a fresh level-1 character at an open cell near spawn.
 export function makeCharacter(
   world: World,
   userId: string,
@@ -86,23 +85,17 @@ export const rpg: Command = {
 };
 
 async function handleStart(interaction: GuildCommandInteraction, userId: string): Promise<void> {
-  // Check whether this player has a character yet. The world clock is driven by
-  // the engine once a session opens, so we don't tick here.
   let hasChar = false;
   const world = await updateWorld(interaction.guildId, (w) => {
-    // Announce notable events in whichever channel people are actively playing.
     if (interaction.channelId) w.crierChannelId = interaction.channelId;
     const char = w.chars[userId];
     if (char) {
       hasChar = true;
-      // Re-entering the world: clear the away flag so mobs can see them again.
       char.away = false;
     }
   });
 
   if (!hasChar) {
-    // First time: prompt character creation. The modal collects name + glyph
-    // and the modal handler creates the character and opens the controller.
     const embed = new EmbedBuilder()
       .setColor(0x2ecc71)
       .setTitle("🗺️ Welcome, adventurer")
@@ -124,7 +117,6 @@ async function handleStart(interaction: GuildCommandInteraction, userId: string)
     return;
   }
 
-  // Returning player: open the location screen straight away.
   const char = world.chars[userId];
   const view = buildLocationView(world, char, char.encounter ? "combat" : "location");
   await interaction.reply({ ...view, ephemeral: true });

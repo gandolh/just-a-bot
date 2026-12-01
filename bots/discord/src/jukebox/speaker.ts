@@ -16,49 +16,34 @@ import { logger } from "@bots/shared";
 
 const log = logger.scoped("jukebox");
 
-/**
- * The voice side of the Jukebox, one per guild. The link and the
- * player only know this interface, so they run unchanged against a stand-in
- * when there is no Discord to talk to; `DiscordSpeaker` below is the real one.
- */
 export interface VoiceChannelInfo {
   id: string;
   name: string;
 }
 
 export interface SpeakerHandlers {
-  /** The Track finished on its own: not stopped, not replaced. */
   ended?: () => void;
   error?: (err: Error) => void;
-  /** People (not bots) in the bot's channel; `null` when it is in none. */
   listeners?: (humans: number | null) => void;
-  /** The guild's voice channels changed. */
   channels?: () => void;
-  /** The voice connection is gone, and not coming back by itself. */
   disconnected?: () => void;
 }
 
 export interface Speaker {
   readonly guildId: string;
   guildName(): string;
-  /** The guild's voice channels where the bot may connect and speak. */
   voiceChannels(): VoiceChannelInfo[];
-  /** The channel the bot is connected to, or null. */
   connected(): VoiceChannelInfo | null;
-  /** Join (or move to) a channel. Resolves once the connection is ready to send audio. */
   join(channelId: string): Promise<void>;
   leave(): void;
-  /** Play an Ogg Opus stream, replacing whatever is playing. */
   play(source: Readable): void;
   pause(): void;
   resume(): void;
   stop(): void;
-  /** Milliseconds into the current Track. */
   positionMs(): number;
   setHandlers(handlers: SpeakerHandlers): void;
 }
 
-/** What the link needs from the bot: its guilds, and a Speaker for each. */
 export interface JukeboxHost {
   guilds(): { id: string; name: string }[];
   speaker(guildId: string): Speaker;
@@ -67,7 +52,6 @@ export interface JukeboxHost {
 const READY_TIMEOUT_MS = 20_000;
 const RECONNECT_GRACE_MS = 5_000;
 
-/** What a test may swap: the voice library's join, and how long a join may take to get ready. */
 export interface DiscordSpeakerOptions {
   join?: typeof joinVoiceChannel;
   readyTimeoutMs?: number;
@@ -141,9 +125,6 @@ export class DiscordSpeaker implements Speaker {
     if (connection !== this.connection) {
       this.connection = connection;
       connection.subscribe(this.player);
-      // The voice guide's recipe: a Disconnected that does not start
-      // reconnecting within a few seconds is a real disconnect (kicked,
-      // channel deleted), not a region move.
       connection.on(VoiceConnectionStatus.Disconnected, () => {
         Promise.race([
           entersState(connection, VoiceConnectionStatus.Signalling, RECONNECT_GRACE_MS),
@@ -163,10 +144,6 @@ export class DiscordSpeaker implements Speaker {
     try {
       await entersState(connection, VoiceConnectionStatus.Ready, this.readyTimeoutMs);
     } catch {
-      // Never ready: no Connect or Speak, a full channel, or Discord's voice
-      // down. A half-open connection would still read as connected, and a play
-      // would go to a player nobody hears. Let go of it before destroying it,
-      // so the Destroyed listener stays quiet: the caller reports the failure.
       if (this.connection === connection) {
         this.connection = null;
         this.stop();
@@ -200,8 +177,6 @@ export class DiscordSpeaker implements Speaker {
   }
 
   stop(): void {
-    // Only a stop that will actually produce an Idle may swallow it; otherwise
-    // the flag would eat the next Track's natural end.
     if (this.player.state.status !== AudioPlayerStatus.Idle) {
       this.stopping = true;
       this.player.stop(true);
@@ -212,7 +187,6 @@ export class DiscordSpeaker implements Speaker {
     return this.resource?.playbackDuration ?? 0;
   }
 
-  /** Recount the people in the bot's channel. */
   membersChanged(): void {
     const channelId = this.connected()?.id;
     if (!channelId) return;
@@ -226,7 +200,6 @@ export class DiscordSpeaker implements Speaker {
   }
 }
 
-/** The Jukebox's view of the real Discord client. Needs the GuildVoiceStates intent. */
 export function discordHost(client: Client): JukeboxHost {
   const speakers = new Map<string, DiscordSpeaker>();
   client.on(Events.VoiceStateUpdate, (before, after) => {

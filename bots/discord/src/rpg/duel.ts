@@ -2,7 +2,6 @@ import { type Duel, type World, effectiveStats, nextId, levelFor, pruneDuelsAndT
 
 const DUEL_EXPIRY_MS = 60_000;
 
-/** A duel between these two, either way round, still waiting for an answer. */
 export function pendingDuelBetween(world: World, a: string, b: string): Duel | null {
   return (
     Object.values(world.duels).find(
@@ -90,12 +89,9 @@ export function runDuel(world: World, duelId: string): DuelRunResult | null {
     return null;
   }
 
-  // The swing log goes back to the caller and is not stored: the duel is over
-  // once this returns, and the world is written whole on every urgent press.
   const log: string[] = [];
   duel.log = [];
 
-  // Snapshot HP so the real chars aren't permanently damaged.
   let aHp = a.maxHp;
   let bHp = b.maxHp;
   const aEff = effectiveStats(a);
@@ -103,7 +99,6 @@ export function runDuel(world: World, duelId: string): DuelRunResult | null {
   const MAX_ROUNDS = 30;
 
   for (let round = 0; round < MAX_ROUNDS && aHp > 0 && bHp > 0; round++) {
-    // a attacks b
     const aSwing = resolveSwing(aEff.atk, bEff.def);
     if (aSwing.hit) {
       bHp -= aSwing.damage;
@@ -115,7 +110,6 @@ export function runDuel(world: World, duelId: string): DuelRunResult | null {
     }
     if (bHp <= 0) break;
 
-    // b attacks a
     const bSwing = resolveSwing(bEff.atk, aEff.def);
     if (bSwing.hit) {
       aHp -= bSwing.damage;
@@ -127,14 +121,12 @@ export function runDuel(world: World, duelId: string): DuelRunResult | null {
     }
   }
 
-  // Determine winner by who has more HP remaining (or by coin flip if tied).
   const aWins = aHp > bHp || (aHp === bHp && Math.random() < 0.5);
   const winner = aWins ? a : b;
   const loser = aWins ? b : a;
 
   const xp = Math.max(1, Math.floor(levelFor(loser.xp) * 5 * 0.1));
   winner.xp += xp;
-  // Check for level up (matching existing combat.ts pattern).
   const beforeLevel = levelFor(winner.xp - xp);
   const afterLevel = levelFor(winner.xp);
   if (afterLevel > beforeLevel) {

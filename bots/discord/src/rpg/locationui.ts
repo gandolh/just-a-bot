@@ -19,8 +19,6 @@ export interface ActionResult {
   banner?: string;
 }
 
-// ── Shared helpers ───────────────────────────────────────────────────────────
-
 function statusLine(char: Character): string {
   const eff = effectiveStats(char);
   return `❤️ ${hpBar(char.hp, char.maxHp)} **${char.hp}/${char.maxHp}**  ⚔️${eff.atk} 🛡️${eff.def}  💰${char.coins}  Lv${char.level} (${xpToNext(char.xp)}→)`;
@@ -56,7 +54,6 @@ function inventoryText(char: Character): string {
 }
 
 export function nearbyPlayers(world: World, char: Character): Character[] {
-  // "Nearby" now means in the same location (no tiles).
   const out: Character[] = [];
   for (const c of Object.values(world.chars)) {
     if (c.userId === char.userId || c.hp <= 0 || c.away) continue;
@@ -68,8 +65,6 @@ export function nearbyPlayers(world: World, char: Character): Character[] {
 export function hasPotion(char: Character): boolean {
   return char.inventory.includes("healing-potion");
 }
-
-// ── Action helpers (reused across screens) ───────────────────────────────────
 
 export function doEquip(char: Character, slug: string): ActionResult {
   const item = getItem(slug);
@@ -142,8 +137,6 @@ export function doRest(char: Character): ActionResult {
 }
 
 const FOOTER = "Session stays live ~15 min; if buttons stop responding, run /rpg start again.";
-
-// ── Embeds ───────────────────────────────────────────────────────────────────
 
 export function buildEmbed(world: World, char: Character, screen: Screen, banner?: string): EmbedBuilder {
   const loc = getLocation(world, char.locationId) ?? buildLocations(world).plaza;
@@ -228,7 +221,6 @@ export function buildEmbed(world: World, char: Character, screen: Screen, banner
       .setFooter({ text: FOOTER });
   }
 
-  // Default: the location screen.
   const parts = [statusLine(char), "", `*${loc.description}*`];
   const bl = bountyLine(char);
   if (bl) parts.push("", bl);
@@ -241,8 +233,6 @@ export function buildEmbed(world: World, char: Character, screen: Screen, banner
     .setDescription(parts.join("\n"))
     .setFooter({ text: FOOTER });
 }
-
-// ── Rows ─────────────────────────────────────────────────────────────────────
 
 type Row = ActionRowBuilder<ButtonBuilder | StringSelectMenuBuilder>;
 
@@ -365,7 +355,6 @@ export function buildRows(world: World, char: Character, screen: Screen): Row[] 
     return rows;
   }
 
-  // Default: the location screen. Actions + travel.
   const actionRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
     btn("rpg:ctl:explore", "🔍 Explore", ButtonStyle.Primary),
     btn("rpg:ctl:rest", "🏕️ Rest", ButtonStyle.Success),
@@ -376,7 +365,6 @@ export function buildRows(world: World, char: Character, screen: Screen): Row[] 
 
   const rows: Row[] = [actionRow];
 
-  // Travel row: exits to connected locations.
   const all = buildLocations(world);
   const exitBtns = loc.exits
     .map((id) => all[id])
@@ -385,7 +373,6 @@ export function buildRows(world: World, char: Character, screen: Screen): Row[] 
     .map((l) => btn(`rpg:ctl:travel:${l.id}`, `${l.glyph} ${l.name}`.slice(0, 80), ButtonStyle.Secondary));
   if (exitBtns.length) rows.push(new ActionRowBuilder<ButtonBuilder>().addComponents(...exitBtns));
 
-  // Utility row: Nearby (if others here) + Exit.
   const util: ButtonBuilder[] = [];
   if (nearbyPlayers(world, char).length) util.push(btn("rpg:ctl:screen:nearby", "👥 Nearby", ButtonStyle.Success));
   util.push(btn("rpg:ctl:exit", "🚪 Exit", ButtonStyle.Secondary));
@@ -394,12 +381,10 @@ export function buildRows(world: World, char: Character, screen: Screen): Row[] 
   return rows;
 }
 
-// Helper used by handlers to push a combat-log line.
 export function pushCombatLog(char: Character, line: string): void {
   if (char.encounter) char.encounter.log.push(line);
 }
 
-// Convenience for command handlers: the full message payload for a screen.
 export function buildLocationView(
   world: World,
   char: Character,

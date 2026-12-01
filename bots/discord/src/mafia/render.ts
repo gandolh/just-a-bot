@@ -8,7 +8,6 @@ const NIGHT_COLOR = 0x2c2f33;
 const WIN_COLOR = 0x57f287;
 const DEAD_COLOR = 0xed4245;
 
-/** A Discord relative timestamp. Every lobby is created with its closing time; the type allows a game saved without one. */
 function closesAt(iso: string | null): string {
   return iso ? `<t:${Math.floor(new Date(iso).getTime() / 1000)}:R>` : "soon";
 }

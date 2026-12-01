@@ -58,8 +58,6 @@ export const mafia: Command = {
   },
 };
 
-// ── Handlers ───────────────────────────────────────────────────────────────
-
 async function handleStart(interaction: GuildCommandInteraction): Promise<void> {
   const guildId = interaction.guildId;
   const existing = await loadGame(guildId);
@@ -109,12 +107,6 @@ async function handleStart(interaction: GuildCommandInteraction): Promise<void> 
   armLobbyExpiry(interaction.client, game, 60_000);
 }
 
-/**
- * Arm a lobby's expiry, tied to *this* game. The handle is kept (so cancel and
- * launch can clear it) and the callback carries the game's `createdAt`: a
- * cancelled lobby's timer used to fire on the next lobby in the same guild and
- * expire or force-launch it early.
- */
 export function armLobbyExpiry(client: import("discord.js").Client, game: MafiaGame, ms: number): void {
   armLobbyTimer(game.guildId, ms, () => void lobbyExpire(client, game.guildId, game.createdAt));
 }
@@ -249,8 +241,6 @@ async function handleCancel(interaction: GuildCommandInteraction): Promise<void>
   await interaction.reply({ content: "🛑 Mafia game cancelled." });
 }
 
-// ── Button handler ─────────────────────────────────────────────────────────
-
 export async function handleMafiaButton(interaction: ButtonInteraction): Promise<void> {
   const parts = interaction.customId.split(":");
   const action = parts[1];
@@ -339,11 +329,8 @@ async function handleNightActionButton(
   await checkNightComplete(interaction.client, guildId);
 }
 
-// ── Internal helpers ───────────────────────────────────────────────────────
-
 async function lobbyExpire(client: import("discord.js").Client, guildId: string, createdAt: string): Promise<void> {
   const game = await loadGame(guildId);
-  // A different game than the one this timer was armed for: leave it alone.
   if (!game || game.phase !== "lobby" || game.createdAt !== createdAt) return;
 
   const count = Object.keys(game.players).length;
@@ -365,14 +352,6 @@ async function lobbyExpire(client: import("discord.js").Client, guildId: string,
   await launchGame(client, guildId);
 }
 
-/**
- * Guilds whose lobby is being launched. The phase only leaves `lobby` when
- * `startDay` runs, after role assignment and the role DMs, so two launches
- * (start-now clicked twice, or start-now racing the lobby timer) both got
- * through: conflicting role DMs and two `startDay`s. A join in that window got a
- * player with no role. The claim is taken synchronously after the phase check,
- * and both join paths refuse while it is held.
- */
 const launching = new Set<string>();
 
 async function launchGame(client: import("discord.js").Client, guildId: string): Promise<void> {

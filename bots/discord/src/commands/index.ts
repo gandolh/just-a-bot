@@ -56,7 +56,6 @@ const all: Command[] = [
 
 const allContextMenus: ContextMenuCommand[] = [saveQuoteMenu];
 
-// /help lists whatever is registered, so it can't advertise a removed command.
 setHelpCatalog(all, allContextMenus);
 
 export const commands = new Map<string, Command>(all.map((c) => [c.data.name, c]));

@@ -2,13 +2,6 @@ import { ApplicationCommandOptionType, EmbedBuilder, SlashCommandBuilder } from 
 import type { APIApplicationCommandOption, APIEmbedField } from "discord.js";
 import type { Command, ContextMenuCommand } from "./types.ts";
 
-/**
- * `/help` is built from the registered commands, not written by hand. The
- * hand-kept list drifted both ways: it advertised seven commands that no longer
- * existed and left out eleven that did. `commands/index.ts` hands the
- * registry over once it is built (`setHelpCatalog`), so a new command shows up
- * here without anyone remembering to add it.
- */
 let catalog: { commands: readonly Command[]; menus: readonly ContextMenuCommand[] } = {
   commands: [],
   menus: [],
@@ -21,11 +14,9 @@ export function setHelpCatalog(commands: readonly Command[], menus: readonly Con
 interface Group {
   title: string;
   emoji: string;
-  /** Hand-written instead of a command list, where prose explains it better. */
   text?: string;
 }
 
-/** Display order. A registered command missing from `CATEGORY` lands in Other. */
 const GROUPS: Record<string, Group> = {
   gambling: { title: "Gambling", emoji: "🎰" },
   games: { title: "Games", emoji: "🎮" },
@@ -79,7 +70,6 @@ const CATEGORY: Record<string, keyof typeof GROUPS> = {
   help: "misc",
 };
 
-/** One line per runnable form: a line per subcommand, or one for the command. */
 function commandLines(command: Command): string[] {
   const json = command.data.toJSON();
   const subs = (json.options ?? []).flatMap((option: APIApplicationCommandOption): [string, string][] => {
@@ -95,11 +85,9 @@ function commandLines(command: Command): string[] {
   return forms.map(([name, description]) => `\`/${name}\` — ${description}`);
 }
 
-/** Discord's embed limits, which a long group would otherwise break. */
 const FIELD_VALUE_MAX = 1024;
 const MAX_FIELDS = 25;
 
-/** Pack lines into as few field values as fit under the per-field limit. */
 function packLines(lines: string[]): string[] {
   const values: string[] = [];
   let current = "";
@@ -116,11 +104,8 @@ function packLines(lines: string[]): string[] {
   return values;
 }
 
-/** The embed fields for the current catalog. Pure, so it can be checked
- * without a client. */
 export function buildHelpFields(): APIEmbedField[] {
   const lines = new Map<string, string[]>(Object.keys(GROUPS).map((key) => [key, []]));
-  // Every group has a list from the line above; a category naming no group is a mistake in CATEGORY.
   const linesOf = (key: string): string[] => {
     const list = lines.get(key);
     if (!list) throw new Error(`/help has no group "${key}"`);

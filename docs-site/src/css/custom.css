@@ -1,49 +1,6 @@
-/*
- * just-a-bot's docs read as a command transcript.
- *
- * This project has **no web UI and therefore no design system to inherit** — it
- * is a Discord bot, a pm2-managed process whose entire surface is a command and
- * the reply it produces. So rather than reaching for a default, the direction is
- * derived from what the thing actually is:
- *
- *   • **A dark ground**, because the surface this bot lives on is dark and
- *     because a transcript reads as a log. Deliberately NOT Discord's blurple
- *     and Discord's greys — a docs site dressed as the host application implies
- *     an affiliation that does not exist, and the repo is emphatic that this is
- *     a *personal* bot.
- *   • **Monospace carries structure, not just code.** Command names, feature
- *     labels and table headers are set in JetBrains Mono, because in this system
- *     a command name IS an identifier — `/trivia`, `/rpg`, `/confess` — and
- *     setting it in prose type would make it look like a word.
- *   • **One accent, used as a prompt.** A terminal green, appearing on links,
- *     the active nav item, and the rule that opens each section. It is the
- *     colour of "the process answered", which is what every page here documents.
- *
- * Two sections, two voices, and the type split marks them: the **manual**
- * (docs/) is what a command does, the **wiki** (corpus/) is why it is shaped
- * that way. Both are rendered; neither restates the other.
- *
- * Ported from the Starlight theme (src/styles/theme.css) on 2026-10-19. The
- * --sl-* tokens map onto Infima's --ifm-* tokens:
- *   --sl-color-accent*              → --ifm-color-primary*
- *   --sl-color-bg / -nav / -sidebar → --ifm-background-color, --ifm-navbar-background-color
- *   --sl-color-text / -white        → --ifm-font-color-base, --ifm-heading-color
- *   --sl-color-hairline*            → --ifm-toc-border-color, --ifm-hr-background-color
- *   --sl-font / --sl-font-mono      → --ifm-font-family-base / --ifm-font-family-monospace
- *   .sl-markdown-content            → .markdown
- *   .sidebar-content a              → .menu__link
- *   .site-title                     → .navbar__title
- *   .expressive-code / pre          → .theme-code-block
- */
-
 @import '@fontsource-variable/archivo';
 @import '@fontsource-variable/jetbrains-mono';
 
-/* This site is dark-only. The bot has one surface and it is not a light one;
-   offering a light theme would be offering a choice the subject does not have.
-   docusaurus.config.ts pins colorMode to dark with no switch, and the palette
-   below also covers [data-theme='light'], so a crafted
-   `?docusaurus-data-theme=light` cannot repaint the site either. */
 :root,
 :root[data-theme='dark'],
 :root[data-theme='light'] {
@@ -70,7 +27,6 @@
   --font-set: 'Archivo Variable', system-ui, sans-serif;
   --font-cmd: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* The accent ramp: #57d38c darkened by 10/15/30% and lightened by 10/15/30%. */
   --ifm-color-primary: var(--prompt);
   --ifm-color-primary-dark: #3fcd7c;
   --ifm-color-primary-darker: #35c974;
@@ -129,22 +85,15 @@
   --docusaurus-highlighted-code-line-bg: rgba(87, 211, 140, 0.08);
 }
 
-/* Prose links only: --ifm-link-decoration would underline the sidebar, the TOC
-   and the navbar too, which Starlight never did. */
 .markdown a {
   text-underline-offset: 0.18em;
 }
 
-/* "You are here". Not .menu__link--active: Infima puts that on the parent
-   category of the current page as well. */
 .menu__link[aria-current='page'] {
   font-weight: 600;
   color: var(--prompt);
 }
 
-/* --- The prompt rule ----------------------------------------------------- */
-/* Each section opens with a short accent rule rather than a full-width hairline
-   — a prompt, not a divider. */
 .markdown h2 {
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
@@ -167,8 +116,6 @@
   letter-spacing: -0.02em;
 }
 
-/* --- Monospace carries structure ----------------------------------------- */
-/* A command name is an identifier, not a word. */
 .markdown th,
 .menu__link {
   font-family: var(--font-cmd);
@@ -215,7 +162,6 @@
   background: var(--panel);
 }
 
-/* --- Diagram frames (Diagram.tsx) ---------------------------------------- */
 .doc-diagram {
   margin: 1.75rem 0;
 }
@@ -236,7 +182,6 @@
   line-height: 1.6;
 }
 
-/* --- Key/value facts ----------------------------------------------------- */
 .doc-facts {
   display: grid;
   grid-template-columns: max-content 1fr;

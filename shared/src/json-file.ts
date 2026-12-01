@@ -1,30 +1,6 @@
 import { mkdir, open, rename } from "node:fs/promises";
 import { dirname } from "node:path";
 
-/**
- * Crash-safe JSON persistence, shared by every store in the repo.
- *
- * State is plain JSON on disk (see corpus/wiki/decisions.md), and the write
- * chain is the only thing standing between it and lost updates, so it has to
- * hold up:
- *
- * - **Atomic.** The snapshot goes to `<file>.<pid>.tmp` in the same directory,
- *   is fsynced, then `rename`d over the target. The pid keeps two processes
- *   that briefly overlap (a restart, a deploy) from renaming each other's temp
- *   file away. A process killed mid-write (pm2's
- *   SIGKILL, OOM, a crash) leaves the old file or the new one, never a
- *   truncated one that makes every later load throw.
- * - **A chain that recovers.** Writes to one path run strictly in order, each
- *   after the previous one *settles*. A rejected write (ENOSPC, EACCES on a
- *   bind mount) rejects for its own caller only; the next write still runs.
- *   `then(write)` on a rejected chain used to skip every write after it.
- * - **Drainable.** `flushPendingWrites()` waits for everything in flight, so
- *   shutdown can finish its writes before exiting.
- *
- * The caller passes an already-serialized string, taken synchronously at the
- * moment of the change, so a later mutation of the cached object cannot leak
- * into an earlier queued write.
- */
 const chains = new Map<string, Promise<void>>();
 
 export function writeJsonFile(file: string, json: string): Promise<void> {

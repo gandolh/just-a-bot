@@ -16,9 +16,6 @@ function formatLocalTime(tz: string): string {
     timeZone: tz,
   }).format(now);
 
-  // The zone's own UTC offset (e.g. UTC+02:00 or UTC-04:00). This used to parse
-  // the zone's wall clock and call `getTimezoneOffset()` on it, which reports the
-  // *host's* offset, so a UTC server printed UTC+00:00 for every zone.
   const offsetMin = getUtcOffsetMinutes(tz);
 
   const sign = offsetMin >= 0 ? "+" : "-";
@@ -95,7 +92,6 @@ export const clock: Command = {
       return;
     }
 
-    // sub === 'show'
     if (!interaction.inGuild()) {
       await interaction.reply({ content: "Use this in a server.", ephemeral: true });
       return;
@@ -118,9 +114,6 @@ export const clock: Command = {
     const guildEntries = registeredIds.filter((id) => members?.has(id)).map((id) => ({ userId: id, tz: all[id] }));
 
     if (guildEntries.length === 0) {
-      // People have registered, but none could be resolved as members of this
-      // guild — either they aren't in this server or the member fetch failed.
-      // Fall back to showing everyone registered rather than claiming nobody is.
       const fallbackEntries = registeredIds.map((id) => ({ userId: id, tz: all[id] }));
       fallbackEntries.sort((a, b) => getUtcOffsetMinutes(a.tz) - getUtcOffsetMinutes(b.tz));
 

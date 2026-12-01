@@ -12,7 +12,7 @@ import type { Command } from "./types.ts";
 interface Match {
   game: Game;
   xUserId: string;
-  oUserId: string | null; // null = bot
+  oUserId: string | null;
 }
 
 const matches = new Map<string, Match>();

@@ -8,10 +8,6 @@ const dataFile = resolve(here, "../../data/timezones.json");
 
 type TimezoneState = Record<string, string>;
 
-// Serialize read-modify-write cycles so concurrent set/unset calls don't clobber
-// each other. State is always read fresh from disk rather than cached in memory —
-// the bot runs under `tsx watch`, which restarts the process on file changes, so a
-// long-lived in-memory cache would silently drift from the file.
 let writeChain: Promise<void> = Promise.resolve();
 
 async function read(): Promise<TimezoneState> {
@@ -25,14 +21,12 @@ async function read(): Promise<TimezoneState> {
   }
 }
 
-/** Atomically read the current state, apply a mutation, and persist it. */
 async function update(mutate: (state: TimezoneState) => void): Promise<void> {
   const run = writeChain.then(async () => {
     const state = await read();
     mutate(state);
     await writeJsonFile(dataFile, JSON.stringify(state, null, 2));
   });
-  // Keep the chain alive even if this write throws, but surface the error here.
   writeChain = run.catch(() => {});
   await run;
 }

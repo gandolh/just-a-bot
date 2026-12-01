@@ -19,17 +19,7 @@ import {
 } from "../jukebox/format.ts";
 import type { Track } from "../jukebox/types.ts";
 
-/**
- * `/jukebox`: the Discord remote for atrium's Jukebox. Atrium's
- * page is the other remote for the same Player. Every subcommand goes through
- * atrium, which sends the matching command down the bot's long-poll;
- * nothing changes here locally. Anyone in the guild may use it, and the
- * bot never posts on its own.
- */
-
-/** Discord allows 3 seconds; each atrium call gets less, so a slow one still gets an answer. */
 const CALL_TIMEOUT_MS = 2_500;
-/** Past this, defer the reply rather than risk the 3-second limit. */
 const DEFER_AFTER_MS = 1_500;
 const TRACKS_CACHE_MS = 60_000;
 const MAX_ADDED_BY = 64;
@@ -80,7 +70,6 @@ const data = new SlashCommandBuilder()
 
 let trackCache: { at: number; tracks: Track[] } | null = null;
 
-/** The Playlist, cached for a minute: autocomplete fires on every keystroke. */
 async function tracks(): Promise<Track[]> {
   if (trackCache && Date.now() - trackCache.at < TRACKS_CACHE_MS) return trackCache.tracks;
   const fresh = await atriumFetch<Track[]>("/jukebox/tracks", { timeoutMs: CALL_TIMEOUT_MS });
@@ -110,12 +99,6 @@ function settings(guildId: string, body: { shuffle?: boolean; repeat?: string })
   });
 }
 
-/**
- * The invoker's current voice channel in this guild, if any, and whether the
- * bot can play there: a voice channel (not a stage) where it has Connect and
- * Speak and that is not full. `joinable` and `speakable` are discord.js's own
- * checks; atrium's page lists only channels with Connect and Speak.
- */
 function invokerChannel(
   interaction: ChatInputCommandInteraction,
 ): { id: string; name: string; usable: boolean } | null {
@@ -136,34 +119,19 @@ function invokerName(interaction: ChatInputCommandInteraction): string {
 
 export interface Answer {
   content: string;
-  /** Public for a successful control; `queue`, `nowplaying` and every error are ephemeral. */
   public: boolean;
 }
 
-/** The parts of an interaction `answer` uses. */
 export type Answerable = Pick<
   ChatInputCommandInteraction,
   "reply" | "deferReply" | "editReply" | "followUp" | "deleteReply"
 >;
 
-/**
- * Run the work and answer within Discord's 3 seconds. A slow call (a first
- * sign-in, say) defers ephemerally, so errors stay ephemeral either way.
- *
- * Discord fills a still-loading deferred reply with the first follow-up and
- * keeps its ephemeral flag (its interaction docs, "deprecated" but live), so a
- * follow-up straight after the defer would be ephemeral, and deleting the
- * placeholder would then delete the answer. So the placeholder is filled in
- * first; a public answer then goes out as a real follow-up, and the
- * ephemeral copy is removed only once that follow-up is posted.
- */
 export async function answer(
   interaction: Answerable,
   work: () => Promise<Answer>,
   deferAfterMs = DEFER_AFTER_MS,
 ): Promise<void> {
-  // A property, not a `let`: the type checker doesn't see a callback assign a `let`, and would read
-  // `deferring` as always null below.
   const deferral: { deferring: Promise<unknown> | null } = { deferring: null };
   const timer = setTimeout(() => {
     deferral.deferring = interaction.deferReply({ ephemeral: true }).catch(() => {});
@@ -271,7 +239,6 @@ export const jukebox: Command = {
   },
 
   async autocomplete(interaction: AutocompleteInteraction) {
-    // Never throws: an unreachable atrium is an empty list.
     let choices: { name: string; value: string }[] = [];
     if (isJukeboxConfigured()) {
       try {

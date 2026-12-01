@@ -26,12 +26,6 @@ export async function tickReminders(client: Client): Promise<void> {
   await removeReminders(fired);
 }
 
-/**
- * The delivered reminder, kept under Discord's 2000-character limit. Text is
- * capped at 1000 when set, but reminders stored before the cap can be longer.
- * Over the limit the send throws, and the catch below then deletes the reminder
- * undelivered, so it is truncated here instead.
- */
 export function reminderMessage(userId: string, text: string): string {
   const prefix = `<@${userId}> reminder: `;
   const room = DISCORD_MESSAGE_MAX - prefix.length;

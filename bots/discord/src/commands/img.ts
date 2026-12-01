@@ -38,7 +38,6 @@ const data = new SlashCommandBuilder()
       .addStringOption((o) => o.setName("body").setDescription("Card body text").setRequired(true).setMaxLength(300)),
   );
 
-/** Render a template to PNG, logging timing and output size. */
 async function render(
   reqId: string,
   node: Record<string, unknown>,
@@ -51,13 +50,6 @@ async function render(
   return buf;
 }
 
-/**
- * Upload the rendered image to the deferred reply, with one retry.
- *
- * Uses a fetch-based webhook PATCH (see editReplyWithImage) instead of
- * interaction.editReply({ files }), because @discordjs/rest@2.6.1 hangs on
- * multipart uploads under Node 24.
- */
 async function sendImage(
   reqId: string,
   interaction: ChatInputCommandInteraction,
@@ -107,7 +99,6 @@ export const img: Command = {
       log.info(`[${reqId}] done`, { ms: Math.round(performance.now() - t0) });
     } catch (err) {
       log.error(`[${reqId}] failed after ${Math.round(performance.now() - t0)}ms`, err);
-      // Leave the user with a message instead of a perpetual "thinking…" state.
       await interaction
         .editReply(
           "Sorry, I could not generate that image (the upload to Discord may have timed out). Please try again.",

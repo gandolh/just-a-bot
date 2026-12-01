@@ -4,7 +4,6 @@ import { wicketClient, WicketError, type WicketJob } from "./client.ts";
 
 const job: WicketJob = { id: "j1", ticket: 14, nowServing: 11, position: 3, status: "queued" };
 
-/** A fetch that records each request and answers from `respond`. */
 function fakeFetch(respond: (url: string, init: RequestInit) => Response) {
   const calls: { url: string; init: RequestInit }[] = [];
   const fetch = (async (url: string | URL | Request, init: RequestInit = {}) => {

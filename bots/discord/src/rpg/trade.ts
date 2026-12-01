@@ -1,6 +1,5 @@
 import { type Trade, type TradeOffer, type World, nextId, pruneDuelsAndTrades } from "./world.ts";
 
-/** An open trade between these two, either way round. */
 export function openTradeBetween(world: World, a: string, b: string): Trade | null {
   return (
     Object.values(world.trades).find(
@@ -48,7 +47,6 @@ export function adjustCoins(trade: Trade, side: "a" | "b", delta: number, world:
   const next = offer.coins + delta;
   if (next < 0 || next > char.coins) return false;
   offer.coins = next;
-  // Any change invalidates both confirmations so both must re-confirm.
   trade.aConfirmed = false;
   trade.bConfirmed = false;
   return true;
@@ -63,7 +61,6 @@ export function toggleItem(trade: Trade, side: "a" | "b", item: string, world: W
   if (idx >= 0) {
     offer.items.splice(idx, 1);
   } else {
-    // Ensure the player actually has this item (not already offered).
     const alreadyOffered = offer.items.filter((i) => i === item).length;
     const ownedCount = char.inventory.filter((i) => i === item).length;
     if (alreadyOffered >= ownedCount) return false;
@@ -98,19 +95,14 @@ export function executeTrade(world: World, trade: Trade): ExecuteTradeResult {
   const b = world.chars[trade.bId];
   if (!a || !b) return { ok: false, reason: "One or both players have left the world." };
 
-  // Validate that each side still owns what they offered.
   if (a.coins < trade.aOffer.coins) return { ok: false, reason: `${a.name} no longer has enough coins.` };
   if (b.coins < trade.bOffer.coins) return { ok: false, reason: `${b.name} no longer has enough coins.` };
 
-  // Count, don't just check presence: an offer of two Swords against an
-  // inventory that has since dropped to one must fail. `includes` passed it, and
-  // the transfer below then handed over a Sword that no longer existed.
   const shortA = missingItem(a.inventory, trade.aOffer.items);
   if (shortA !== undefined) return { ok: false, reason: `${a.name} no longer has ${shortA}.` };
   const shortB = missingItem(b.inventory, trade.bOffer.items);
   if (shortB !== undefined) return { ok: false, reason: `${b.name} no longer has ${shortB}.` };
 
-  // Atomic swap.
   a.coins -= trade.aOffer.coins;
   b.coins -= trade.bOffer.coins;
   a.coins += trade.bOffer.coins;
@@ -123,7 +115,6 @@ export function executeTrade(world: World, trade: Trade): ExecuteTradeResult {
   return { ok: true };
 }
 
-/** The first offered item the inventory holds fewer copies of than offered. */
 function missingItem(inventory: readonly string[], offered: readonly string[]): string | undefined {
   const wanted = new Map<string, number>();
   for (const item of offered) wanted.set(item, (wanted.get(item) ?? 0) + 1);
@@ -133,11 +124,6 @@ function missingItem(inventory: readonly string[], offered: readonly string[]): 
   return undefined;
 }
 
-/**
- * Move each offered item from one inventory to the other, one copy at a time.
- * The receiver only gets a copy the giver actually lost, so if validation ever
- * slips, an item goes missing rather than being duplicated.
- */
 function moveItems(from: string[], to: string[], items: readonly string[]): void {
   for (const item of items) {
     const idx = from.indexOf(item);

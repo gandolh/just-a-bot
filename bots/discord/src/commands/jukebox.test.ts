@@ -1,15 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-// The command imports the bot's env, which is validated at import time.
-// Dummy values are enough: nothing here talks to Discord or atrium.
 process.env.DISCORD_TOKEN ??= "test-token";
 process.env.CLIENT_ID ??= "1";
 process.env.GUILD_ID ??= "1";
 const { answer } = await import("./jukebox.ts");
 type Answerable = import("./jukebox.ts").Answerable;
 
-/** An interaction that records the calls `answer` makes, in order. */
 function recorder() {
   const calls: string[] = [];
   const record = (name: string) => async (options?: { content?: string; ephemeral?: boolean }) => {
