@@ -2,7 +2,7 @@
 
 **Depends on:** nothing.
 
-**Builder:** Sonnet. It reads strings and sorts them against a fixed list; the taste calls go to the owner.
+**Builder:** Sonnet. It sorts findings against fixed lists; the taste calls go to the owner.
 
 **Before you start:** run `brief-board guide` (the repo's `CLAUDE.md` says so).
 
@@ -12,14 +12,16 @@ would change, and one todo that waits for the owner's go.
 ## Context
 
 On 2026-12-01 the owner asked to "unslop the UIs", with one research brief per project that has an interface. Each brief
-finds what an unslop pass would search and presents what it would change in that project.
+finds what an unslop pass would search and presents what it would change in that project. The first version covered the
+words only, and the owner then asked for the look as well.
 
-"Unslop" is the owner's skill of that name in the personal-skills plugin. Its 31 numbered patterns are the marks of
-machine-made writing: puffery, AI vocabulary, em dashes, colons used as connectors, title case, decorative emoji, curly
-quotes, chatbot phrases, filler, hedging, passive voice, and lines that say how a thing feels instead of what it does.
-The estate has applied it to docs and corpus pages so far. The text the apps show has never been through it.
+For the words, "unslop" is the owner's skill of that name in the personal-skills plugin. Its 31 numbered patterns are
+the marks of machine-made writing: puffery, AI vocabulary, em dashes, colons used as connectors, title case, decorative
+emoji, curly quotes, chatbot phrases, filler, hedging, passive voice, and lines that say how a thing feels instead of
+what it does. The estate has applied it to docs and corpus pages so far. The text the apps show has never been through
+it.
 
-Only the words are in scope. The look is not part of this brief.
+Discord draws the bot's messages, so this brief covers the words only.
 
 just-a-bot is a Discord bot for one server: play-money casino games, party games, a shared text RPG, a quote book,
 reminders and a jukebox. Its UI is Discord: slash command names and descriptions, option descriptions, replies, embeds,
@@ -35,8 +37,8 @@ All settled. None of them is open.
   the screen too), `aria-label`, `alt` and `title` text, the page title and meta description, and the web manifest's
   names. Here that means the Discord text listed above. Not UI text: code comments, log lines, test titles, docs, the
   corpus, seed and demo data, and anything a person types in.
-- **Where to look.** `bots/discord/src/` and `shared/src/`. Trivia questions from the Open Trivia Database and `/ask`
-  answers from Wicket are data. Leave out `docs-site/`.
+- **Where to look for the words.** `bots/discord/src/` and `shared/src/`. Trivia questions from the Open Trivia Database
+  and `/ask` answers from Wicket are data. Leave out `docs-site/`.
 - **Which patterns apply where.** Every pattern applies to sentences: intros, help text, empty states, errors,
   confirmations, about pages. Labels and buttons are too short for most of them, so for those check only title case
   (17), decorative emoji (18), curly quotes (19), AI vocabulary and fancy verbs (7, 8, 31), chatbot phrases (20) and
@@ -58,15 +60,15 @@ All settled. None of them is open.
   runtime (template literals, plurals, joined parts) from the code that builds them, and show the assembled text on the
   page.
 - **Every finding gets one of three verdicts.** Change, with the proposed text. Keep, with the reason: the approved
-  design, a ruling, a proper name, a quotation, a term of art, or a string another program matches. Owner, for a voice
-  or taste call, with both choices and a recommendation. Proposed text keeps every fact, number and name that today's
-  text has, and is no longer than today's unless today's leaves out what the reader needs.
+  design, a ruling, a proper name, a quotation, a term of art, a string another program matches. Owner, for a voice or
+  taste call, with both choices and a recommendation. Proposed text keeps every fact, number and name that today's text
+  has, and is no longer than today's unless today's leaves out what the reader needs.
 - **Strings other code depends on.** Tests, e2e selectors, parsers and other apps may match a string. Such a string is
   still listed, and the page names what would move with it. Slash command names and descriptions are registered with
   Discord, so changing one needs a command registration, an owner step. Mark each such line so the owner sees the cost.
-- **The output.** A new wiki page, `corpus/wiki/ui-text.md`, presents the result. A new todo,
-  `corpus/todos/unslop-ui-text.md`, holds every Change finding for the owner's go. No brief is filed from it, and no
-  file outside `corpus/` changes.
+- **The output.** A new wiki page, `corpus/wiki/ai-tells.md`, presents the result. A new todo,
+  `corpus/todos/unslop-the-ui.md`, holds every Change finding for the owner's go. No brief is filed from it, and no file
+  outside `corpus/` changes.
 
 ## What it searches
 
@@ -87,25 +89,25 @@ All settled. None of them is open.
 
 ## What it presents
 
-`corpus/wiki/ui-text.md`, under the corpus's frontmatter rules and its page-size limit of about 200 body lines:
+`corpus/wiki/ai-tells.md`, under the corpus's frontmatter rules and its page-size limit of about 200 body lines:
 
 1. **Summary.** A table of strings read, files read, findings by verdict and findings by pattern number. Then two or
    three sentences on how much slop the UI has and where it clusters.
 2. **What was searched.** The paths, the greps, and what was left out and why.
-3. **Before and after.** The ten to twenty findings that show each pattern best: `file:line`, today's text, the proposed
-   text and the pattern number.
+3. **The words, before and after.** The ten to fifteen findings that show each pattern best: `file:line`, today's text,
+   the proposed text and the pattern number.
 4. **Owner calls.** Each with its two choices and a recommendation.
 5. **What the pass would do.** The files it touches, the tests and selectors that move with the strings, the deploy it
    needs (from the repo's `CLAUDE.md` and `corpus/wiki/status.md`), and its size: Sonnet or Opus, and how many commits.
 
-`corpus/todos/unslop-ui-text.md` follows the corpus's todo frontmatter (`title`, `created: <date>`, `status: open`). One
-line links the wiki page and says the todo waits for the owner's go on it. Below it goes the full table of Change
+`corpus/todos/unslop-the-ui.md` follows the corpus's todo frontmatter (`title`, `created: <date>`, `status: open`). One
+line links the wiki page and says the todo waits for the owner's go on it. Below it go the full table of Change
 findings, grouped by screen or feature: `file:line`, today's text, the proposed text and the pattern number. The owner
 calls stay on the wiki page.
 
 ## Files you OWN
 
-- `corpus/wiki/ui-text.md` (new), `corpus/todos/unslop-ui-text.md` (new)
+- `corpus/wiki/ai-tells.md` (new), `corpus/todos/unslop-the-ui.md` (new)
 - `corpus/wiki/status.md` (one line), `corpus/index.md` (only where `bash corpus/lint.sh --index` regenerates it),
   `corpus/log.md`
 
@@ -115,16 +117,16 @@ calls stay on the wiki page.
 
 ## Steps
 
-1. Search as above.
+1. Search the words.
 2. Sort the findings, then check each against the rulings above.
 3. Write the page and the todo.
 4. Run the lint, make the end move, commit.
 
 ## Acceptance
 
-- [ ] The page's summary table counts strings, files and findings, by verdict and by pattern.
-- [ ] Every Change finding in the todo has `file:line`, today's text, the proposed text and a pattern number. Every Keep
-      on the page names its reason.
+- [ ] The page's summary table counts the words' strings, files and findings, by verdict and by pattern.
+- [ ] Every Change finding in the todo has `file:line`, today's text, the proposed text, and a pattern number. Every
+      Keep on the page names its reason.
 - [ ] No proposed text drops a fact, number or name that today's text has.
 - [ ] `git status` shows changes under `corpus/` only.
 - [ ] `bash corpus/lint.sh` passes.
@@ -132,5 +134,7 @@ calls stay on the wiki page.
 ## Owner decisions
 
 - Asked 2026-12-01 (owner): "unslop the ui's. Create one brief for each to research what it will search and present for
-  each project what it will do." The controller made these calls: words only, what counts as UI text, the source-only
-  search, and a todo for the owner's go.
+  each project what it will do." The controller made these calls: what counts as UI text, the source-only search, and a
+  todo for the owner's go.
+- Widened 2026-12-01 (owner): the other briefs now cover the look too. just-a-bot's look is Discord's, so this one stays
+  on the words.
