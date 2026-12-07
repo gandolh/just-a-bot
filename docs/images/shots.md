@@ -11,6 +11,8 @@ The `/slots` reply in the README is text, made the same way.
 
 All three were checked against the code on 2026-11-16 and still match it: the routing and the two timers in `index.ts` are as drawn, and since 2026-10-09 the card template, `/coins` and `/slots` have changed only in formatting.
 
+Checked again on 2026-12-07, and kept. Since 2026-11-16, `index.ts` gained only the bounded cache options on the `Client` (brief 21), and the other files lost their comments. The routing, the timers, the card template, `/coins` and `/slots` are unchanged, and the README's command table still matches every name and description in `commands/`.
+
 ## Running a handler outside Discord
 
 Never import the command registry from the repo itself for this. `env.ts` loads `bots/discord/.env`, and on a machine that deploys, that file holds production's token. Work on a copy instead:

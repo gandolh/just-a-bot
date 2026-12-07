@@ -6,7 +6,7 @@ A personal Discord bot for one server: play-money casino games, party games in t
   <img src="docs/images/command-flow.svg" width="100%" alt="Diagram of a slash command's path. A member types /slots bet:50. Discord sends the interaction to the router in index.ts, which calls commands/slots.ts. That uses the game rules in gambling/, which keep balances in JSON files under data/. The command replies to Discord with a message, often with buttons. Below, the other ways in: button presses picked by customId prefix, Wordle and Hangman guesses read from thread messages, timers for reminders, birthdays and the RPG crier, and the Jukebox taking commands from atrium.">
 </p>
 
-**Status:** Hobby project, running as a container on the owner's server. The last deploy was on 2026-10-07, with its state started fresh. Work merged since then is not deployed yet. That includes the Jukebox, which has not been heard in Discord, and `/ask` going through Wicket. The slash commands are registered to a single server, and there is no public invite.
+**Status:** Hobby project, running as a container on the owner's server. The last deploy was on 2026-10-07, with its state started fresh. Work merged since then is not deployed yet. That includes the Jukebox, which has not been heard in Discord, `/ask` going through Wicket, and the bounded Discord caches of 2026-11-24. This README was checked against `main` on 2026-12-07. The slash commands are registered to a single server, and there is no public invite.
 
 ## What it does
 
