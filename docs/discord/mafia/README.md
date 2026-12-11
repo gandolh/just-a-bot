@@ -50,7 +50,7 @@ Night actions (kill, save) are handled via DM buttons — no slash command neede
 
 ### Lobby
 
-`/mafia start` creates a public thread in the current text channel and posts an embed with a **Join Game** button (`maf:join:<guildId>`). Players can click the button or use `/mafia join`. After 60 seconds (or immediately via `/mafia start-now` with ≥ 5 players) the game launches: roles are assigned, each player is DM'd their role, and the day phase begins.
+`/mafia start` creates a public thread in the current text channel and posts an embed with a **Join game** button (`maf:join:<guildId>`). Players can click the button or use `/mafia join`. After 60 seconds (or immediately via `/mafia start-now` with ≥ 5 players) the game launches: roles are assigned, each player is DM'd their role, and the day phase begins.
 
 If a player has DMs closed, they are removed from the roster with a notice in the thread. If too few players remain after removal, the game cancels.
 

@@ -28,7 +28,7 @@ async function playSpin(bet: number): Promise<{ lines: string[]; payout: number 
   const totalRounded = Math.floor(total);
 
   const lines: string[] = [
-    `🎰 **Slots** — ${SIZE}×${SIZE}, ${LINES.length} paylines (left/top anchored, 3+ in a row)`,
+    `🎰 **Slots**, ${SIZE}×${SIZE}, ${LINES.length} paylines (left/top anchored, 3+ in a row)`,
     renderGrid(grid),
     `Wager: **${bet.toLocaleString()}** (${LINES.length} lines)`,
   ];

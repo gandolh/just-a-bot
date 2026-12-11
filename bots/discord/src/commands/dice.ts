@@ -6,7 +6,7 @@ import type { Command } from "./types.ts";
 export const dice: Command = {
   data: new SlashCommandBuilder()
     .setName("dice")
-    .setDescription("Roll 2d6 against the bot — biggest dice wins")
+    .setDescription("Roll 2d6 against the bot, biggest dice wins")
     .addIntegerOption((opt) => opt.setName("bet").setDescription("Coins to wager").setRequired(true).setMinValue(1)),
   async execute(interaction) {
     const bet = interaction.options.getInteger("bet", true);
@@ -34,7 +34,7 @@ export const dice: Command = {
 
     await interaction.reply(
       [
-        "🎲 **Dice Duel** — 2d6",
+        "🎲 **Dice duel**, 2d6",
         `You:  ${renderPair(player.dice)}  = **${player.total}**`,
         `Bot:  ${renderPair(bot.dice)}  = **${bot.total}**`,
         `${label} Net: **${sign}${delta.toLocaleString()}** • Balance: **${balance.toLocaleString()}**`,

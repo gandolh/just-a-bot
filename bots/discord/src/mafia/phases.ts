@@ -117,7 +117,7 @@ async function resolveClaimedDay(client: Client, guildId: string, game: MafiaGam
     await postToThread(client, game, { embeds: [eliminatedEmbed(eliminated, game)] });
   } else {
     await postToThread(client, game, {
-      content: "🗳️ No majority reached — the day ends without an elimination.",
+      content: "🗳️ No majority reached. The day ends without an elimination.",
     });
   }
 

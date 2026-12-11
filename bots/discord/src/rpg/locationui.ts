@@ -28,20 +28,20 @@ function bountyLine(char: Character): string | null {
   if (!char.bounty) return null;
   const kind = MOB_KINDS[char.bounty.target];
   const label = kind ? `${kind.glyph} ${kind.name.toLowerCase()}s` : char.bounty.target;
-  return `🎯 Bounty: slay ${char.bounty.goal} ${label} — **${char.bounty.progress}/${char.bounty.goal}**`;
+  return `🎯 Bounty: slay ${char.bounty.goal} ${label}, **${char.bounty.progress}/${char.bounty.goal}**`;
 }
 
 function equipText(char: Character): string {
   const w = char.equipment.weapon ? ITEMS[char.equipment.weapon] : null;
   const a = char.equipment.armor ? ITEMS[char.equipment.armor] : null;
   return [
-    w ? `🗡️ ${w.label} (${w.desc ?? `+${w.atk} ATK`})` : "🗡️ — bare hands —",
-    a ? `🛡️ ${a.label} (${a.desc ?? `+${a.def} DEF`})` : "🛡️ — no armor —",
+    w ? `🗡️ ${w.label} (${w.desc ?? `+${w.atk} ATK`})` : "🗡️ bare hands",
+    a ? `🛡️ ${a.label} (${a.desc ?? `+${a.def} DEF`})` : "🛡️ no armor",
   ].join("\n");
 }
 
 function inventoryText(char: Character): string {
-  if (char.inventory.length === 0) return "— empty —";
+  if (char.inventory.length === 0) return "empty";
   const counts: Record<string, number> = {};
   for (const slug of char.inventory) counts[slug] = (counts[slug] ?? 0) + 1;
   return Object.entries(counts)
@@ -108,7 +108,7 @@ export function applyBagSelection(char: Character, slug: string): ActionResult {
   if (!item) return { ok: false, banner: "Unknown item." };
   if (item.kind === "weapon" || item.kind === "armor") return doEquip(char, slug);
   if (item.kind === "consumable") return doUseItem(char, slug);
-  return { ok: false, banner: `${item.label} can only be sold at the plaza (🏪 Town).` };
+  return { ok: false, banner: `${item.label} can only be sold at the shop (🏪 Town).` };
 }
 
 export function doBuy(char: Character, slug: string): ActionResult {
@@ -154,7 +154,7 @@ export function buildEmbed(world: World, char: Character, screen: Screen, banner
     if (banner) parts.push("", banner);
     return new EmbedBuilder()
       .setColor(0xe74c3c)
-      .setTitle(`${loc.glyph} ${loc.name} — combat`)
+      .setTitle(`${loc.glyph} Combat at ${loc.name}`)
       .setDescription(parts.join("\n"))
       .setFooter({ text: FOOTER });
   }
@@ -172,9 +172,9 @@ export function buildEmbed(world: World, char: Character, screen: Screen, banner
   if (screen === "town") {
     const lines = shopCatalog().map((i) => {
       const stat = i.atk ? `+${i.atk} ATK` : i.def ? `+${i.def} DEF` : (i.desc ?? i.kind);
-      return `${i.glyph} **${i.label}** — ${i.buy}c (${stat})`;
+      return `${i.glyph} **${i.label}**: ${i.buy}c (${stat})`;
     });
-    const parts = [statusLine(char), "", "🏪 **Plaza shop**", "", ...lines];
+    const parts = [statusLine(char), "", `🏪 **${loc.name} shop**`, "", ...lines];
     if (banner) parts.push("", banner);
     return new EmbedBuilder()
       .setColor(0x1abc9c)
@@ -195,7 +195,7 @@ export function buildEmbed(world: World, char: Character, screen: Screen, banner
       equipText(char),
       "",
       "**Bounty**",
-      bountyLine(char) ?? "— none —",
+      bountyLine(char) ?? "none",
     ];
     if (banner) parts.push("", banner);
     return new EmbedBuilder()
@@ -210,8 +210,8 @@ export function buildEmbed(world: World, char: Character, screen: Screen, banner
     const parts = [statusLine(char), ""];
     if (near.length === 0) parts.push("👥 Nobody else is here right now.");
     else {
-      parts.push("👥 **Adventurers here** — duel or trade:");
-      for (const p of near) parts.push(`${p.glyph} **${p.name}** — lvl ${p.level}`);
+      parts.push("👥 **Adventurers here**, to duel or trade:");
+      for (const p of near) parts.push(`${p.glyph} **${p.name}**, lvl ${p.level}`);
     }
     if (banner) parts.push("", banner);
     return new EmbedBuilder()
@@ -305,7 +305,7 @@ export function buildRows(world: World, char: Character, screen: Screen): Row[] 
             shopCatalog()
               .slice(0, 25)
               .map((i) => ({
-                label: `${i.label} — ${i.buy}c`,
+                label: `${i.label}, ${i.buy}c`,
                 value: i.slug,
                 emoji: i.glyph && /\p{Extended_Pictographic}/u.test(i.glyph) ? i.glyph : undefined,
               })),
@@ -323,7 +323,7 @@ export function buildRows(world: World, char: Character, screen: Screen): Row[] 
               sellable.slice(0, 25).map((slug) => {
                 const item = ITEMS[slug];
                 return {
-                  label: `${item?.label ?? slug} — ${item?.sell ?? 0}c`,
+                  label: `${item?.label ?? slug}, ${item?.sell ?? 0}c`,
                   value: slug,
                   emoji: item?.glyph && /\p{Extended_Pictographic}/u.test(item.glyph) ? item.glyph : undefined,
                 };

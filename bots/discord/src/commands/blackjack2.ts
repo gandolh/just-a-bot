@@ -75,7 +75,7 @@ function rows(table: Table): ActionRowBuilder<ButtonBuilder>[] {
 }
 
 function view(table: Table): { content: string; components: ActionRowBuilder<ButtonBuilder>[] } {
-  const lines: string[] = [`**Blackjack (2P)** — bet each: **${table.bet.toLocaleString()}**`];
+  const lines: string[] = [`**Blackjack (2P)**, bet each **${table.bet.toLocaleString()}**`];
 
   if (!table.started) {
     lines.push(
@@ -186,13 +186,13 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
   }
 
   if (table.finished) {
-    await interaction.reply({ content: "This game is already finished.", ephemeral: true });
+    await interaction.reply({ content: "Game already finished.", ephemeral: true });
     return;
   }
 
   const seat = table.seats[table.turn];
   if (interaction.user.id !== seat.userId) {
-    await interaction.reply({ content: "It's not your turn.", ephemeral: true });
+    await interaction.reply({ content: "Not your turn.", ephemeral: true });
     return;
   }
 
@@ -246,7 +246,7 @@ export const blackjack2: Command = {
       return;
     }
     if (opponent.id === challengerId) {
-      await interaction.reply({ content: "You can not challenge yourself.", ephemeral: true });
+      await interaction.reply({ content: "You can't challenge yourself.", ephemeral: true });
       return;
     }
 

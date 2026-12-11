@@ -132,7 +132,7 @@ async function handleInteraction(interaction: Interaction): Promise<void> {
       await cmd.execute(interaction);
     } catch (err) {
       log.error(`Context menu command ${interaction.commandName} failed`, err);
-      const message = "Something went wrong running that command.";
+      const message = "That command failed. Try again.";
       if (interaction.deferred || interaction.replied) {
         await interaction.followUp({ content: message, ephemeral: true }).catch(() => {});
       } else {
@@ -163,7 +163,7 @@ async function handleInteraction(interaction: Interaction): Promise<void> {
     await command.execute(interaction);
   } catch (err) {
     log.error(`Command ${interaction.commandName} failed`, err);
-    const message = "Something went wrong running that command.";
+    const message = "That command failed. Try again.";
     if (interaction.deferred || interaction.replied) {
       await interaction.followUp({ content: message, ephemeral: true }).catch(() => {});
     } else {

@@ -14,7 +14,7 @@ link with `/quote add`.
 | `/quote by user:<@user>` | Random quote from that author. |
 | `/quote list` | Paginated list (10 per page, Prev/Next buttons). |
 | `/quote remove id:<id>` | Remove by ID. Only the saver or a guild admin (Manage Messages). |
-| **Context menu: "Save Quote"** | Right-click any message → Apps → Save Quote. |
+| **Context menu: "Save quote"** | Right-click any message → Apps → Save quote. |
 
 ## How it works
 
@@ -26,7 +26,7 @@ and appends it to the guild's quote book. It first checks that the person
 quoting can read the channel (View Channel and Read Message History); for a
 private thread they must also be in the thread or have Manage Threads. Anything
 else gets "You can't quote from a channel you can't read.", because saved quotes
-are shown publicly. The context menu "Save Quote" skips the
+are shown publicly. The context menu "Save quote" skips the
 fetch — `interaction.targetMessage` is already resolved.
 
 Each quote gets an 8-character UUID fragment as its ID (e.g. `a1b2c3d4`).

@@ -73,7 +73,7 @@ async function handleSet(interaction: GuildCommandInteraction): Promise<void> {
     lastFiredYear: null,
   });
   await interaction.reply({
-    content: `Birthday set to **${fmtDate(parsed.month, parsed.day)}**. I'll wish you happy birthday in this channel each year!`,
+    content: `Birthday set to **${fmtDate(parsed.month, parsed.day)}**. I'll wish you happy birthday in this channel each year.`,
     ephemeral: true,
   });
 }
@@ -84,7 +84,7 @@ async function handleList(interaction: GuildCommandInteraction): Promise<void> {
     await interaction.reply({ content: "No birthdays recorded in this server yet.", ephemeral: true });
     return;
   }
-  const lines = birthdays.map((b) => `${fmtDate(b.month, b.day)} — <@${b.userId}>`);
+  const lines = birthdays.map((b) => `${fmtDate(b.month, b.day)}: <@${b.userId}>`);
   await interaction.reply({ content: lines.join("\n"), ephemeral: true });
 }
 

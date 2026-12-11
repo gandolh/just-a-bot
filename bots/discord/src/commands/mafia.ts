@@ -80,7 +80,7 @@ async function handleStart(interaction: GuildCommandInteraction): Promise<void> 
   let thread: ThreadChannel | null;
   try {
     thread = await (channel as TextChannel).threads.create({
-      name: "Mafia Game",
+      name: "Mafia game",
       autoArchiveDuration: 60,
       type: ChannelType.PublicThread,
     });
@@ -102,7 +102,7 @@ async function handleStart(interaction: GuildCommandInteraction): Promise<void> 
   const row = joinButton(guildId);
   await thread.send({ embeds: [embed], components: [row] });
 
-  await interaction.editReply({ content: `Mafia game lobby opened in ${thread}!` });
+  await interaction.editReply({ content: `Mafia game lobby opened in ${thread}.` });
 
   armLobbyExpiry(interaction.client, game, 60_000);
 }
@@ -132,7 +132,7 @@ async function handleJoin(interaction: GuildCommandInteraction): Promise<void> {
     };
   });
 
-  await replyEphemeral(interaction, "You have joined the Mafia lobby!");
+  await replyEphemeral(interaction, "You joined the Mafia lobby.");
   await refreshLobbyMessage(interaction.client, guildId);
 }
 
@@ -155,7 +155,7 @@ async function handleStartNow(interaction: GuildCommandInteraction): Promise<voi
 
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   await launchGame(interaction.client, guildId);
-  await interaction.editReply({ content: "Game started!" });
+  await interaction.editReply({ content: "Game started." });
 }
 
 async function handleVote(interaction: GuildCommandInteraction): Promise<void> {
@@ -177,7 +177,7 @@ async function handleVote(interaction: GuildCommandInteraction): Promise<void> {
     return;
   }
   if (target.id === interaction.user.id) {
-    await replyEphemeral(interaction, "You cannot vote for yourself.");
+    await replyEphemeral(interaction, "You can't vote for yourself.");
     return;
   }
 
@@ -217,7 +217,7 @@ async function handleStatus(interaction: GuildCommandInteraction): Promise<void>
     `**Day:** ${game.day}`,
     `**Alive (${alive.length}):** ${alive.map((p) => `<@${p.userId}>`).join(", ")}`,
   ];
-  const embed = new EmbedBuilder().setColor(0x5865f2).setTitle("Mafia — Status").setDescription(lines.join("\n"));
+  const embed = new EmbedBuilder().setColor(0x5865f2).setTitle("Mafia status").setDescription(lines.join("\n"));
   await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
 }
 
@@ -281,7 +281,7 @@ async function handleJoinButton(interaction: ButtonInteraction, guildId: string)
     };
   });
 
-  await interaction.reply({ content: "You joined the Mafia lobby!", ephemeral: true });
+  await interaction.reply({ content: "You joined the Mafia lobby.", ephemeral: true });
   await refreshLobbyMessage(interaction.client, guildId);
 }
 

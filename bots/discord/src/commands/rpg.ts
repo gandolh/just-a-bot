@@ -9,7 +9,7 @@ import {
 import type { Command, GuildCommandInteraction } from "./types.ts";
 import { type Character, type World, cleanCharacterName, updateWorld } from "../rpg/world.ts";
 import { rollBounty } from "../rpg/bounty.ts";
-import { STARTING_LOCATION } from "../rpg/locations.ts";
+import { STARTING_LOCATION, hubPlace } from "../rpg/locations.ts";
 import { buildLocationView } from "../rpg/locationui.ts";
 
 const PC_GLYPHS = ["🧙", "🧝", "🧛", "🧟", "🧞", "🧜", "🦸", "🥷", "👤", "🧚"];
@@ -57,9 +57,9 @@ export function makeCharacter(
 const data = new SlashCommandBuilder()
   .setName("rpg")
   .setDescription("Drop-in multiplayer RPG: explore, fight, loot, level up")
-  .addSubcommand((s) => s.setName("start").setDescription("Enter the world — creates your character the first time"))
+  .addSubcommand((s) => s.setName("start").setDescription("Enter the world. Creates your character the first time."))
   .addSubcommand((s) =>
-    s.setName("exit").setDescription("Step away — close the controller; you stay safe in the world"),
+    s.setName("exit").setDescription("Step away. Closes the controller; you stay safe in the world."),
   )
   .addSubcommand((s) => s.setName("help").setDescription("How to play"));
 
@@ -98,12 +98,12 @@ async function handleStart(interaction: GuildCommandInteraction, userId: string)
   if (!hasChar) {
     const embed = new EmbedBuilder()
       .setColor(0x2ecc71)
-      .setTitle("🗺️ Welcome, adventurer")
+      .setTitle("🗺️ No character yet")
       .setDescription(
         [
           "You have no character in this world yet.",
           "",
-          "Press **Create character** to choose a name (and an optional emoji), then you will spawn at the plaza and the controller opens automatically.",
+          `Press **Create character** to choose a name (and an optional emoji), then you will spawn at ${hubPlace(world)} and the controller opens automatically.`,
         ].join("\n"),
       );
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -140,7 +140,7 @@ async function handleExit(interaction: GuildCommandInteraction, userId: string):
     return;
   }
   await interaction.reply({
-    content: "🚪 You step away from the world. You are safe — mobs cannot reach you. Use `/rpg start` to return.",
+    content: "🚪 You step away from the world. You are safe. Mobs cannot reach you. Use `/rpg start` to return.",
     ephemeral: true,
   });
 }
@@ -148,20 +148,20 @@ async function handleExit(interaction: GuildCommandInteraction, userId: string):
 async function handleHelp(interaction: ChatInputCommandInteraction): Promise<void> {
   const embed = new EmbedBuilder()
     .setColor(0x16a085)
-    .setTitle("🗺️ /rpg — how to play")
+    .setTitle("🗺️ How to play /rpg")
     .setDescription(
       [
-        "**`/rpg start`** — enter the world. The first time you create a character; after that it drops you straight back where you left off.",
-        "You are always **at a place** — the Plaza and the wilds beyond it. A place shows what you can do and where you can go:",
-        "• **🔍 Explore** — search the area: you might run into a foe (→ a fight), find loot or coins, or just flavour.",
-        "• **🏕️ Rest** — recover some HP.",
-        "• **Travel buttons** — move to a connected place. The further from the Plaza, the more dangerous — and travel itself can be ambushed.",
-        "• **🎒 Bag** — equip/use items. **📋 Me** — sheet & bounty. **🏪 Town** (at the Plaza) — buy/sell.",
-        "• **👥 Nearby** — appears when another adventurer is in the same place; open it to **⚔ Duel** or **🤝 Trade**.",
-        "• **🚪 Exit** — step away; your character stays safe in the world until you `/rpg start` again.",
+        "**`/rpg start`**: enter the world. The first time you create a character; after that it drops you straight back where you left off.",
+        "You are always **at a place**, the hub or the wilds beyond it. A place shows what you can do and where you can go:",
+        "• **🔍 Explore**: search the area. You might run into a foe (→ a fight), find loot or coins, or just flavour.",
+        "• **🏕️ Rest**: recover some HP.",
+        "• **Travel buttons**: move to a connected place. The further from the hub, the more dangerous, and travel itself can be ambushed.",
+        "• **🎒 Bag**: equip/use items. **📋 Me**: sheet & bounty. **🏪 Town** (at the hub): buy/sell.",
+        "• **👥 Nearby**: appears when another adventurer is in the same place; open it to **⚔ Duel** or **🤝 Trade**.",
+        "• **🚪 Exit**: step away; your character stays safe in the world until you `/rpg start` again.",
         "",
-        "**Combat** — turn-based: **⚔ Attack**, **🏃 Flee**, or **🧪 Potion**. Math is `d20 + ATK vs 10 + DEF`; nat 1 misses, nat 20 crits.",
-        "**Death** — you wake at the Plaza, lighter of coin. Equipment is never lost.",
+        "**Combat**: turn-based. **⚔ Attack**, **🏃 Flee** or **🧪 Potion**. Math is `d20 + ATK vs 10 + DEF`; nat 1 misses, nat 20 crits.",
+        "**Death**: you wake at the hub, lighter of coin. Equipment is never lost.",
       ].join("\n"),
     );
   await interaction.reply({ embeds: [embed], ephemeral: true });

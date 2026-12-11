@@ -51,7 +51,7 @@ export const ITEMS: Record<string, ItemDef> = {
     kind: "weapon",
     atk: 5,
     sell: 140,
-    desc: "+5 ATK (drop only — trolls)",
+    desc: "+5 ATK (drop only from trolls)",
   },
   "leather-armor": {
     slug: "leather-armor",
@@ -88,7 +88,7 @@ export const ITEMS: Record<string, ItemDef> = {
     glyph: "🟢",
     kind: "material",
     sell: 2,
-    desc: "Sells at the plaza shop",
+    desc: "Sells at the shop",
   },
   "wolf-pelt": {
     slug: "wolf-pelt",
@@ -96,7 +96,7 @@ export const ITEMS: Record<string, ItemDef> = {
     glyph: "🐺",
     kind: "material",
     sell: 6,
-    desc: "Sells at the plaza shop",
+    desc: "Sells at the shop",
   },
   "troll-tooth": {
     slug: "troll-tooth",
@@ -104,7 +104,7 @@ export const ITEMS: Record<string, ItemDef> = {
     glyph: "🦷",
     kind: "material",
     sell: 15,
-    desc: "Sells at the plaza shop",
+    desc: "Sells at the shop",
   },
 };
 

@@ -43,7 +43,7 @@ function gameView(
   const playerVal = handValue(game.player);
   const dealerShown = opts.reveal ? handValue(game.dealer).total : "?";
   const lines = [
-    `**Blackjack** — bet: **${game.bet.toLocaleString()}**${game.doubled ? " (doubled)" : ""}`,
+    `**Blackjack**, bet **${game.bet.toLocaleString()}**${game.doubled ? " (doubled)" : ""}`,
     `Dealer: ${renderHand(game.dealer, !opts.reveal)}  (${dealerShown})`,
     `You:    ${renderHand(game.player)}  (${playerVal.total}${playerVal.soft ? " soft" : ""})`,
   ];

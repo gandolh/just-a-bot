@@ -16,10 +16,10 @@ export function lobbyEmbed(game: MafiaGame): EmbedBuilder {
   const players = Object.values(game.players);
   const list = players.length
     ? players.map((p) => `• <@${p.userId}>`).join("\n")
-    : "_No players yet — click Join or use `/mafia join`_";
+    : "_No players yet. Click Join or use `/mafia join`_";
   return new EmbedBuilder()
     .setColor(LOBBY_COLOR)
-    .setTitle("🎭 Mafia — Lobby Open")
+    .setTitle("🎭 Mafia lobby open")
     .setDescription(
       [
         `Started by <@${game.starterId}>`,
@@ -34,7 +34,7 @@ export function lobbyEmbed(game: MafiaGame): EmbedBuilder {
 
 export function joinButton(guildId: string): ActionRowBuilder<ButtonBuilder> {
   return new ActionRowBuilder<ButtonBuilder>().addComponents(
-    new ButtonBuilder().setCustomId(`maf:join:${guildId}`).setLabel("Join Game").setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId(`maf:join:${guildId}`).setLabel("Join game").setStyle(ButtonStyle.Primary),
   );
 }
 
@@ -42,7 +42,7 @@ export function gameStartedEmbed(game: MafiaGame): EmbedBuilder {
   const count = Object.keys(game.players).length;
   return new EmbedBuilder()
     .setColor(DAY_COLOR)
-    .setTitle(`☀️ Day ${game.day} — The game begins`)
+    .setTitle(`☀️ Day ${game.day}. The game begins`)
     .setDescription(
       [
         `**${count} players** have gathered. Roles have been assigned via DM.`,
@@ -92,7 +92,7 @@ export function nightEmbed(game: MafiaGame): EmbedBuilder {
     .setTitle(`🌙 Night ${game.day}`)
     .setDescription(
       [
-        "The town sleeps. Role players — check your DMs to take your night action.",
+        "The town sleeps. Role players, check your DMs to take your night action.",
         "The night ends in 2 minutes or when all actions are submitted.",
       ].join("\n"),
     );
@@ -102,12 +102,12 @@ export function nightResultEmbed(killed: Player | null, savedMessage: boolean): 
   if (savedMessage || !killed) {
     return new EmbedBuilder()
       .setColor(DAY_COLOR)
-      .setTitle("☀️ Morning — A peaceful night")
+      .setTitle("☀️ Morning. A peaceful night")
       .setDescription("The night passed without incident. Everyone woke up safely.");
   }
   return new EmbedBuilder()
     .setColor(DEAD_COLOR)
-    .setTitle(`☀️ Morning — A body was found`)
+    .setTitle(`☀️ Morning. A body was found`)
     .setDescription(`<@${killed.userId}> (**${killed.tag}**) was found dead. They were the **${killed.role}**.`);
 }
 
@@ -117,7 +117,7 @@ export function winEmbed(winner: "town" | "mafia", game: MafiaGame): EmbedBuilde
     ? "All mafia members have been eliminated. The town is safe!"
     : "The mafia now outnumbers the town. Darkness wins.";
   const allPlayers = Object.values(game.players);
-  const roleLines = allPlayers.map((p) => `<@${p.userId}> — **${p.role}**${p.alive ? "" : " (eliminated)"}`).join("\n");
+  const roleLines = allPlayers.map((p) => `<@${p.userId}>: **${p.role}**${p.alive ? "" : " (eliminated)"}`).join("\n");
   return new EmbedBuilder()
     .setColor(isTown ? WIN_COLOR : DEAD_COLOR)
     .setTitle(isTown ? "🎉 Town wins!" : "🩸 Mafia wins!")

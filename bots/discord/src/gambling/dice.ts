@@ -23,5 +23,5 @@ export function resolveDuel(
 ): { outcome: DiceOutcome; delta: number; label: string } {
   if (playerTotal > botTotal) return { outcome: "win", delta: bet, label: "You win!" };
   if (playerTotal < botTotal) return { outcome: "lose", delta: -bet, label: "You lose." };
-  return { outcome: "push", delta: 0, label: "Push — stake returned." };
+  return { outcome: "push", delta: 0, label: "Push. Stake returned." };
 }

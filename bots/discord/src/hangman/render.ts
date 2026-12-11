@@ -15,7 +15,7 @@ export function renderState(game: HangmanGame): string {
   const gallows = frame.join("\n");
 
   const wordDisplay = game.revealed.join(" ");
-  const wrongDisplay = game.wrongLetters.length > 0 ? game.wrongLetters.join(", ") : "—";
+  const wrongDisplay = game.wrongLetters.length > 0 ? game.wrongLetters.join(", ") : "none";
 
   const lines = [
     `**Category:** ${game.category}`,

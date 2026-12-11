@@ -46,7 +46,7 @@ export function rollExplore(world: World, char: Character, loc: LocationDef): Ex
   if (r < 0.87) {
     const amount = 2 + Math.floor(Math.random() * (loc.danger * 6 + 4));
     char.coins += amount;
-    return { kind: "coins", amount, text: `🪙 You find a small purse — **${amount}** coins.` };
+    return { kind: "coins", amount, text: `🪙 You find a small purse with **${amount}** coins.` };
   }
   return { kind: "flavor", text: pick(FLAVOR) };
 }

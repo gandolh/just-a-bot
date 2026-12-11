@@ -100,9 +100,7 @@ export const img: Command = {
     } catch (err) {
       log.error(`[${reqId}] failed after ${Math.round(performance.now() - t0)}ms`, err);
       await interaction
-        .editReply(
-          "Sorry, I could not generate that image (the upload to Discord may have timed out). Please try again.",
-        )
+        .editReply("I could not generate that image (the upload to Discord may have timed out). Try again.")
         .catch(() => {});
     }
   },

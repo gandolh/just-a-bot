@@ -1,6 +1,7 @@
 import { type Character, MOB_KINDS, type World, crier, effectiveStats, levelFor } from "./world.ts";
 import { ITEMS } from "./items.ts";
 import { type BountyClaim, onKill } from "./bounty.ts";
+import { hubPlace } from "./locations.ts";
 
 export interface KillResult {
   xp: number;
@@ -57,7 +58,7 @@ export function fightRound(world: World, char: Character): RoundResult {
     enc.mobHp -= a.damage;
     playerLog = `${char.glyph} You hit the ${glyph} ${name} for **${a.damage}**${a.crit ? " 💥 crit!" : ""}`;
   } else {
-    playerLog = `${char.glyph} You swing at the ${glyph} ${name} — miss.`;
+    playerLog = `${char.glyph} You swing at the ${glyph} ${name}. Miss.`;
   }
 
   if (enc.mobHp <= 0) {
@@ -72,7 +73,7 @@ export function fightRound(world: World, char: Character): RoundResult {
     char.hp -= c.damage;
     mobLog = `${glyph} The ${name} strikes you for **${c.damage}**${c.crit ? " 💥 crit!" : ""}`;
   } else {
-    mobLog = `${glyph} The ${name} lunges — miss.`;
+    mobLog = `${glyph} The ${name} lunges. Miss.`;
   }
 
   if (char.hp <= 0) {
@@ -100,7 +101,7 @@ export function fleeEncounter(world: World, char: Character): { escaped: boolean
     }
     return {
       escaped: true,
-      log: `🏃 You flee — the ${kind?.name ?? "foe"} catches you for **${c.damage}** on the way out.`,
+      log: `🏃 You flee. The ${kind?.name ?? "foe"} catches you for **${c.damage}** on the way out.`,
     };
   }
   return { escaped: true, log: "🏃 You break away, narrowly dodging a parting blow." };
@@ -148,7 +149,7 @@ function awardKill(world: World, char: Character, mobKind: string): KillResult {
 
 function handleDeath(world: World, char: Character): void {
   char.deaths++;
-  crier(world, `💀 ${char.glyph} **${char.name}** fell in the wild and was carried back to the plaza.`);
+  crier(world, `💀 ${char.glyph} **${char.name}** fell in the wild and was carried back to ${hubPlace(world)}.`);
   char.hp = char.maxHp;
   char.encounter = null;
   const dropped = Math.floor(char.coins / 2);

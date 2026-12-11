@@ -23,7 +23,7 @@ function formatLocalTime(tz: string): string {
   const hh = String(Math.floor(absMin / 60)).padStart(2, "0");
   const mm = String(absMin % 60).padStart(2, "0");
 
-  return `${timeStr} — UTC${sign}${hh}:${mm}`;
+  return `${timeStr}, UTC${sign}${hh}:${mm}`;
 }
 
 function getUtcOffsetMinutes(tz: string): number {
@@ -45,7 +45,7 @@ function getUtcOffsetMinutes(tz: string): number {
 
 const data = new SlashCommandBuilder()
   .setName("clock")
-  .setDescription("World clock — see what time it is for everyone")
+  .setDescription("World clock. See what time it is for everyone.")
   .addSubcommand((sub) =>
     sub
       .setName("set")
@@ -124,7 +124,7 @@ export const clock: Command = {
 
       const fallbackEmbed = new EmbedBuilder()
         .setColor(0x3498db)
-        .setTitle("🕐 World Clock")
+        .setTitle("🕐 World clock")
         .setDescription(fallbackLines.join("\n\n"))
         .setFooter({ text: new Date().toUTCString() });
 
@@ -141,7 +141,7 @@ export const clock: Command = {
 
     const embed = new EmbedBuilder()
       .setColor(0x3498db)
-      .setTitle("🕐 World Clock")
+      .setTitle("🕐 World clock")
       .setDescription(lines.join("\n\n"))
       .setFooter({ text: new Date().toUTCString() });
 

@@ -95,10 +95,10 @@ test("elapsed time moves on while playing and holds while paused", () => {
 });
 
 test("now playing shows title, artist, album and elapsed over total", () => {
-  assert.equal(nowPlayingText(player(), 1_000_000), "**Slow River** — Ana Marin · Low Water\n`1:01 / 3:20`");
+  assert.equal(nowPlayingText(player(), 1_000_000), "**Slow River**, Ana Marin · Low Water\n`1:01 / 3:20`");
   assert.equal(
     nowPlayingText(player({ state: "paused" }), 1_000_000),
-    "**Slow River** — Ana Marin · Low Water\n`1:01 / 3:20` (paused)",
+    "**Slow River**, Ana Marin · Low Water\n`1:01 / 3:20` (paused)",
   );
   assert.equal(nowPlayingText(player({ state: "idle", track: null }), 0), "Nothing is playing.");
   assert.equal(nowPlayingText(player({ online: false }), 0), "The player is offline.");
@@ -120,8 +120,8 @@ test("the queue lists ten entries with who added them, and counts the rest", () 
   }));
   const text = queueText(player({ queue }), 1_000_000);
   assert.match(text, /^Now: \*\*Slow River\*\*/);
-  assert.match(text, /1\. \*\*Song 0\*\* — Band \(added by Default\)/);
-  assert.match(text, /10\. \*\*Song 9\*\* — Band \(added by Dana\)/);
+  assert.match(text, /1\. \*\*Song 0\*\*, Band \(added by Default\)/);
+  assert.match(text, /10\. \*\*Song 9\*\*, Band \(added by Dana\)/);
   assert.doesNotMatch(text, /Song 10\b/);
   assert.match(text, /…and 3 more$/);
   assert.match(queueText(player(), 0), /The queue is empty/);
@@ -136,7 +136,7 @@ test("ten long entries still fit in one Discord message", () => {
   }));
   const text = queueText(player({ track: track("x", long("T"), long("A"), long("B")), queue }), 1_000_000);
   assert.ok(text.length <= 2000, `${text.length} characters`);
-  assert.match(text, /\*\*t{59}…\*\* — a{39}… · b{39}… \(added by n{31}…\)/);
+  assert.match(text, /\*\*t{59}…\*\*, a{39}… · b{39}… \(added by n{31}…\)/);
   assert.match(text, /…and \d+ more$/, "the entries left out are counted");
   const listed = text.split("\n").filter((line) => /^\d+\. /.test(line)).length;
   assert.equal(listed + Number(text.match(/…and (\d+) more$/)![1]), 10);

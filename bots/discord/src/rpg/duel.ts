@@ -106,7 +106,7 @@ export function runDuel(world: World, duelId: string): DuelRunResult | null {
         `${a.glyph} **${a.name}** hits ${b.glyph} **${b.name}** for **${aSwing.damage}**${aSwing.crit ? " 💥 crit!" : ""} (${Math.max(0, bHp)} HP left)`,
       );
     } else {
-      log.push(`${a.glyph} **${a.name}** swings at ${b.glyph} **${b.name}** — miss.`);
+      log.push(`${a.glyph} **${a.name}** swings at ${b.glyph} **${b.name}**. Miss.`);
     }
     if (bHp <= 0) break;
 
@@ -117,7 +117,7 @@ export function runDuel(world: World, duelId: string): DuelRunResult | null {
         `${b.glyph} **${b.name}** hits ${a.glyph} **${a.name}** for **${bSwing.damage}**${bSwing.crit ? " 💥 crit!" : ""} (${Math.max(0, aHp)} HP left)`,
       );
     } else {
-      log.push(`${b.glyph} **${b.name}** swings at ${a.glyph} **${a.name}** — miss.`);
+      log.push(`${b.glyph} **${b.name}** swings at ${a.glyph} **${a.name}**. Miss.`);
     }
   }
 

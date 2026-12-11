@@ -25,7 +25,7 @@ export const give: Command = {
     }
     if (target.id === giverId) {
       await interaction.reply({
-        content: "You can not give coins to yourself.",
+        content: "You can't give coins to yourself.",
         ephemeral: true,
       });
       return;

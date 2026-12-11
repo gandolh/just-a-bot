@@ -26,7 +26,7 @@ One guide per feature, under `discord/`:
 | [gambling](discord/gambling/README.md) | `/coins` `/give` `/slots` `/blackjack` `/blackjack2` `/dice` `/dice2` |
 | [rpg](discord/rpg/README.md) | `/rpg` |
 | [leaderboards](discord/leaderboards/README.md) | `/top` |
-| [quotes](discord/quotes/README.md) | `/quote` and the Save Quote message menu |
+| [quotes](discord/quotes/README.md) | `/quote` and the Save quote message menu |
 | [reminders](discord/reminders/README.md) | `/remindme` `/birthday` |
 | [hangman](discord/hangman/README.md) | `/hangman` |
 | [trivia](discord/trivia/README.md) | `/trivia` |

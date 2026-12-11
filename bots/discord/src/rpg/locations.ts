@@ -26,9 +26,9 @@ const TEMPLATES: LocationTemplate[] = [
   {
     id: "plaza",
     glyph: "🟧",
-    names: ["The Plaza", "Last Light", "The Hollow Market", "Travellers’ Rest"],
+    names: ["The Plaza", "Last Light", "The Hollow Market", "Travellers' Rest"],
     description:
-      "A cobbled square ringed by lantern-light. Merchants haggle and the wounded rest here — the only truly safe ground for miles.",
+      "A cobbled square ringed by lantern-light. Merchants haggle and the wounded rest here. It is the only truly safe ground for miles.",
     danger: 0,
     exits: ["meadow", "forest", "river"],
     mobs: [],
@@ -39,7 +39,7 @@ const TEMPLATES: LocationTemplate[] = [
     glyph: "🟩",
     names: ["The Green Verge", "Open Meadow", "Sunless Fields"],
     description:
-      "Tall grass sways over gentle hills. Slimes ooze between the tussocks — a place for green adventurers to cut their teeth.",
+      "Tall grass sways over gentle hills. Slimes ooze between the tussocks, a place for green adventurers to cut their teeth.",
     danger: 1,
     exits: ["plaza", "forest", "hills"],
     mobs: ["slime", "goblin"],
@@ -49,7 +49,7 @@ const TEMPLATES: LocationTemplate[] = [
     glyph: "🌲",
     names: ["The North Woods", "Tangle Pines", "Whisperwood"],
     description:
-      "Crowded pines swallow the path. Something rustles in the undergrowth — goblins and wolves den in here.",
+      "Crowded pines swallow the path. Something rustles in the undergrowth. Goblins and wolves den in here.",
     danger: 2,
     exits: ["plaza", "meadow", "deepwoods"],
     mobs: ["goblin", "wolf"],
@@ -116,3 +116,8 @@ export function getLocation(world: World, id: string): LocationDef | null {
 }
 
 export const STARTING_LOCATION = "plaza";
+
+export function hubPlace(world: World): string {
+  const name = getLocation(world, STARTING_LOCATION)?.name ?? "the hub";
+  return name.replace(/^The /, "the ");
+}

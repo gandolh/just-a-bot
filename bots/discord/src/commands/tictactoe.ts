@@ -30,7 +30,7 @@ function renderBoard(match: Match): {
   components: ActionRowBuilder<ButtonBuilder>[];
 } {
   const { game } = match;
-  const header = `**Tic-Tac-Toe** — ${userTag(match.xUserId)} (❌) vs ${userTag(match.oUserId)} (⭕)`;
+  const header = `**Tic-tac-toe**, ${userTag(match.xUserId)} (❌) vs ${userTag(match.oUserId)} (⭕)`;
   let status: string;
   if (game.winner === "draw") status = "🤝 Draw.";
   else if (game.winner) {
@@ -88,7 +88,7 @@ export async function handleTicTacToeButton(interaction: ButtonInteraction): Pro
 
   const expectedId = currentPlayerId(match);
   if (expectedId === null) {
-    await interaction.reply({ content: "Waiting on the bot — try again.", ephemeral: true });
+    await interaction.reply({ content: "Waiting on the bot. Try again.", ephemeral: true });
     return;
   }
   if (interaction.user.id !== expectedId) {
@@ -116,7 +116,7 @@ export const tictactoe: Command = {
     .setName("tictactoe")
     .setDescription("Play tic-tac-toe (vs bot or vs another user)")
     .addUserOption((opt) =>
-      opt.setName("opponent").setDescription("Opponent — leave empty to play against the bot").setRequired(false),
+      opt.setName("opponent").setDescription("Opponent. Leave empty to play against the bot.").setRequired(false),
     ),
   async execute(interaction: ChatInputCommandInteraction) {
     const opponent = interaction.options.getUser("opponent");

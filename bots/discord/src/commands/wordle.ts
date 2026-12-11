@@ -64,7 +64,7 @@ export async function handleWordleMessage(message: Message): Promise<void> {
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
       await message
-        .reply(`Couldn't delete this thread — I'm probably missing the **Manage Threads** permission.\n\`${reason}\``)
+        .reply(`Couldn't delete this thread. I'm probably missing the **Manage Threads** permission.\n\`${reason}\``)
         .catch(() => {});
     }
     return;
@@ -100,7 +100,7 @@ export async function handleWordleMessage(message: Message): Promise<void> {
       `💀 Out of guesses. The word was **${game.target.toUpperCase()}**. Posting result to the channel and closing this thread…`,
     );
   } else {
-    lines.push("", `Guess ${game.guesses.length}/${MAX_ATTEMPTS} — **${remaining}** left.`);
+    lines.push("", `Guess ${game.guesses.length}/${MAX_ATTEMPTS}, **${remaining}** left.`);
   }
 
   await message.reply(lines.join("\n")).catch(() => {});
@@ -136,7 +136,7 @@ export const wordle: Command = {
       [
         `Guess the ${WORD_LENGTH}-letter word. You have **${MAX_ATTEMPTS}** attempts.`,
         "🟩 = right letter, right spot · 🟨 = right letter, wrong spot · ⬛ = not in word",
-        "Type your guess in this thread. Type `delete` to remove the thread early — otherwise it closes automatically when the game ends and the result is posted in the channel.",
+        "Type your guess in this thread. Type `delete` to remove the thread early. Otherwise it closes automatically when the game ends and the result is posted in the channel.",
       ].join("\n"),
     );
   },

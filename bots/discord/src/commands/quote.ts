@@ -75,7 +75,7 @@ export const quote: Command = {
   },
 };
 
-const saveQuoteData = new ContextMenuCommandBuilder().setName("Save Quote").setType(ApplicationCommandType.Message);
+const saveQuoteData = new ContextMenuCommandBuilder().setName("Save quote").setType(ApplicationCommandType.Message);
 
 export const saveQuoteMenu: ContextMenuCommand = {
   data: saveQuoteData,
@@ -95,7 +95,7 @@ export const saveQuoteMenu: ContextMenuCommand = {
       savedBy: interaction.user.id,
     });
     await interaction.reply({
-      content: `Quote saved! ID: \`${q.id}\``,
+      content: `Quote saved. ID: \`${q.id}\``,
       ephemeral: true,
     });
   },
@@ -152,7 +152,7 @@ async function handleAdd(interaction: ChatInputCommandInteraction): Promise<void
     savedBy: interaction.user.id,
   });
 
-  await interaction.editReply(`Quote saved! ID: \`${q.id}\``);
+  await interaction.editReply(`Quote saved. ID: \`${q.id}\``);
 }
 
 async function handleRandom(interaction: GuildCommandInteraction): Promise<void> {
@@ -214,7 +214,7 @@ async function handleList(
 
   const embed = new EmbedBuilder()
     .setColor(0x5865f2)
-    .setTitle(`Quote Book — Page ${safePage + 1} / ${totalPages}`)
+    .setTitle(`Quote book, page ${safePage + 1} / ${totalPages}`)
     .setDescription(
       slice
         .map((q) => `\`${q.id}\` **${q.authorTag}**: ${q.content.slice(0, 80)}${q.content.length > 80 ? "…" : ""}`)

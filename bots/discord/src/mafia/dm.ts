@@ -38,7 +38,7 @@ export async function sendNightActionDms(client: Client, game: MafiaGame): Promi
       const user = await client.users.fetch(mafiaMember.userId);
       const embed = new EmbedBuilder()
         .setColor(0xed4245)
-        .setTitle("🌙 Night — Choose a target to eliminate")
+        .setTitle("🌙 Night. Choose a target to eliminate")
         .setDescription("Select a town player to eliminate tonight.");
       const rows = nightKillButtons(aliveNonMafia, game.guildId);
       if (rows.length > 0) {
@@ -55,7 +55,7 @@ export async function sendNightActionDms(client: Client, game: MafiaGame): Promi
       const user = await client.users.fetch(doctor.userId);
       const embed = new EmbedBuilder()
         .setColor(0x57f287)
-        .setTitle("🌙 Night — Choose a player to protect")
+        .setTitle("🌙 Night. Choose a player to protect")
         .setDescription("Select a player to save from elimination tonight. You may protect yourself.");
       const rows = nightSaveButtons(alive, game.guildId);
       if (rows.length > 0) {

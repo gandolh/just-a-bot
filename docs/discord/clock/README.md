@@ -18,7 +18,7 @@ A single slash command, `/clock <sub>`:
 Alice: /clock set timezone:America/New_York
 Bob:   /clock set timezone:Europe/Bucharest
 Alice: /clock show
-  → 🕐 World Clock
+  → 🕐 World clock
       Alice (America/New_York)
       3:42 PM — UTC-04:00
 

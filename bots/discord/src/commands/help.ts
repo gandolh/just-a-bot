@@ -26,11 +26,11 @@ const GROUPS: Record<string, Group> = {
     text: [
       "A shared text adventure per server. Explore places, fight, loot, level up.",
       "",
-      "**`/rpg start`** — enter the world (creates your character the first time). You appear at a place with buttons for what to do and where to go.",
-      "**`/rpg exit`** — step away; your character stays safe until you return.",
+      "**`/rpg start`**: enter the world (creates your character the first time). You appear at a place with buttons for what to do and where to go.",
+      "**`/rpg exit`**: step away; your character stays safe until you return.",
       "",
-      "🔍 Explore to find foes and loot, travel between places (further = deadlier), 🏪 shop at the Plaza, and 👥 duel/trade anyone sharing your location.",
-      "Die → you wake at the Plaza, lighter of coin. Equipment is never lost.",
+      "🔍 Explore to find foes and loot, travel between places (further = deadlier), 🏪 shop at the hub, and 👥 duel/trade anyone sharing your location.",
+      "Die → you wake at the hub, lighter of coin. Equipment is never lost.",
     ].join("\n"),
   },
   social: { title: "Social", emoji: "💬" },
@@ -82,7 +82,7 @@ function commandLines(command: Command): string[] {
     return [];
   });
   const forms = subs.length > 0 ? subs : [[json.name, json.description] as [string, string]];
-  return forms.map(([name, description]) => `\`/${name}\` — ${description}`);
+  return forms.map(([name, description]) => `\`/${name}\`: ${description}`);
 }
 
 const FIELD_VALUE_MAX = 1024;
@@ -117,7 +117,7 @@ export function buildHelpFields(): APIEmbedField[] {
     linesOf(key).push(...commandLines(command));
   }
   for (const menu of catalog.menus) {
-    linesOf("social").push(`**${menu.data.name}** — right-click a message → Apps`);
+    linesOf("social").push(`**${menu.data.name}**: right-click a message → Apps`);
   }
 
   const fields: APIEmbedField[] = [];
@@ -139,7 +139,7 @@ export const help: Command = {
   data: new SlashCommandBuilder().setName("help").setDescription("Show all available commands"),
   async execute(interaction) {
     const embed = new EmbedBuilder()
-      .setTitle("just-a-bot — commands")
+      .setTitle("just-a-bot commands")
       .setColor(0x5865f2)
       .setDescription("Coins are hypothetical. No real payments are made.")
       .addFields(buildHelpFields());

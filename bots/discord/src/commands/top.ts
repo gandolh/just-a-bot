@@ -5,8 +5,8 @@ import { type Category, getLeaderboard } from "../leaderboard/queries.ts";
 const CATEGORY_LABELS: Record<Category, { title: string; unit: string; global: boolean }> = {
   coins: { title: "Coins", unit: "coins", global: true },
   "rpg-xp": { title: "RPG XP", unit: "XP", global: false },
-  "rpg-kills": { title: "RPG Kills", unit: "kills", global: false },
-  "rpg-coins": { title: "RPG Coins", unit: "coins", global: false },
+  "rpg-kills": { title: "RPG kills", unit: "kills", global: false },
+  "rpg-coins": { title: "RPG coins", unit: "coins", global: false },
 };
 
 const data = new SlashCommandBuilder()
@@ -20,8 +20,8 @@ const data = new SlashCommandBuilder()
       .addChoices(
         { name: "Coins (wallet)", value: "coins" },
         { name: "RPG XP", value: "rpg-xp" },
-        { name: "RPG Kills", value: "rpg-kills" },
-        { name: "RPG Coins", value: "rpg-coins" },
+        { name: "RPG kills", value: "rpg-kills" },
+        { name: "RPG coins", value: "rpg-coins" },
       ),
   );
 
@@ -49,7 +49,7 @@ export const top: Command = {
     const lines = entries.map((e, i) => {
       const memberName = members?.get(e.userId)?.displayName;
       const displayName = e.label ?? memberName ?? "Unknown user";
-      return `**${i + 1}.** ${displayName} — ${e.score.toLocaleString()} ${meta.unit}`;
+      return `**${i + 1}.** ${displayName}: ${e.score.toLocaleString()} ${meta.unit}`;
     });
 
     const footerParts: string[] = [new Date().toUTCString()];

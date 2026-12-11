@@ -40,7 +40,7 @@ Every slash command the bot registers, with the description Discord shows for it
 | [`/trivia`](docs/discord/trivia/README.md) | `[category] [difficulty]` | Start a multiple-choice trivia question |
 | [`/rpg`](docs/discord/rpg/README.md) | `start`, `exit`, `help` | Drop-in multiplayer RPG: explore, fight, loot, level up |
 | [`/quote`](docs/discord/quotes/README.md) | `add link`, `random`, `search text`, `by user`, `list`, `remove id` | Save and recall memorable server messages |
-| [Save Quote](docs/discord/quotes/README.md) | right-click a message, then Apps | A message menu entry with no description; it saves that message as a quote |
+| [Save quote](docs/discord/quotes/README.md) | right-click a message, then Apps | A message menu entry with no description; it saves that message as a quote |
 | [`/confess`](docs/discord/confessions/README.md) | `set-channel channel`, `submit text` | Anonymous confession box |
 | [`/birthday`](docs/discord/reminders/README.md) | `set date`, `list`, `remove` | Set or view birthdays in this server |
 | [`/remindme`](docs/discord/reminders/README.md) | `set when text`, `list`, `cancel id` | Set or manage personal reminders |

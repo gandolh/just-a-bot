@@ -13,7 +13,7 @@ async function expireSession(sessionId: string): Promise<void> {
   if (session.winner !== null) return;
 
   const correctAnswer = session.options[session.correctIdx];
-  const embed = buildEmbed(session, `⏱️ Time's up — the answer was: **${correctAnswer}**`);
+  const embed = buildEmbed(session, `⏱️ Time's up. The answer was **${correctAnswer}**`);
   const row = buildButtons(sessionId, true, session.correctIdx);
 
   await session.interaction.editReply({ embeds: [embed], components: [row] }).catch(() => {});
@@ -32,7 +32,7 @@ export async function handleTriviaButton(interaction: ButtonInteraction): Promis
 
   const now = Date.now();
   if (session.winner !== null || now > session.expiresAt) {
-    await interaction.reply({ content: "⏱️ Too late! This round is already over.", ephemeral: true });
+    await interaction.reply({ content: "⏱️ Too late. This round is already over.", ephemeral: true });
     return;
   }
 

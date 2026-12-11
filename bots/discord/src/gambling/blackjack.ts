@@ -167,7 +167,7 @@ export async function settleHand(
   let label: string;
   if (p > 21) {
     delta = -stake;
-    label = "busts — loses";
+    label = "busts, loses";
   } else if (playerBJ && !isBlackjack(dealer)) {
     delta = Math.floor(stake * 1.5);
     label = "blackjack! 3:2";

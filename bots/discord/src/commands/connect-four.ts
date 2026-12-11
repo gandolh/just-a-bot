@@ -34,7 +34,7 @@ async function forfeitOnTimeout(messageId: string, message: Message): Promise<vo
   const timedOutDisc = active.game.turn;
   const timedOut = sideLabel(active, timedOutDisc);
   const winner = sideLabel(active, timedOutDisc === "R" ? "Y" : "R");
-  const statusMsg = `⏱️ ${timedOut} ran out of time — ${winner} wins!`;
+  const statusMsg = `⏱️ ${timedOut} ran out of time. ${winner} wins!`;
 
   try {
     await message.edit({ embeds: [buildEmbed(active, statusMsg)], components: [] });

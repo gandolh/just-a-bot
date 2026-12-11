@@ -72,7 +72,7 @@ async function handleSetChannel(interaction: GuildCommandInteraction): Promise<v
     ChannelType.PrivateThread,
   ];
   if (!allowedTypes.includes(channel.type)) {
-    await interaction.reply({ content: "Please select a text channel.", ephemeral: true });
+    await interaction.reply({ content: "Select a text channel.", ephemeral: true });
     return;
   }
 
@@ -97,7 +97,7 @@ export async function submitConfession(
   const remaining = Math.ceil((lastAt + COOLDOWN_MS - Date.now()) / 1000);
   if (remaining > 0) {
     await interaction.reply({
-      content: `You're submitting too fast. Please wait ${remaining}s before your next confession.`,
+      content: `You're submitting too fast. Wait ${remaining}s before your next confession.`,
       ephemeral: true,
     });
     return;
@@ -159,7 +159,7 @@ async function postConfession(interaction: GuildCommandInteraction, api: Confess
   const entry = await api.addConfession(interaction.guildId, text);
 
   const embed = new EmbedBuilder()
-    .setTitle(`Anonymous Confession #${entry.id}`)
+    .setTitle(`Anonymous confession #${entry.id}`)
     .setDescription(text)
     .setColor(0x5865f2)
     .setFooter({ text: new Date(entry.postedAt).toUTCString() });
@@ -168,7 +168,7 @@ async function postConfession(interaction: GuildCommandInteraction, api: Confess
     await targetChannel.send({ embeds: [embed] });
   } catch {
     await interaction.reply({
-      content: "I couldn't post to the confession channel — check that I have **Send Messages** permission there.",
+      content: "I couldn't post to the confession channel. Check that I have **Send Messages** permission there.",
       ephemeral: true,
     });
     return false;

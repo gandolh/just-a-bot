@@ -70,7 +70,7 @@ async function handleSet(interaction: GuildCommandInteraction): Promise<void> {
     createdAt: new Date().toISOString(),
   });
   await interaction.reply({
-    content: `Reminder set! ID: \`${id}\` — I'll ping you <t:${Math.floor(dueAt.getTime() / 1000)}:R>.`,
+    content: `Reminder set. ID: \`${id}\`. I'll ping you <t:${Math.floor(dueAt.getTime() / 1000)}:R>.`,
     ephemeral: true,
   });
 }
@@ -85,7 +85,7 @@ async function handleList(interaction: GuildCommandInteraction): Promise<void> {
   let length = 0;
   for (const r of reminders) {
     const text = r.text.length > LIST_TEXT_MAX ? `${r.text.slice(0, LIST_TEXT_MAX - 1)}…` : r.text;
-    const line = `\`${r.id}\` — <t:${Math.floor(new Date(r.dueAt).getTime() / 1000)}:R> — ${text}`;
+    const line = `\`${r.id}\`: <t:${Math.floor(new Date(r.dueAt).getTime() / 1000)}:R>, ${text}`;
     if (length + line.length + 1 > LIST_BUDGET) break;
     lines.push(line);
     length += line.length + 1;

@@ -31,7 +31,7 @@ import {
   nearbyPlayers,
   pushCombatLog,
 } from "../rpg/locationui.ts";
-import { getLocation } from "../rpg/locations.ts";
+import { getLocation, hubPlace } from "../rpg/locations.ts";
 import { fightRound, fleeEncounter, startEncounter } from "../rpg/combat.ts";
 import { rollExplore, rollTravelEncounter } from "../rpg/encounter.ts";
 
@@ -83,7 +83,7 @@ async function handleCreate(
       .setStyle(TextInputStyle.Short)
       .setMaxLength(8)
       .setRequired(false)
-      .setPlaceholder("e.g. 🧙 — leave blank to auto-pick");
+      .setPlaceholder("e.g. 🧙, leave blank to auto-pick");
 
     modal.addComponents(
       new ActionRowBuilder<TextInputBuilder>().addComponents(nameInput),
@@ -117,8 +117,7 @@ async function handleCreate(
     );
 
     const char = world.chars[userId];
-    const tip =
-      "👋 Welcome! 🔍 Explore your surroundings to find foes and loot, 🏕️ Rest to heal, and travel between places with the buttons below. 🏪 Town (at the plaza) to shop.";
+    const tip = `🔍 Explore your surroundings to find foes and loot, 🏕️ Rest to heal, and travel between places with the buttons below. 🏪 Town (at ${hubPlace(world)}) to shop.`;
     const embed = buildEmbed(world, char, "location", tip);
     const rows = buildRows(world, char, "location");
     await interaction.reply({ embeds: [embed], components: rows, ephemeral: true });
@@ -148,7 +147,7 @@ async function handleControllerButton(
       { urgent: true },
     );
     await interaction.update({
-      content: "🚪 You step away from the world. You are safe — mobs cannot reach you. Use `/rpg start` to return.",
+      content: "🚪 You step away from the world. You are safe. Mobs cannot reach you. Use `/rpg start` to return.",
       embeds: [],
       components: [],
     });
@@ -177,7 +176,7 @@ async function handleControllerButton(
       if (char.encounter) {
         screen = "combat";
         if (action !== "fight" && action !== "flee" && action !== "combatpotion") {
-          banner = "You're in a fight! Attack, flee, or drink a potion.";
+          banner = "You're in a fight. Attack, flee or drink a potion.";
           return;
         }
       }
@@ -207,7 +206,7 @@ async function handleControllerButton(
           const loc = getLocation(w, char.locationId);
           const dest = getLocation(w, destId);
           if (!dest || !loc || !loc.exits.includes(destId)) {
-            banner = "You cannot go there from here.";
+            banner = "You can't go there from here.";
             break;
           }
           char.locationId = destId;
@@ -237,7 +236,7 @@ async function handleControllerButton(
             banner = `☠️ Defeated! +${k.xp} XP, +${k.coins}c${k.drops.length ? `, dropped ${k.drops.join(", ")}` : ""}.${extra}${bounty}`;
             screen = "location";
           } else if (r.died) {
-            banner = "💀 You fell — carried back to the plaza, lighter of coin.";
+            banner = `💀 You fell and were carried back to ${hubPlace(w)}, lighter of coin.`;
             screen = "location";
           } else {
             screen = "combat";
@@ -310,7 +309,7 @@ async function handleSocialInitiation(
 ): Promise<void> {
   const slot = claimProposalSlot(`${guildId}:${userId}`);
   if (!slot.ok) {
-    await interaction.reply({ content: `Wait ${slot.waitSeconds} s before proposing again.`, ephemeral: true });
+    await interaction.reply({ content: `Wait ${slot.waitSeconds}s before proposing again.`, ephemeral: true });
     return;
   }
   const world = await getOrCreateWorld(guildId);
@@ -348,8 +347,8 @@ async function handleSocialInitiation(
 
   await refreshNearby(
     kind === "duel"
-      ? `⚔️ Challenge sent to ${target.glyph} ${target.name} — see the channel.`
-      : `🤝 Trade proposed to ${target.glyph} ${target.name} — see the channel.`,
+      ? `⚔️ Challenge sent to ${target.glyph} ${target.name}. See the channel.`
+      : `🤝 Trade proposed to ${target.glyph} ${target.name}. See the channel.`,
   );
 
   if (kind === "duel") {
@@ -367,7 +366,7 @@ async function postDuelProposal(
   challenger: Character,
   defender: Character,
 ): Promise<void> {
-  const content = `⚔️ ${challenger.glyph} **${challenger.name}** challenges ${defender.glyph} **${defender.name}** to a duel!\n<@${defenderId}> — do you accept? (expires in 60s)`;
+  const content = `⚔️ ${challenger.glyph} **${challenger.name}** challenges ${defender.glyph} **${defender.name}** to a duel!\n<@${defenderId}>, do you accept? (expires in 60s)`;
   const allowedMentions = { users: [defenderId] };
   const sent = await interaction.followUp({ content, ephemeral: false, allowedMentions });
 
@@ -391,10 +390,10 @@ async function postTradeProposal(
 ): Promise<void> {
   const embed = new EmbedBuilder()
     .setColor(0xe67e22)
-    .setTitle("🤝 Trade Proposal")
+    .setTitle("🤝 Trade proposal")
     .addFields(
-      { name: `⏳ <@${aId}> offers`, value: "Coins: 0\nItems: —", inline: true },
-      { name: `⏳ <@${bId}> offers`, value: "Coins: 0\nItems: —", inline: true },
+      { name: `⏳ <@${aId}> offers`, value: "Coins: 0\nItems: none", inline: true },
+      { name: `⏳ <@${bId}> offers`, value: "Coins: 0\nItems: none", inline: true },
     )
     .setFooter({ text: "Both sides must confirm to execute. Any change resets confirmations." });
 
@@ -497,7 +496,7 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
     const defenderName = `${charB.glyph} ${charB.name}`;
 
     await interaction.editReply({
-      content: `⚔️ **${challengerName}** vs **${defenderName}** — duel starting!`,
+      content: `⚔️ **${challengerName}** vs **${defenderName}**. Duel starting!`,
       components: [],
     });
 
@@ -565,14 +564,14 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
 }
 
 function buildTradeEmbed(trade: Trade): EmbedBuilder {
-  const aOffer = `Coins: ${trade.aOffer.coins}\nItems: ${trade.aOffer.items.length ? trade.aOffer.items.join(", ") : "—"}`;
-  const bOffer = `Coins: ${trade.bOffer.coins}\nItems: ${trade.bOffer.items.length ? trade.bOffer.items.join(", ") : "—"}`;
+  const aOffer = `Coins: ${trade.aOffer.coins}\nItems: ${trade.aOffer.items.length ? trade.aOffer.items.join(", ") : "none"}`;
+  const bOffer = `Coins: ${trade.bOffer.coins}\nItems: ${trade.bOffer.items.length ? trade.bOffer.items.join(", ") : "none"}`;
   const aStatus = trade.aConfirmed ? "✅" : "⏳";
   const bStatus = trade.bConfirmed ? "✅" : "⏳";
 
   return new EmbedBuilder()
     .setColor(0xe67e22)
-    .setTitle("🤝 Trade Proposal")
+    .setTitle("🤝 Trade proposal")
     .addFields(
       { name: `${aStatus} <@${trade.aId}> offers`, value: aOffer, inline: true },
       { name: `${bStatus} <@${trade.bId}> offers`, value: bOffer, inline: true },
@@ -750,8 +749,8 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
         embeds: [
           new EmbedBuilder()
             .setColor(0x2ecc71)
-            .setTitle("✅ Trade Complete")
-            .setDescription(`<@${trade.aId}> and <@${trade.bId}> successfully exchanged their offers.`),
+            .setTitle("✅ Trade complete")
+            .setDescription(`<@${trade.aId}> and <@${trade.bId}> exchanged their offers.`),
         ],
         components: [],
       });
@@ -780,7 +779,7 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
         embeds: [
           new EmbedBuilder()
             .setColor(0xe74c3c)
-            .setTitle("❌ Trade Cancelled")
+            .setTitle("❌ Trade cancelled")
             .setDescription(`<@${interaction.user.id}> cancelled the trade.`),
         ],
         components: [],

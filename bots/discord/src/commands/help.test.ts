@@ -25,7 +25,7 @@ test("/help fits Discord's embed limits", () => {
   for (const f of fields) assert.ok(f.value.length <= 1024, `${f.name}: ${f.value.length} chars`);
   const total =
     fields.reduce((n, f) => n + f.name.length + f.value.length, 0) +
-    "just-a-bot — commands".length +
+    "just-a-bot commands".length +
     "Coins are hypothetical. No real payments are made.".length;
   assert.ok(total <= 6000, `${total} chars in total`);
 });

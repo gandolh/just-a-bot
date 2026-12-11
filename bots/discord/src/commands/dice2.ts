@@ -80,12 +80,12 @@ export async function handleDice2Button(interaction: ButtonInteraction): Promise
   } else {
     await credit(duel.challengerId, duel.bet);
     await credit(duel.opponentId, duel.bet);
-    result = `Tie at **${a.total}** — antes refunded.`;
+    result = `Tie at **${a.total}**. Antes refunded.`;
   }
 
   await interaction.update({
     content: [
-      `🎲 **Dice Duel** — 2d6 • bet each: **${duel.bet.toLocaleString()}**`,
+      `🎲 **Dice duel**, 2d6 • bet each: **${duel.bet.toLocaleString()}**`,
       `${duel.challengerName}:  ${renderPair(a.dice)}  = **${a.total}**`,
       `${duel.opponentName}:  ${renderPair(b.dice)}  = **${b.total}**`,
       "",
@@ -98,7 +98,7 @@ export async function handleDice2Button(interaction: ButtonInteraction): Promise
 export const dice2: Command = {
   data: new SlashCommandBuilder()
     .setName("dice2")
-    .setDescription("Challenge another player to a dice duel — biggest 2d6 takes the pot")
+    .setDescription("Challenge another player to a dice duel. The biggest 2d6 takes the pot.")
     .addUserOption((opt) => opt.setName("opponent").setDescription("Who to challenge").setRequired(true))
     .addIntegerOption((opt) =>
       opt.setName("bet").setDescription("Coins each player wagers").setRequired(true).setMinValue(1),
@@ -113,7 +113,7 @@ export const dice2: Command = {
       return;
     }
     if (opponent.id === challengerId) {
-      await interaction.reply({ content: "You can not challenge yourself.", ephemeral: true });
+      await interaction.reply({ content: "You can't challenge yourself.", ephemeral: true });
       return;
     }
 
@@ -137,7 +137,7 @@ export const dice2: Command = {
 
     const reply = await interaction.reply({
       content: [
-        `🎲 **Dice Duel** — 2d6 • bet each: **${bet.toLocaleString()}**`,
+        `🎲 **Dice duel**, 2d6 • bet each: **${bet.toLocaleString()}**`,
         "",
         `<@${challengerId}> challenged <@${opponent.id}>.`,
         `<@${opponent.id}>, accept to ante **${bet.toLocaleString()}** coins and roll.`,

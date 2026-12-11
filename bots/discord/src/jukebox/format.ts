@@ -74,7 +74,7 @@ function trackLine(track: Track): string {
   const by = [track.artist && clip(track.artist, MAX_FIELD.artist), track.album && clip(track.album, MAX_FIELD.album)]
     .filter(Boolean)
     .join(" · ");
-  return by ? `**${title}** — ${by}` : `**${title}**`;
+  return by ? `**${title}**, ${by}` : `**${title}**`;
 }
 
 export function nowPlayingText(player: PlayerView, now: number): string {
@@ -128,5 +128,5 @@ export function errorReply(err: unknown): string {
     if (err.code === "NOT_IN_VOICE") return "I'm not in a voice channel. Use `/jukebox join` from yours first.";
     return `Atrium refused that (${err.code ?? err.status}).`;
   }
-  return "Something went wrong talking to atrium.";
+  return "That request to atrium failed. Try again.";
 }

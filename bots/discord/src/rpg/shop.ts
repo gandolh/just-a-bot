@@ -14,7 +14,7 @@ export function buyItem(char: Character, slug: string): BuyResult {
     return { ok: false, reason: `**${slug}** is not for sale at the shop.` };
   }
   if (char.coins < item.buy) {
-    return { ok: false, reason: `Need ${item.buy} coins to buy ${item.label} — you have ${char.coins}.` };
+    return { ok: false, reason: `Need ${item.buy} coins to buy ${item.label}. You have ${char.coins}.` };
   }
   char.coins -= item.buy;
   char.inventory.push(slug);
