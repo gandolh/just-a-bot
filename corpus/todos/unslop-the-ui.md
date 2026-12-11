@@ -4,7 +4,7 @@ created: 2026-12-01
 status: promoted
 ---
 
-The findings and the reasons are in [the wiki page](../wiki/ai-tells.md). Promoted 2026-12-11 to [brief 23](../briefs/todo/23-unslop-the-bots-ui-text.md); the owner took the page's
+The findings and the reasons are in [the wiki page](../wiki/ai-tells.md). Promoted 2026-12-11 to [brief 23](../briefs/done/23-unslop-the-bots-ui-text.md); the owner took the page's
 recommendation on its three calls on 2026-12-09. The words only: Discord draws the look.
 
 Rules the rows follow. A dash in a string becomes a period or a comma, or a colon between a label and its value. A blank

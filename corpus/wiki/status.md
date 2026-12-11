@@ -134,3 +134,5 @@ done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
   only feeds the sitemap and og tags), and the site has no favicon.
 - `/help`'s Social group is near Discord's 1024-character field limit; the
   next social command spills into a "(cont.)" field by design.
+- UI text unslopped 2026-12-11 (brief 23, `00453ba`): dashes, title case and blanks fixed, `hubPlace` names the RPG hub per
+  world. Ships with the next server deploy; the owner re-registers the commands.

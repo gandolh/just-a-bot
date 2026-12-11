@@ -1,5 +1,5 @@
 ---
-summary: What an unslop pass would change in just-a-bot's UI text, researched 2026-12-01 (brief 22, words only, nothing changed). 136 Change rows on 133 lines, 3 Owner calls, 18 Keep rows. Nearly all of it is the em dash (93 lines); no AI vocabulary. The Change rows wait in the todo for the owner's go.
+summary: What an unslop pass would change in just-a-bot's UI text, researched 2026-12-01 (brief 22 found them; brief 23 applied the rows on 2026-12-11). 136 Change rows on 133 lines, 3 Owner calls, 18 Keep rows. Nearly all of it is the em dash (93 lines); no AI vocabulary. The Change rows wait in the todo for the owner's go.
 updated: 2026-12-01
 ---
 

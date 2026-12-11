@@ -1407,3 +1407,9 @@ The owner asked for the look in the other briefs. This one stays on the words, b
 Research only. `wiki/ai-tells.md` reports 136 Change rows (93 are em dashes), 3 Owner calls (exclamation marks on game
 results, emoji, the RPG's hub name and vocabulary) and 18 Keep rows; `todos/unslop-the-ui.md` waits for the owner's go.
 Nine rows need a command registration. See [briefs/done/22-find-the-ai-tells-in-the-ui-text.md](briefs/done/22-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-11] done | Task 23: unslop the bot's UI text
+
+The todo's 136 rows applied to `bots/discord/src` (dashes, title case, bare-dash blanks, neutral exclamation marks), the
+owner's 2026-12-09 recommendations taken: game-result `!` and emoji kept, the RPG hub named per world with `hubPlace`.
+Eight command texts changed and need `npm run discord:register`. See [briefs/done/23-unslop-the-bots-ui-text.md](briefs/done/23-unslop-the-bots-ui-text.md).

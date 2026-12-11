@@ -1,6 +1,6 @@
 # Task 23: Unslop the bot's UI text
 
-**Depends on:** [22](../done/22-find-the-ai-tells-in-the-ui-text.md) (its findings and rows).
+**Depends on:** [22](22-find-the-ai-tells-in-the-ui-text.md) (its findings and rows).
 **Builder:** Sonnet.
 **Before you start:** run `brief-board guide` (the repo's `CLAUDE.md` says so).
 
@@ -59,3 +59,19 @@ All settled, none open.
 
 - `node cli.ts just-a-bot server` from vps-deploy.
 - `npm run discord:register`, for the changed command texts (listed in the outcome).
+
+## Outcome (2026-12-11)
+
+Built in `00453ba`. All rows of the todo applied; no row was already changed or gone. Row texts follow the todo, with these
+choices where it left room: a reminder line reads `` `id`: <t:..:R>, text ``; "Welcome!" is dropped from the first-run tip.
+Call 3: `hubPlace(world)` in `rpg/locations.ts` (test `rpg/locations.test.ts`) names the hub in the death line, the
+first-run tip, the new-character text and the shop title. Static text (`/rpg help`, `/help`, item descriptions, the
+bag's sell refusal) says "the hub" or "the shop". Tests moved: `jukebox/format.test.ts`, `commands/help.test.ts`. `docs/`
+and `README.md` quote "Save quote", "Join game", "World clock" now.
+
+Left alone: the quote card's footer `— author` (`commands/quote.ts:287`, an attribution dash, not in the todo's rows) and
+the docs headings "Quote Book".
+
+Commands whose registered text changed (owner runs `npm run discord:register`): `/dice`, `/dice2` (descriptions),
+`/tictactoe` (the opponent option), `/clock`, `/top` (the two RPG choices), `/rpg start` and `/rpg exit`, and the
+"Save quote" message menu. `npm run check` exits 0; the bot was not run.
