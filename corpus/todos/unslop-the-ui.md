@@ -1,11 +1,11 @@
 ---
 title: Unslop just-a-bot's UI text
 created: 2026-12-01
-status: open
+status: promoted
 ---
 
-The findings and the reasons are in [the wiki page](../wiki/ai-tells.md). This todo waits for the owner's go on it and
-on its three owner calls. No brief is filed yet. The words only: Discord draws the look.
+The findings and the reasons are in [the wiki page](../wiki/ai-tells.md). Promoted 2026-12-11 to [brief 23](../briefs/todo/23-unslop-the-bots-ui-text.md); the owner took the page's
+recommendation on its three calls on 2026-12-09. The words only: Discord draws the look.
 
 Rules the rows follow. A dash in a string becomes a period or a comma, or a colon between a label and its value. A blank
 shown as a bare dash becomes a word. Title case becomes sentence case. An exclamation mark on a neutral confirmation
