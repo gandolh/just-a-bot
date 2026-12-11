@@ -45,8 +45,8 @@ in the checkout). Brief numbering restarted at 01 on 2026-11-02 (see
 - **Bounded caches** (2026-11-24, brief 21, not deployed). 25 messages per channel, hourly sweeps of messages, members
   and users (the bot and voice members stay), and the image's node pinned to `24.22.1-alpine`
   ([architecture.md](architecture.md)).
-- **AI tells in the UI text** (2026-12-01, research only). [ai-tells.md](ai-tells.md): 136 Change rows, 3 Owner calls and
-  18 Keep rows; the Change rows wait in [the todo](../todos/unslop-the-ui.md) for the owner's go.
+- **AI tells in the UI text** (2026-12-01 research, applied 2026-12-11 by brief 23). [ai-tells.md](ai-tells.md): the findings, the
+  owner calls and the Keep rows; the rows were applied from [the todo](../todos/unslop-the-ui.md).
 - **Knowledge layers.** Root `CLAUDE.md` points at the corpus; `docs/` is the
   how and ranks last; the code graph is installed for impact queries only
   ([code-graph.md](code-graph.md)).
