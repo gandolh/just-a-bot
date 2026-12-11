@@ -1418,3 +1418,7 @@ Eight command texts changed and need `npm run discord:register`. See [briefs/don
 
 `noUncheckedIndexedAccess` is on (house default) and `@typescript-eslint/no-unnecessary-type-assertion` is back on; 161
 indexed reads were narrowed. The todo keeps only its dependency-cruiser item. See [briefs/done/24-index-reads-are-narrowed.md](briefs/done/24-index-reads-are-narrowed.md).
+
+## [2026-12-11] done | Task 25: dependency install scripts run only when approved
+
+1aea624. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `@swc/core`, `core-js`, `esbuild`. See [the brief](briefs/done/25-house-style-1-7-0-install-scripts-run-only-when-approved.md).
