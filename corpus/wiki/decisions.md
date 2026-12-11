@@ -197,8 +197,8 @@ through `test:clean`, a temporary copy with no `.env*`, because
 (rejected for now: `env.ts` skipping the file under test, a startup change of
 its own). `node:test` stays, so the house's vitest rules are off; moving 26
 test files is its own brief. `docs-site` stays out of Prettier and ESLint:
-Docusaurus, React and default exports. `noUncheckedIndexedAccess` waits (158
-sites). Reason: one format nobody argues about, and checks that catch the
+Docusaurus, React and default exports. `noUncheckedIndexedAccess` waited (158
+sites) until it was turned on on 2026-12-11. Reason: one format nobody argues about, and checks that catch the
 unawaited promise and the unchecked `!` before review. Cost: one reformat
 commit, skipped by `git blame`, and the tools stay out of the image,
 which installs production dependencies only (brief 19).

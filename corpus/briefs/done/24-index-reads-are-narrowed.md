@@ -63,3 +63,12 @@ All settled, none open. These are the controller's calls, 2026-12-11.
 ## Owner steps
 
 - `node cli.ts just-a-bot server` from vps-deploy. No `discord:register`: no command text changes.
+
+## Outcome (2026-12-11)
+
+Built in `3537b70`. `noUncheckedIndexedAccess` is on and the eslint block is gone. The 161 errors (40 files) are fixed:
+30 guards throw an `Error` with a plain message, about 40 use a default or `?.`/`??` (destructure defaults for button
+ids and regex groups, `?? null`/`?? ""`), none adds a `!`. Where a defined not-found path existed (unknown duel, trade,
+session or guild id from a button) the id defaults to `""` and takes that path. New `hubLocation(world)` in
+`rpg/locations.ts` replaces `buildLocations(world).plaza`. The rule found no unnecessary `!`; it found four unnecessary
+`as` casts, which were removed. Tests: tuple type for the jukebox playlist, `assert.ok` narrowing, no meaning changed.

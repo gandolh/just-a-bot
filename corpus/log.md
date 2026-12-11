@@ -1413,3 +1413,8 @@ Nine rows need a command registration. See [briefs/done/22-find-the-ai-tells-in-
 The todo's 136 rows applied to `bots/discord/src` (dashes, title case, bare-dash blanks, neutral exclamation marks), the
 owner's 2026-12-09 recommendations taken: game-result `!` and emoji kept, the RPG hub named per world with `hubPlace`.
 Eight command texts changed and need `npm run discord:register`. See [briefs/done/23-unslop-the-bots-ui-text.md](briefs/done/23-unslop-the-bots-ui-text.md).
+
+## [2026-12-11] done | Task 24: indexed reads are narrowed
+
+`noUncheckedIndexedAccess` is on (house default) and `@typescript-eslint/no-unnecessary-type-assertion` is back on; 161
+indexed reads were narrowed. The todo keeps only its dependency-cruiser item. See [briefs/done/24-index-reads-are-narrowed.md](briefs/done/24-index-reads-are-narrowed.md).
