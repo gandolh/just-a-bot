@@ -21,8 +21,8 @@ async function expireSession(sessionId: string): Promise<void> {
 
 export async function handleTriviaButton(interaction: ButtonInteraction): Promise<void> {
   const parts = interaction.customId.split(":");
-  const sessionId = parts[1];
-  const chosenIdx = parseInt(parts[2], 10);
+  const [, sessionId = "", rawIdx = ""] = parts;
+  const chosenIdx = parseInt(rawIdx, 10);
 
   const session = sessions.get(sessionId);
   if (!session) {

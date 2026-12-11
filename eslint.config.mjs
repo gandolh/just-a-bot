@@ -8,9 +8,4 @@ export default [
     vitest: false,
     ignores: ["docs-site/**", "bots/data/**", "bots/discord/data/**"],
   }),
-  {
-    name: "just-a-bot/until-unchecked-index-access",
-    files: ["**/*.ts"],
-    rules: { "@typescript-eslint/no-unnecessary-type-assertion": "off" },
-  },
 ];

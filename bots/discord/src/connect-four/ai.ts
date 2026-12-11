@@ -19,7 +19,7 @@ function evaluate(board: Cell[][], me: Disc): number {
 
   const center = Math.floor(COLS / 2);
   for (let r = 0; r < ROWS; r++) {
-    if (board[r][center] === me) score += 3;
+    if (board[r]?.[center] === me) score += 3;
   }
 
   const scoreWindow = (cells: Cell[]) => {
@@ -46,7 +46,7 @@ function evaluate(board: Cell[][], me: Disc): number {
         const ec = c + dc * 3;
         if (er < 0 || er >= ROWS || ec < 0 || ec >= COLS) continue;
         const cells: Cell[] = [];
-        for (let k = 0; k < 4; k++) cells.push(board[r + dr * k][c + dc * k]);
+        for (let k = 0; k < 4; k++) cells.push(board[r + dr * k]?.[c + dc * k] ?? null);
         scoreWindow(cells);
       }
     }
@@ -102,7 +102,7 @@ export function chooseMove(game: C4Game): number {
   const cols = orderedColumns(game);
   if (cols.length === 0) return -1;
 
-  let bestCol = cols[0];
+  let bestCol = cols[0] ?? -1;
   let bestScore = -Infinity;
   for (const c of cols) {
     const next = cloneGame(game);

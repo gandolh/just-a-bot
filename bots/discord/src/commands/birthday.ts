@@ -11,8 +11,9 @@ function fmtDate(month: number, day: number): string {
 function parseDate(raw: string): { month: number; day: number } | null {
   const m = raw.trim().match(/^(\d{1,2})-(\d{1,2})$/);
   if (!m) return null;
-  const month = parseInt(m[1], 10);
-  const day = parseInt(m[2], 10);
+  const [, rawMonth = "", rawDay = ""] = m;
+  const month = parseInt(rawMonth, 10);
+  const day = parseInt(rawDay, 10);
   if (month < 1 || month > 12) return null;
   const lastDay = DAYS_IN_MONTH[month - 1];
   if (lastDay === undefined || day < 1 || day > lastDay) return null;

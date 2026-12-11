@@ -80,7 +80,7 @@ export const hangman: Command = {
             .addChoices(...ALL_CATEGORIES.map((c) => ({ name: c, value: c })))
             .setRequired(false),
         ),
-    ) as SlashCommandBuilder,
+    ),
 
   async execute(interaction: ChatInputCommandInteraction) {
     const sub = interaction.options.getSubcommand();

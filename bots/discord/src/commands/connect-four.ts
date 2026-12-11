@@ -58,7 +58,7 @@ export async function handleConnectFourButton(interaction: ButtonInteraction): P
     return;
   }
 
-  const col = parseInt(interaction.customId.split(":")[1], 10);
+  const col = parseInt(interaction.customId.split(":")[1] ?? "", 10);
   const ok = dropDisc(match.game, col);
   if (!ok) {
     await interaction.reply({ content: "That column is full.", ephemeral: true });

@@ -100,10 +100,11 @@ async function resolveClaimedDay(client: Client, guildId: string, game: MafiaGam
 
   if (!eliminated && tally.size > 0) {
     const sorted = Array.from(tally.entries()).sort((a, b) => b[1] - a[1]);
-    if (sorted.length >= 2 && sorted[0][1] === sorted[1][1]) {
+    const [top, runnerUp] = sorted;
+    if (runnerUp !== undefined && top?.[1] === runnerUp[1]) {
       eliminated = null;
     } else {
-      const p = game.players[sorted[0][0]];
+      const p = game.players[top?.[0] ?? ""];
       if (p && p.alive) eliminated = p;
     }
   }
@@ -111,7 +112,9 @@ async function resolveClaimedDay(client: Client, guildId: string, game: MafiaGam
   if (eliminated) {
     const out = eliminated;
     await updateGame(guildId, (g) => {
-      g.players[out.userId].alive = false;
+      const entry = g.players[out.userId];
+      if (entry === undefined) throw new Error(`mafia game has no player ${out.userId}`);
+      entry.alive = false;
       g.history.push(`Day ${g.day}: ${out.tag} (${out.role}) eliminated.`);
     });
     await postToThread(client, game, { embeds: [eliminatedEmbed(eliminated, game)] });
@@ -181,7 +184,9 @@ async function resolveClaimedNight(client: Client, guildId: string, game: MafiaG
   if (killed) {
     const victim = killed;
     await updateGame(guildId, (g) => {
-      g.players[victim.userId].alive = false;
+      const entry = g.players[victim.userId];
+      if (entry === undefined) throw new Error(`mafia game has no player ${victim.userId}`);
+      entry.alive = false;
       g.history.push(`Night ${g.day}: ${victim.tag} (${victim.role}) killed.`);
     });
   }

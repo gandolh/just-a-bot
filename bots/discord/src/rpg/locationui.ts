@@ -3,7 +3,7 @@ import { type Character, MOB_KINDS, type World, cheby, effectiveStats, xpToNext 
 import { ITEMS, getItem, isWeapon, shopCatalog } from "./items.ts";
 import { buyItem, sellItem } from "./shop.ts";
 import { rollBounty } from "./bounty.ts";
-import { type LocationDef, buildLocations, getLocation } from "./locations.ts";
+import { type LocationDef, buildLocations, getLocation, hubLocation } from "./locations.ts";
 
 export type Screen = "location" | "combat" | "bag" | "town" | "sheet" | "nearby";
 
@@ -139,7 +139,7 @@ export function doRest(char: Character): ActionResult {
 const FOOTER = "Session stays live ~15 min; if buttons stop responding, run /rpg start again.";
 
 export function buildEmbed(world: World, char: Character, screen: Screen, banner?: string): EmbedBuilder {
-  const loc = getLocation(world, char.locationId) ?? buildLocations(world).plaza;
+  const loc = getLocation(world, char.locationId) ?? hubLocation(world);
 
   if (screen === "combat" && char.encounter) {
     const kind = MOB_KINDS[char.encounter.mobKind];
@@ -241,7 +241,7 @@ function btn(id: string, label: string, style: ButtonStyle): ButtonBuilder {
 }
 
 export function buildRows(world: World, char: Character, screen: Screen): Row[] {
-  const loc = getLocation(world, char.locationId) ?? buildLocations(world).plaza;
+  const loc = getLocation(world, char.locationId) ?? hubLocation(world);
   const backRow = (...extra: ButtonBuilder[]): Row =>
     new ActionRowBuilder<ButtonBuilder>().addComponents(
       btn("rpg:ctl:screen:location", "⬅ Back", ButtonStyle.Secondary),

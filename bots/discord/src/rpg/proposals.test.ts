@@ -106,6 +106,8 @@ test("a resolved duel keeps no log in the world; the caller gets it", () => {
   duel.state = "active";
   const result = runDuel(w, duel.id);
   assert.ok(result && result.log.length > 0);
-  assert.deepEqual(w.duels[duel.id].log, []);
-  assert.equal(w.duels[duel.id].state, "finished");
+  const stored = w.duels[duel.id];
+  assert.ok(stored);
+  assert.deepEqual(stored.log, []);
+  assert.equal(stored.state, "finished");
 });

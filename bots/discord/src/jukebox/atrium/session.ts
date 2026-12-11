@@ -21,7 +21,7 @@ export const SESSION_COOKIE = "atrium_session";
 export function parseSessionCookie(setCookie: readonly string[]): string | undefined {
   let found: string | undefined;
   for (const header of setCookie) {
-    const pair = header.split(";", 1)[0];
+    const pair = header.split(";", 1)[0] ?? "";
     const eq = pair.indexOf("=");
     if (eq === -1) continue;
     if (pair.slice(0, eq).trim() !== SESSION_COOKIE) continue;

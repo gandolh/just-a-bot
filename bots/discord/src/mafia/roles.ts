@@ -6,13 +6,13 @@ export function assignRoles(players: Player[]): void {
   const doctorCount = n >= 6 ? 1 : 0;
 
   const shuffled = [...players].sort(() => Math.random() - 0.5);
-  for (let i = 0; i < shuffled.length; i++) {
+  for (const [i, player] of shuffled.entries()) {
     if (i < mafiaCount) {
-      shuffled[i].role = "mafia";
+      player.role = "mafia";
     } else if (i < mafiaCount + doctorCount) {
-      shuffled[i].role = "doctor";
+      player.role = "doctor";
     } else {
-      shuffled[i].role = "town";
+      player.role = "town";
     }
   }
 }

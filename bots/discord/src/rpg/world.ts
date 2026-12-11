@@ -297,7 +297,7 @@ function scheduleFlush(guildId: string): void {
 export async function flushAllWorlds(): Promise<void> {
   const guilds = [...dirty];
   const results = await Promise.allSettled(guilds.map((g) => flush(g)));
-  const failed = guilds.filter((_, i) => results[i].status === "rejected");
+  const failed = guilds.filter((_, i) => results[i]?.status === "rejected");
   if (failed.length > 0) {
     const reasons = results.flatMap((r) => (r.status === "rejected" ? [r.reason] : []));
     throw new AggregateError(reasons, `RPG world flush failed for ${failed.join(", ")}`);
@@ -421,7 +421,9 @@ export function generateWorld(guildId: string, width: number, height: number): W
     for (let dc = -2; dc <= 2; dc++) {
       const r = sr + dr;
       const c = sc + dc;
-      grid[r] = grid[r].slice(0, c) + "=" + grid[r].slice(c + 1);
+      const line = grid[r];
+      if (line === undefined) throw new Error(`world grid has no row ${r}`);
+      grid[r] = line.slice(0, c) + "=" + line.slice(c + 1);
     }
   }
   return {
@@ -454,7 +456,7 @@ export function crier(world: World, line: string): void {
 
 export function terrainAt(world: World, row: number, col: number): string {
   if (row < 0 || row >= world.height || col < 0 || col >= world.width) return "#";
-  return world.grid[row][col] ?? "#";
+  return world.grid[row]?.[col] ?? "#";
 }
 
 export function isWalkable(token: string): boolean {

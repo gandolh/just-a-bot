@@ -117,6 +117,7 @@ async function handleCreate(
     );
 
     const char = world.chars[userId];
+    if (char === undefined) throw new Error(`rpg world has no character for ${userId}`);
     const tip = `🔍 Explore your surroundings to find foes and loot, 🏕️ Rest to heal, and travel between places with the buttons below. 🏪 Town (at ${hubPlace(world)}) to shop.`;
     const embed = buildEmbed(world, char, "location", tip);
     const rows = buildRows(world, char, "location");
@@ -133,7 +134,7 @@ async function handleControllerButton(
     await interaction.reply({ content: "Not in a guild.", ephemeral: true });
     return;
   }
-  const action = parts[2];
+  const action = parts[2] ?? "";
   const guildId = interaction.guildId;
   const userId = interaction.user.id;
 
@@ -155,7 +156,7 @@ async function handleControllerButton(
   }
 
   if (action === "duel" || action === "trade") {
-    await handleSocialInitiation(interaction as ButtonInteraction, action, parts[3], guildId, userId);
+    await handleSocialInitiation(interaction as ButtonInteraction, action, parts[3] ?? "", guildId, userId);
     return;
   }
 
@@ -202,7 +203,7 @@ async function handleControllerButton(
           banner = doRest(char).banner;
           break;
         case "travel": {
-          const destId = parts[3];
+          const destId = parts[3] ?? "";
           const loc = getLocation(w, char.locationId);
           const dest = getLocation(w, destId);
           if (!dest || !loc || !loc.exits.includes(destId)) {
@@ -257,7 +258,10 @@ async function handleControllerButton(
 
         case "bagsel": {
           screen = "bag";
-          banner = applyBagSelection(char, interaction.isStringSelectMenu() ? interaction.values[0] : "").banner;
+          banner = applyBagSelection(
+            char,
+            interaction.isStringSelectMenu() ? (interaction.values[0] ?? "") : "",
+          ).banner;
           break;
         }
         case "unequip":
@@ -267,11 +271,11 @@ async function handleControllerButton(
 
         case "buysel":
           screen = "town";
-          banner = doBuy(char, interaction.isStringSelectMenu() ? interaction.values[0] : "").banner;
+          banner = doBuy(char, interaction.isStringSelectMenu() ? (interaction.values[0] ?? "") : "").banner;
           break;
         case "sellsel":
           screen = "town";
-          banner = doSell(char, interaction.isStringSelectMenu() ? interaction.values[0] : "").banner;
+          banner = doSell(char, interaction.isStringSelectMenu() ? (interaction.values[0] ?? "") : "").banner;
           break;
 
         case "bounty":
@@ -440,7 +444,7 @@ async function postTradeProposal(
 
 async function handleDuelButton(interaction: ButtonInteraction, parts: string[]): Promise<void> {
   const action = parts[2];
-  const duelId = parts[3];
+  const duelId = parts[3] ?? "";
 
   if (!interaction.inGuild()) {
     await interaction.reply({ content: "Not in a guild.", ephemeral: true });
@@ -665,7 +669,7 @@ function buildTradeComponents(
 
 async function handleTradeButton(interaction: ButtonInteraction, parts: string[]): Promise<void> {
   const action = parts[2];
-  const tradeId = parts[3];
+  const tradeId = parts[3] ?? "";
 
   if (!interaction.inGuild()) {
     await interaction.reply({ content: "Not in a guild.", ephemeral: true });
@@ -676,7 +680,7 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
 
   if (action === "coins") {
     const side = parts[4] as "a" | "b";
-    const delta = parseInt(parts[5], 10);
+    const delta = parseInt(parts[5] ?? "", 10);
 
     let errorMsg: string | null = null;
     const updatedWorld = await updateWorld(guildId, (w) => {
@@ -701,6 +705,7 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
     }
 
     const trade = updatedWorld.trades[tradeId];
+    if (trade === undefined) throw new Error(`rpg world has no trade ${tradeId}`);
     const aChar = updatedWorld.chars[trade.aId];
     const bChar = updatedWorld.chars[trade.bId];
     const embed = buildTradeEmbed(trade);
@@ -743,6 +748,7 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
     }
 
     const trade = updatedWorld.trades[tradeId];
+    if (trade === undefined) throw new Error(`rpg world has no trade ${tradeId}`);
 
     if (completed) {
       await interaction.update({
@@ -791,7 +797,7 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
 }
 
 async function handleTradeSelect(interaction: StringSelectMenuInteraction, parts: string[]): Promise<void> {
-  const tradeId = parts[3];
+  const tradeId = parts[3] ?? "";
   const side = parts[4] as "a" | "b";
 
   if (!interaction.inGuild()) {
@@ -843,6 +849,7 @@ async function handleTradeSelect(interaction: StringSelectMenuInteraction, parts
   }
 
   const trade = updatedWorld.trades[tradeId];
+  if (trade === undefined) throw new Error(`rpg world has no trade ${tradeId}`);
   const aChar = updatedWorld.chars[trade.aId];
   const bChar = updatedWorld.chars[trade.bId];
   const embed = buildTradeEmbed(trade);

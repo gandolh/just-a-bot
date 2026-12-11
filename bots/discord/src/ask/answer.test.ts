@@ -72,8 +72,8 @@ test("a long answer still goes out as the edit plus follow-ups", async () => {
   const { done, reply } = run([{ ...base, status: "done", result: { text, model: "m" } }]);
   await done;
   assert.equal(reply.calls.length, 3);
-  assert.ok(reply.calls[0].startsWith("edit: > Why?"));
-  assert.ok(reply.calls[1].startsWith("followUp: "));
+  assert.ok(reply.calls[0]?.startsWith("edit: > Why?"));
+  assert.ok(reply.calls[1]?.startsWith("followUp: "));
 });
 
 test("a failed job answers privately with Wicket’s reason", async () => {

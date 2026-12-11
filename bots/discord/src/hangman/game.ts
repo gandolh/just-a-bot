@@ -22,12 +22,17 @@ export function hasHangmanGame(threadId: string): boolean {
 
 export function pickWord(category: string): string {
   const list = WORDS[category];
-  return list[Math.floor(Math.random() * list.length)];
+  if (list === undefined) throw new Error(`unknown hangman category ${category}`);
+  const word = list[Math.floor(Math.random() * list.length)];
+  if (word === undefined) throw new Error(`hangman category ${category} has no words`);
+  return word;
 }
 
 export function resolveCategory(input?: string): string {
   if (input && WORDS[input]) return input;
-  return ALL_CATEGORIES[Math.floor(Math.random() * ALL_CATEGORIES.length)];
+  const category = ALL_CATEGORIES[Math.floor(Math.random() * ALL_CATEGORIES.length)];
+  if (category === undefined) throw new Error("hangman has no categories");
+  return category;
 }
 
 export function newGame(threadId: string, parentChannelId: string, starterId: string, category: string): HangmanGame {

@@ -96,7 +96,7 @@ export async function handleTicTacToeButton(interaction: ButtonInteraction): Pro
     return;
   }
 
-  const cell = parseInt(interaction.customId.split(":")[1], 10);
+  const cell = parseInt(interaction.customId.split(":")[1] ?? "", 10);
   const ok = applyMove(match.game, cell, match.game.turn);
   if (!ok) {
     await interaction.reply({ content: "Invalid move.", ephemeral: true });

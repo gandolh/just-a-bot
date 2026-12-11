@@ -53,7 +53,7 @@ test("a submission that does not post gives the cooldown back", async () => {
   const posts: string[] = [];
   const replies: string[] = [];
   await submitConfession(submission(user, posts, replies), slowStore(null));
-  assert.match(replies[0], /set-channel/);
+  assert.match(replies[0] ?? "", /set-channel/);
   await submitConfession(submission(user, posts, replies), slowStore("200000000000000001"));
   assert.equal(posts.length, 1, "the refusal did not start a cooldown");
 });

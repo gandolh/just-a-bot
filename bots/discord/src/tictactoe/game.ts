@@ -98,5 +98,7 @@ export function botMove(board: Board, mark: Mark): number {
   }
   const best = Math.max(...scored.map((s) => s.score));
   const ties = scored.filter((s) => s.score === best);
-  return ties[Math.floor(Math.random() * ties.length)].move;
+  const pick = ties[Math.floor(Math.random() * ties.length)];
+  if (pick === undefined) throw new Error("tic-tac-toe bot has no move to pick");
+  return pick.move;
 }

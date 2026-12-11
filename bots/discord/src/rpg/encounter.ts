@@ -16,7 +16,9 @@ const FLAVOR = [
 ];
 
 function pick<T>(arr: T[]): T {
-  return arr[Math.floor(Math.random() * arr.length)];
+  const item = arr[Math.floor(Math.random() * arr.length)];
+  if (item === undefined) throw new Error("pick needs a non-empty list");
+  return item;
 }
 
 export function rollExplore(world: World, char: Character, loc: LocationDef): ExploreResult {
@@ -54,6 +56,6 @@ export function rollExplore(world: World, char: Character, loc: LocationDef): Ex
 export function rollTravelEncounter(dest: LocationDef): string | null {
   if (dest.mobs.length === 0) return null;
   const chance = Math.min(0.5, 0.12 * dest.danger);
-  if (Math.random() < chance) return dest.mobs[Math.floor(Math.random() * dest.mobs.length)];
+  if (Math.random() < chance) return dest.mobs[Math.floor(Math.random() * dest.mobs.length)] ?? null;
   return null;
 }

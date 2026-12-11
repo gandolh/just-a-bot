@@ -52,7 +52,9 @@ export function spin(): Grid {
   for (let r = 0; r < SIZE; r++) {
     const row: Sym[] = [];
     for (let c = 0; c < SIZE; c++) {
-      row.push(REELS[Math.floor(Math.random() * REELS.length)]);
+      const sym = REELS[Math.floor(Math.random() * REELS.length)];
+      if (sym === undefined) throw new Error("the slot reels are empty");
+      row.push(sym);
     }
     grid.push(row);
   }
@@ -71,8 +73,13 @@ export function evaluate(grid: Grid, perLine: number): { wins: LineWin[]; total:
   const wins: LineWin[] = [];
   let total = 0;
   for (const line of LINES) {
-    const symbols = line.cells.map(([r, c]) => grid[r][c]);
+    const symbols = line.cells.map(([r, c]) => {
+      const sym = grid[r]?.[c];
+      if (sym === undefined) throw new Error(`the slot grid has no cell ${r},${c}`);
+      return sym;
+    });
     const first = symbols[0];
+    if (first === undefined) throw new Error(`the slot line ${line.name} has no cells`);
     let run = 1;
     for (let i = 1; i < symbols.length; i++) {
       if (symbols[i] === first) run++;

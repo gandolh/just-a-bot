@@ -5,7 +5,6 @@ import {
   EmbedBuilder,
   MessageFlags,
   SlashCommandBuilder,
-  type TextChannel,
   type ThreadChannel,
 } from "discord.js";
 import type { Command, GuildCommandInteraction } from "./types.ts";
@@ -79,7 +78,7 @@ async function handleStart(interaction: GuildCommandInteraction): Promise<void> 
 
   let thread: ThreadChannel | null;
   try {
-    thread = await (channel as TextChannel).threads.create({
+    thread = await channel.threads.create({
       name: "Mafia game",
       autoArchiveDuration: 60,
       type: ChannelType.PublicThread,
@@ -243,17 +242,14 @@ async function handleCancel(interaction: GuildCommandInteraction): Promise<void>
 
 export async function handleMafiaButton(interaction: ButtonInteraction): Promise<void> {
   const parts = interaction.customId.split(":");
-  const action = parts[1];
+  const [, action, guildId = "", targetId = ""] = parts;
 
   if (action === "join") {
-    const guildId = parts[2];
     await handleJoinButton(interaction, guildId);
     return;
   }
 
   if (action === "kill" || action === "save") {
-    const guildId = parts[2];
-    const targetId = parts[3];
     await handleNightActionButton(interaction, guildId, action, targetId);
     return;
   }
@@ -372,7 +368,9 @@ async function launchClaimedGame(client: import("discord.js").Client, guildId: s
 
   await updateGame(guildId, (g) => {
     for (const p of players) {
-      g.players[p.userId].role = p.role;
+      const entry = g.players[p.userId];
+      if (entry === undefined) throw new Error(`mafia game has no player ${p.userId}`);
+      entry.role = p.role;
     }
   });
 

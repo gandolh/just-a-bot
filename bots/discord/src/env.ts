@@ -29,7 +29,7 @@ const schema = z
     if (missing.length > 0) {
       ctx.addIssue({
         code: "custom",
-        path: [missing[0]],
+        path: missing.slice(0, 1),
         message: `the Jukebox needs all three JUKEBOX_* variables or none; missing: ${missing.join(", ")}`,
       });
     }

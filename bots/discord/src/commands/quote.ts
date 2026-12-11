@@ -120,7 +120,7 @@ async function handleAdd(interaction: ChatInputCommandInteraction): Promise<void
     await interaction.reply({ content: "That does not look like a valid Discord message link.", ephemeral: true });
     return;
   }
-  const [, linkGuildId, channelId, messageId] = match;
+  const [, linkGuildId, channelId = "", messageId = ""] = match;
   if (linkGuildId !== interaction.guildId) {
     await interaction.reply({ content: "That message is from a different server.", ephemeral: true });
     return;
@@ -165,6 +165,7 @@ async function handleRandom(interaction: GuildCommandInteraction): Promise<void>
     return;
   }
   const q = book.quotes[Math.floor(Math.random() * book.quotes.length)];
+  if (q === undefined) throw new Error("the quote book has no quote at the picked index");
   await interaction.reply({ embeds: [buildQuoteEmbed(q)] });
 }
 
@@ -188,6 +189,7 @@ async function handleBy(interaction: GuildCommandInteraction): Promise<void> {
     return;
   }
   const q = pool[Math.floor(Math.random() * pool.length)];
+  if (q === undefined) throw new Error("the quote pool has no quote at the picked index");
   await interaction.reply({ embeds: [buildQuoteEmbed(q)] });
 }
 
@@ -269,7 +271,7 @@ async function handleRemove(interaction: GuildCommandInteraction): Promise<void>
 export async function handleQuoteListButton(interaction: ButtonInteraction): Promise<void> {
   if (!interaction.inGuild()) throw new Error("a quote list button was pressed outside a server");
   const parts = interaction.customId.split(":");
-  const page = parseInt(parts[2], 10);
+  const page = parseInt(parts[2] ?? "", 10);
   await handleList(interaction, page);
 }
 

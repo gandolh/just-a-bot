@@ -30,7 +30,7 @@ const track = (id: string, title: string, artist: string | null = null, album: s
   durationSeconds: 200,
 });
 
-const PLAYLIST = [
+const PLAYLIST: [Track, Track, Track, Track] = [
   track("1", "Slow River", "Ana Marin", "Low Water"),
   track("2", "Harbour Lights", "Ana Marin", "Low Water"),
   track("3", "Last Train Home", "Odd Signals", "Night Lines"),

@@ -49,7 +49,7 @@ export async function answerThroughWicket({
     for (;;) {
       if (job.status === "done") {
         if (!job.result?.text) return fail("failed", "Wicket finished without an answer.");
-        const [first, ...rest] = answerMessages(prompt, job.result.text);
+        const [first = "", ...rest] = answerMessages(prompt, job.result.text);
         await interaction.editReply(first);
         for (const extra of rest) await interaction.followUp(extra);
         return { outcome: "answered", model: job.result.model };

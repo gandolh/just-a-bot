@@ -33,7 +33,11 @@ function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    const atI = a[i];
+    const atJ = a[j];
+    if (atI === undefined || atJ === undefined) throw new Error("shuffle index outside the array");
+    a[i] = atJ;
+    a[j] = atI;
   }
   return a;
 }
@@ -49,6 +53,7 @@ function fromFallback(category?: string, difficulty?: string): TriviaQuestion {
   if (pool.length === 0) pool = fallbackQuestions;
 
   const item = pool[Math.floor(Math.random() * pool.length)];
+  if (item === undefined) throw new Error("no fallback trivia questions");
   const all = shuffle([item.correct, ...item.incorrect]);
   const correctIdx = all.indexOf(item.correct);
   return {
@@ -56,7 +61,7 @@ function fromFallback(category?: string, difficulty?: string): TriviaQuestion {
     options: all,
     correctIdx,
     category: item.category,
-    difficulty: item.difficulty as "easy" | "medium" | "hard",
+    difficulty: item.difficulty,
   };
 }
 
@@ -89,6 +94,7 @@ export async function fetchQuestion(category?: string, difficulty?: string): Pro
     if (data.response_code !== 0 || !data.results.length) return fromFallback(category, difficulty);
 
     const r = data.results[0];
+    if (r === undefined) return fromFallback(category, difficulty);
     const correct = decodeHtml(r.correct_answer);
     const incorrect = r.incorrect_answers.map(decodeHtml);
     const all = shuffle([correct, ...incorrect]);

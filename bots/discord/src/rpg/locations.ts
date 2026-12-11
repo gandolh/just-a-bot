@@ -97,6 +97,7 @@ export function buildLocations(world: World): Record<string, LocationDef> {
   const out: Record<string, LocationDef> = {};
   TEMPLATES.forEach((t, i) => {
     const name = t.names[(base + i) % t.names.length];
+    if (name === undefined) throw new Error(`location template ${t.id} has no names`);
     out[t.id] = {
       id: t.id,
       name,
@@ -116,6 +117,12 @@ export function getLocation(world: World, id: string): LocationDef | null {
 }
 
 export const STARTING_LOCATION = "plaza";
+
+export function hubLocation(world: World): LocationDef {
+  const hub = getLocation(world, STARTING_LOCATION);
+  if (hub === null) throw new Error(`the world has no ${STARTING_LOCATION} location`);
+  return hub;
+}
 
 export function hubPlace(world: World): string {
   const name = getLocation(world, STARTING_LOCATION)?.name ?? "the hub";

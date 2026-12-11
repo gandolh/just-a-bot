@@ -26,7 +26,10 @@ export function buildButtons(
 ): ActionRowBuilder<ButtonBuilder> {
   const row = new ActionRowBuilder<ButtonBuilder>();
   for (let i = 0; i < 4; i++) {
-    const btn = new ButtonBuilder().setCustomId(`trv:${sessionId}:${i}`).setLabel(LABELS[i]).setDisabled(disabled);
+    const btn = new ButtonBuilder()
+      .setCustomId(`trv:${sessionId}:${i}`)
+      .setLabel(LABELS[i] ?? "")
+      .setDisabled(disabled);
 
     if (disabled && correctIdx !== undefined) {
       btn.setStyle(i === correctIdx ? ButtonStyle.Success : ButtonStyle.Secondary);

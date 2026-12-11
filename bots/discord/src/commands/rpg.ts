@@ -17,7 +17,7 @@ const PC_GLYPHS = ["🧙", "🧝", "🧛", "🧟", "🧞", "🧜", "🦸", "🥷
 function pickGlyph(world: World): string {
   const taken = new Set(Object.values(world.chars).map((c) => c.glyph));
   for (const g of PC_GLYPHS) if (!taken.has(g)) return g;
-  return PC_GLYPHS[Math.floor(Math.random() * PC_GLYPHS.length)];
+  return PC_GLYPHS[Math.floor(Math.random() * PC_GLYPHS.length)] ?? "👤";
 }
 
 export function makeCharacter(
@@ -118,6 +118,7 @@ async function handleStart(interaction: GuildCommandInteraction, userId: string)
   }
 
   const char = world.chars[userId];
+  if (char === undefined) throw new Error(`rpg world has no character for ${userId}`);
   const view = buildLocationView(world, char, char.encounter ? "combat" : "location");
   await interaction.reply({ ...view, ephemeral: true });
 }

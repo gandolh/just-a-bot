@@ -111,10 +111,12 @@ export const clock: Command = {
 
     const members = (await guild?.members.fetch({ user: registeredIds }).catch(() => null)) ?? null;
 
-    const guildEntries = registeredIds.filter((id) => members?.has(id)).map((id) => ({ userId: id, tz: all[id] }));
+    const guildEntries = Object.entries(all)
+      .filter(([id]) => members?.has(id))
+      .map(([userId, tz]) => ({ userId, tz }));
 
     if (guildEntries.length === 0) {
-      const fallbackEntries = registeredIds.map((id) => ({ userId: id, tz: all[id] }));
+      const fallbackEntries = Object.entries(all).map(([userId, tz]) => ({ userId, tz }));
       fallbackEntries.sort((a, b) => getUtcOffsetMinutes(a.tz) - getUtcOffsetMinutes(b.tz));
 
       const fallbackLines = fallbackEntries.map((e) => {

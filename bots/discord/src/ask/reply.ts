@@ -22,7 +22,7 @@ export function answerMessages(prompt: string, answer: string): string[] {
   const chunks = splitForDiscord(`${header}\n\n${answer}`);
   if (chunks.length <= MAX_ANSWER_MESSAGES) return chunks;
   const kept = chunks.slice(0, MAX_ANSWER_MESSAGES);
-  const last = kept[MAX_ANSWER_MESSAGES - 1];
+  const last = kept[MAX_ANSWER_MESSAGES - 1] ?? "";
   kept[MAX_ANSWER_MESSAGES - 1] = `${last.slice(0, DISCORD_MESSAGE_LIMIT - CUT_NOTE.length).trimEnd()}${CUT_NOTE}`;
   return kept;
 }

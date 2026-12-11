@@ -1,8 +1,9 @@
 export function parseDuration(raw: string): Date | null {
   const m = raw.trim().match(/^(\d+)\s*(m|min|h|hr|d|day)s?$/i);
   if (!m) return null;
-  const n = parseInt(m[1], 10);
-  const unit = m[2].toLowerCase();
+  const [, digits = "", rawUnit = ""] = m;
+  const n = parseInt(digits, 10);
+  const unit = rawUnit.toLowerCase();
   const ms =
     unit === "m" || unit === "min" ? n * 60_000 : unit === "h" || unit === "hr" ? n * 3_600_000 : n * 86_400_000;
   return new Date(Date.now() + ms);

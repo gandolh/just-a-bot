@@ -90,8 +90,7 @@ function view(table: Table): { content: string; components: ActionRowBuilder<But
   lines.push(`Dealer: ${renderHand(table.dealer, !table.finished)}  (${dealerVal})`);
   lines.push("");
 
-  for (let i = 0; i < table.seats.length; i++) {
-    const s = table.seats[i];
+  for (const [i, s] of table.seats.entries()) {
     const v = handValue(s.hand);
     const marker = !table.finished && i === table.turn ? "▶ " : "  ";
     const doubled = s.doubled ? " (doubled)" : "";
@@ -102,6 +101,7 @@ function view(table: Table): { content: string; components: ActionRowBuilder<But
     lines.push("", table.results);
   } else {
     const s = table.seats[table.turn];
+    if (s === undefined) throw new Error(`blackjack table has no seat ${table.turn}`);
     lines.push("", `It's <@${s.userId}>'s turn.`);
   }
 
@@ -109,7 +109,7 @@ function view(table: Table): { content: string; components: ActionRowBuilder<But
 }
 
 async function advanceOrFinish(table: Table): Promise<void> {
-  while (table.turn < table.seats.length && table.seats[table.turn].done) {
+  while (table.turn < table.seats.length && table.seats[table.turn]?.done) {
     table.turn++;
   }
   if (table.turn < table.seats.length) return;
@@ -168,8 +168,10 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
         });
         return;
       }
-      table.seats[0].hand = [draw(table.deck), draw(table.deck)];
-      table.seats[1].hand = [draw(table.deck), draw(table.deck)];
+      const [first, second] = table.seats;
+      if (first === undefined || second === undefined) throw new Error("blackjack table needs two seats to start");
+      first.hand = [draw(table.deck), draw(table.deck)];
+      second.hand = [draw(table.deck), draw(table.deck)];
       table.dealer = [draw(table.deck), draw(table.deck)];
       table.started = true;
       table.turn = 0;
@@ -191,6 +193,7 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
   }
 
   const seat = table.seats[table.turn];
+  if (seat === undefined) throw new Error(`blackjack table has no seat ${table.turn}`);
   if (interaction.user.id !== seat.userId) {
     await interaction.reply({ content: "Not your turn.", ephemeral: true });
     return;

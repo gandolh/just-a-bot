@@ -48,7 +48,7 @@ test("a world whose write fails stays dirty, and the other stores still land", a
     failing = false;
     await flushAllWorlds();
     assert.equal(written.length, 1);
-    assert.match(written[0], new RegExp(`${guild}\\.json$`));
+    assert.match(written[0] ?? "", new RegExp(`${guild}\\.json$`));
   } finally {
     restore();
     await rm(dir, { recursive: true, force: true });

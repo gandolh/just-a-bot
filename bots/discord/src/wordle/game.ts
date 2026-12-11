@@ -19,7 +19,9 @@ export interface Game {
 }
 
 export function pickWord(): string {
-  return WORDS[Math.floor(Math.random() * WORDS.length)];
+  const word = WORDS[Math.floor(Math.random() * WORDS.length)];
+  if (word === undefined) throw new Error("the wordle word list is empty");
+  return word;
 }
 
 export function isValidWord(word: string): boolean {
@@ -35,19 +37,21 @@ export function evaluate(guess: string, target: string): GuessResult {
   const remaining: (string | null)[] = target.split("");
 
   for (let i = 0; i < WORD_LENGTH; i++) {
-    if (guess[i] === target[i]) {
-      letters[i] = { letter: guess[i], result: "correct" };
+    const letter = guess[i];
+    if (letter !== undefined && letter === target[i]) {
+      letters[i] = { letter, result: "correct" };
       remaining[i] = null;
     }
   }
   for (let i = 0; i < WORD_LENGTH; i++) {
     if (letters[i]) continue;
-    const idx = remaining.indexOf(guess[i]);
+    const letter = guess[i] ?? "";
+    const idx = remaining.indexOf(letter);
     if (idx !== -1) {
-      letters[i] = { letter: guess[i], result: "present" };
+      letters[i] = { letter, result: "present" };
       remaining[idx] = null;
     } else {
-      letters[i] = { letter: guess[i], result: "absent" };
+      letters[i] = { letter, result: "absent" };
     }
   }
   return { guess, letters };
