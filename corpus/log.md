@@ -1367,7 +1367,7 @@ The owner asked whether lexifina/romania-law helps any project and whether it co
 knowledge of Romanian law. Read at `2d4c02b` through a blob-less partial clone (the repo is about 6.5 GB). One
 Markdown file per article, every version dated, official texts free of copyright and Lexifina's arrangement CC0;
 but upstream stopped publishing on 2026-11-08 and marks the acts it holds `stale`. The Constitution and the 11
-codes in force are 7,710 articles, 7.8 MB. [Brief 20](briefs/blocked/20-a-romanian-law-index-and-a-recall-check.md)
+codes in force are 7,710 articles, 7.8 MB. [Brief 20](briefs/superseded/20-a-romanian-law-index-and-a-recall-check.md)
 builds that subset into a JSON file and checks BM25 recall on 20 everyday questions, gated on the owner's yes;
 "measured, not built" is a valid end. Two wrong law citations found on the way went to comercial-website
 (brief 28) and scoala-ramna's theme (brief 165); a Wicket todo checks what Ollama Cloud does with `format`. See
@@ -1377,7 +1377,7 @@ builds that subset into a JSON file and checks BM25 recall on 20 everyday questi
 
 Grilled on the romania-law research: the owner wants the law Q&A as a public web app of its own, with searching and
 AI answers both behind Ward sign-in, and parked it until a final refinement held when the work starts. Brief 20 moved
-to [briefs/blocked/](briefs/blocked/20-a-romanian-law-index-and-a-recall-check.md); the proposal is now
+to [briefs/blocked/](briefs/superseded/20-a-romanian-law-index-and-a-recall-check.md); the proposal is now
 [law-qa-app-proposal.md](wiki/law-qa-app-proposal.md).
 
 ## [2026-11-24] todo | Brief 21 from the infra review of 2026-11-24
@@ -1422,3 +1422,7 @@ indexed reads were narrowed. The todo keeps only its dependency-cruiser item. Se
 ## [2026-12-11] done | Task 25: dependency install scripts run only when approved
 
 1aea624. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `@swc/core`, `core-js`, `esbuild`. See [the brief](briefs/done/25-house-style-1-7-0-install-scripts-run-only-when-approved.md).
+
+## [2026-12-12] decision | The Romanian law app is dropped; task 26 filed
+
+The owner dropped the law Q&A app, so [task 20](briefs/superseded/20-a-romanian-law-index-and-a-recall-check.md) goes to `superseded/` without being run; the research stays. [26](briefs/todo/26-the-mafia-game-loses-its-import-loop.md) puts the mafia game's modules in one direction, with tests around its timers first, and makes `no-circular` an error again.

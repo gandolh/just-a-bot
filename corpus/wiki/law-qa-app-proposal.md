@@ -1,9 +1,12 @@
 ---
-summary: The parked proposal (2026-11-23) for a public Romanian law Q&A web app built on lexifina/romania-law and Wicket - what it is, the architecture, two size tiers, risks, the first step - with what the owner settled (its own app, search and answers behind Ward) and what waits for the final refinement (brief 20, blocked).
-updated: 2026-11-23
+summary: Dropped by the owner on 2026-12-12. The proposal (2026-11-23) for a public Romanian law Q&A web app built on lexifina/romania-law and Wicket - what it is, the architecture, two size tiers, risks, the first step - with what the owner settled (its own app, search and answers behind Ward) and what was still open (brief 20, superseded, never run).
+updated: 2026-12-12
 ---
 
 # Proposal: a Romanian law assistant
+
+**Dropped on 2026-12-12, the owner's call.** Nothing was built. One fact had changed by then: the source repository, frozen when this
+was written, was updating again (last push 2026-12-11).
 
 Written 2026-11-23 from [research-romania-law.md](research-romania-law.md). Kept here, beside the research, until the
 app has a repo of its own. The working name is **Pravila**, after the old Romanian law codes (Pravila de la
@@ -12,7 +15,7 @@ Govora, 1640); the name is the owner's call.
 **Parked on 2026-11-23.** The owner settled two things: it is a public web app of its own, not a just-a-bot
 command, and searching and AI answers both sit behind Ward sign-in (this supersedes the open-search idea below
 wherever they differ). Every other question waits for the owner's final refinement, held when the work starts.
-Its first step is [brief 20](../briefs/blocked/20-a-romanian-law-index-and-a-recall-check.md), blocked until then.
+Its first step is [brief 20](../briefs/superseded/20-a-romanian-law-index-and-a-recall-check.md), which was never run.
 
 ## What it is
 

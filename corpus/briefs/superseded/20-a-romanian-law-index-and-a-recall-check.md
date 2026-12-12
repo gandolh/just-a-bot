@@ -1,6 +1,6 @@
-# Task 20: A Romanian law index and a recall check
+> **Dropped 2026-12-12, not run.** Asked whether to run the search check, refine the app or keep it parked, the owner chose to drop the Romanian law app. The research stays in [research-romania-law.md](../../wiki/research-romania-law.md) and the proposal in [law-qa-app-proposal.md](../../wiki/law-qa-app-proposal.md).
 
-**Blocked by:** the owner's final refinement of the law Q&A app.
+# Task 20: A Romanian law index and a recall check
 
 **Settled with the owner on 2026-11-23:** the law Q&A becomes a public web app of its own (not a just-a-bot
 command); searching and AI answers both sit behind Ward sign-in. Everything else waits for the refinement, held when
