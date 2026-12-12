@@ -1426,3 +1426,7 @@ indexed reads were narrowed. The todo keeps only its dependency-cruiser item. Se
 ## [2026-12-12] decision | The Romanian law app is dropped; task 26 filed
 
 The owner dropped the law Q&A app, so [task 20](briefs/superseded/20-a-romanian-law-index-and-a-recall-check.md) goes to `superseded/` without being run; the research stays. [26](briefs/todo/26-the-mafia-game-loses-its-import-loop.md) puts the mafia game's modules in one direction, with tests around its timers first, and makes `no-circular` an error again.
+
+## [2026-12-12] todo | Task 27 filed: security updates: the image drawing, zod, Node 24.24.0 and the docs build
+
+The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. The bot draws cards with people's names on them, and the version of `satori` it uses doesn't escape that text. [Task 27](briefs/todo/27-security-updates-the-image-drawing-zod-node-24-24-0-and-the-docs-build.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
