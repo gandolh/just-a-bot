@@ -22,7 +22,7 @@ In the running bot: `satori` (the drawn cards), `zod` (its settings and messages
 |---|---|---|
 | root | 53 (2 critical, 24 high, 27 moderate) | 0 |
 
-The After column was tested on a copy of each lockfile only. No install, test or image build has run with the new versions yet; that is this brief's job.
+The After column was tested on a copy of each lockfile. On 2026-12-12 that lockfile also went through an install, the typecheck, the tests and a build in a container on Node 26.15.0; Task 28 has the result. No lint, no image build and no run on Node 24 yet; that is this brief's job.
 
 | Package | Now | To | Where | Why |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@ All settled. None is open.
 
 - **`satori` jumps 38 minor versions, 0.26 to 0.64.** Read its changelog for layout changes. Every card template gets a before and after picture.
 - **Nothing here starts the bot or registers commands.** The local `.env` holds the live bot's settings: don't edit it and don't load it. Tests and a script that calls the render function are enough.
+- **Node 26 comes next, in Task 28.** 24.24.0 is the safe stop on the way, and the fallback. Built in one run, the two need one image build, after Task 28.
 - **If one new version breaks something a small change can't fix, leave that one at its old version**, finish the rest, and say so in the outcome and in a todo. Nothing here is worth a rewrite.
 - **Never `npm audit fix --force`.** What it offers here are downgrades.
 
