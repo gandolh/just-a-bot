@@ -27,7 +27,7 @@ export async function editReplyWithImage(
     attachments: [{ id: 0, filename }],
   };
   form.append("payload_json", JSON.stringify(payload));
-  form.append("files[0]", new Blob([buf], { type: "image/png" }), filename);
+  form.append("files[0]", new Blob([new Uint8Array(buf)], { type: "image/png" }), filename);
 
   const res = await fetch(url, {
     method: "PATCH",
