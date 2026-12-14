@@ -1429,7 +1429,7 @@ The owner dropped the law Q&A app, so [task 20](briefs/superseded/20-a-romanian-
 
 ## [2026-12-12] todo | Task 27 filed: security updates: the image drawing, zod, Node 24.24.0 and the docs build
 
-The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. The bot draws cards with people's names on them, and the version of `satori` it uses doesn't escape that text. [Task 27](briefs/todo/27-security-updates-the-image-drawing-zod-node-24-24-0-and-the-docs-build.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
+The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. The bot draws cards with people's names on them, and the version of `satori` it uses doesn't escape that text. [Task 27](briefs/done/27-security-updates-the-image-drawing-zod-node-24-24-0-and-the-docs-build.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
 
 ## [2026-12-12] todo | Task 28 filed: Node 26.15.0 and npm 11.21.3
 
@@ -1443,3 +1443,10 @@ after the moves. `no-circular` is an error again, so the lowered-rules todo is d
 `2b32ebc` after the closeout (the tests remove only the games they saved);
 ready for deploy with `node cli.ts just-a-bot server` when no game is running. See
 [briefs/done/26-the-mafia-game-loses-its-import-loop.md](briefs/done/26-the-mafia-game-loses-its-import-loop.md).
+
+## [2026-12-14] done | Task 27: security updates, the image drawing, zod, Node 24.24.0
+
+`satori` 0.64.3, `zod` 4.6.7, house-style 1.9.0 and the image on Node 24.24.0; `npm audit` went from 53 findings to 2
+moderate, both under typedoc ([todo](todos/typedoc-keeps-minimatch-10.md)). The card template needed
+`box-sizing: border-box` for the new layout. Built in `e045bd1`, `cabf4e5`, `8ae4f91`; ready for deploy together with
+26 and 28. See [briefs/done/27-security-updates-the-image-drawing-zod-node-24-24-0-and-the-docs-build.md](briefs/done/27-security-updates-the-image-drawing-zod-node-24-24-0-and-the-docs-build.md).

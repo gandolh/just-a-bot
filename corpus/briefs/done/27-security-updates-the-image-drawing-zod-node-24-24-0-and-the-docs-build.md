@@ -6,6 +6,33 @@
 
 **Before you start:** run `brief-board guide`.
 
+## Outcome (2026-12-14)
+
+Built in three commits: `e045bd1` house-style 1.9.0 with `eslint` 10.17.0 and `typescript-eslint` 8.75.0 (the newer lint
+found nothing new), `cabf4e5` `satori` 0.64.3, `zod` 4.6.7 and the overrides, `8ae4f91` the image on Node 24.24.0.
+
+- **`npm audit`: 53 findings to 2 moderate, not 0.** The brief's `typedoc > minimatch ^11` override takes it to 0 but
+  breaks the docs build (`mini.matchOne is not a function`: typedoc 0.28.20 calls a function minimatch 11 made
+  private). That one override is dropped; typedoc keeps minimatch 10.2.6, whose two moderate findings are accepted
+  because typedoc reads only our own entry points at docs-build time. The `node_modules/typedoc` lockfile entry was
+  deleted and reinstalled so minimatch 10 nests under it. The way out is in
+  [the todo](../../todos/typedoc-keeps-minimatch-10.md). The `sockjs` (`uuid`, `websocket-driver`) and `css-what`
+  overrides are in. `npm ci` passes with install scripts blocked; `npm ls` shows nothing invalid.
+- **A source change the new `satori` forced.** `bots/discord/src/img/templates/_styles.ts`: `cardContainer` gets
+  `boxSizing: "border-box"`. Without it the new layout counts the 40 px padding outside `width: 100%` and the card's
+  text runs 80 px past the right edge.
+- **Every template drawn with 0.26.0 and 0.64.3** from the same made-up data (three meme templates, the card, and a
+  meme and a card with `Tom <b>&</b> Jerry & ` plus an emoji, `café` and `<script>`), through `renderToPng` in a
+  script that does not load the `.env`. After the box-sizing fix the pairs match in layout, size and colour; the only
+  differences are sub-pixel: meme caption pixels move by a pixel or two and the bottom caption sits about 2 px lower, and
+  PNG sizes shrink 5 to 15 percent. The name draws as written (`<`, `&`, tags and `<script>` as text, no markup
+  applied). The emoji draws as an empty box in both versions: no bundled font has it. That is old behaviour.
+- **Checks.** `npm run check` exits 0: 5 tests in `shared` (1 file) and 131 in `bots/discord` (28 files). The docs
+  build exits 0 with no broken link (one typedoc warning about `LoadEnvOptions` not being documented, as before).
+- **Not run here.** The image build, its container, and `node --version` in it (v24.24.0) are the controller's step.
+- **Owner step.** `node cli.ts just-a-bot server` from vps-deploy, plus `node cli.ts just-a-bot-docs deploy` for the
+  docs site, once for Briefs 26, 27 and 28 together.
+
 ## Context
 
 The bot draws cards with people's names on them, and the version of `satori` it uses doesn't escape that text. This brief fixes it, moves the image's Node past two security releases, and takes `npm audit` from 53 findings to zero.

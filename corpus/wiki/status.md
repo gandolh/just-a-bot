@@ -11,6 +11,10 @@ through `npm run test:clean`, in a copy without the `.env` (never `npm test`
 in the checkout). Brief numbering restarted at 01 on 2026-11-02 (see
 [`../log.md`](../log.md), "Briefs reset").
 
+**2026-12-14:** the image runs Node 24.24.0, `satori` 0.64.3 and `zod` 4.6.7 (brief 27, built, not
+deployed yet); `npm audit` shows 2 moderate findings under typedoc, accepted in
+[the todo](../todos/typedoc-keeps-minimatch-10.md).
+
 ## By area
 
 - **Scope** (2026-08-27). Discord-only: the Slack, WhatsApp and dice-table
