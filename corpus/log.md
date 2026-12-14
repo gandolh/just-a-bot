@@ -1439,6 +1439,7 @@ The owner asked to move every repo to Node 26, and npm with it. [Task 28](briefs
 
 The game's modules point one way: command, `mafia/lobby.ts`, phases, DMs, then render, roles and store, with
 `rearmMafiaTimers` in `mafia/rearm.ts` and no run-time import left. Ten timer tests came first and passed before and
-after the moves. `no-circular` is an error again, so the lowered-rules todo is done. Built in `c3d43bf`..`6c5e3a9`;
+after the moves. `no-circular` is an error again, so the lowered-rules todo is done. Built in `c3d43bf`..`6c5e3a9`, plus
+`2b32ebc` after the closeout (the tests remove only the games they saved);
 ready for deploy with `node cli.ts just-a-bot server` when no game is running. See
 [briefs/done/26-the-mafia-game-loses-its-import-loop.md](briefs/done/26-the-mafia-game-loses-its-import-loop.md).
