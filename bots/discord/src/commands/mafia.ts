@@ -9,13 +9,10 @@ import {
 } from "discord.js";
 import type { Command, GuildCommandInteraction } from "./types.ts";
 import { createGame, deleteGame, loadGame, updateGame } from "../mafia/store.ts";
-import type { MafiaGame } from "../mafia/store.ts";
-import { alivePlayers, assignRoles, checkWin } from "../mafia/roles.ts";
-import { gameStartedEmbed, joinButton, lobbyEmbed } from "../mafia/render.ts";
-import { armLobbyTimer, cancelTimers, clearLobbyTimer, startDay } from "../mafia/phases.ts";
-import { sendRoleDms } from "../mafia/dm.ts";
-
-const MIN_PLAYERS = 5;
+import { alivePlayers } from "../mafia/roles.ts";
+import { joinButton, lobbyEmbed } from "../mafia/render.ts";
+import { cancelTimers } from "../mafia/phases.ts";
+import { MIN_PLAYERS, armLobbyExpiry, isLaunching, launchGame, refreshLobbyMessage } from "../mafia/lobby.ts";
 
 const data = new SlashCommandBuilder()
   .setName("mafia")
@@ -106,14 +103,10 @@ async function handleStart(interaction: GuildCommandInteraction): Promise<void> 
   armLobbyExpiry(interaction.client, game, 60_000);
 }
 
-export function armLobbyExpiry(client: import("discord.js").Client, game: MafiaGame, ms: number): void {
-  armLobbyTimer(game.guildId, ms, () => void lobbyExpire(client, game.guildId, game.createdAt));
-}
-
 async function handleJoin(interaction: GuildCommandInteraction): Promise<void> {
   const guildId = interaction.guildId;
   const game = await loadGame(guildId);
-  if (!game || game.phase !== "lobby" || launching.has(guildId)) {
+  if (!game || game.phase !== "lobby" || isLaunching(guildId)) {
     await replyEphemeral(interaction, "No open Mafia lobby right now. Start one with `/mafia start`.");
     return;
   }
@@ -259,7 +252,7 @@ export async function handleMafiaButton(interaction: ButtonInteraction): Promise
 
 async function handleJoinButton(interaction: ButtonInteraction, guildId: string): Promise<void> {
   const game = await loadGame(guildId);
-  if (!game || game.phase !== "lobby" || launching.has(guildId)) {
+  if (!game || game.phase !== "lobby" || isLaunching(guildId)) {
     await interaction.reply({ content: "The lobby is no longer open.", ephemeral: true });
     return;
   }
@@ -323,135 +316,6 @@ async function handleNightActionButton(
 
   const { checkNightComplete } = await import("../mafia/phases.ts");
   await checkNightComplete(interaction.client, guildId);
-}
-
-async function lobbyExpire(client: import("discord.js").Client, guildId: string, createdAt: string): Promise<void> {
-  const game = await loadGame(guildId);
-  if (!game || game.phase !== "lobby" || game.createdAt !== createdAt) return;
-
-  const count = Object.keys(game.players).length;
-  if (count < MIN_PLAYERS) {
-    await deleteGame(guildId);
-    try {
-      const thread = (await client.channels.fetch(game.threadId)) as ThreadChannel | null;
-      if (thread && thread.isSendable()) {
-        await thread.send({
-          content: `❌ Lobby expired with only ${count}/${MIN_PLAYERS} players. Game cancelled.`,
-        });
-      }
-    } catch {
-      // thread gone
-    }
-    return;
-  }
-
-  await launchGame(client, guildId);
-}
-
-const launching = new Set<string>();
-
-async function launchGame(client: import("discord.js").Client, guildId: string): Promise<void> {
-  const game = await loadGame(guildId);
-  if (!game || game.phase !== "lobby" || launching.has(guildId)) return;
-  launching.add(guildId);
-  try {
-    clearLobbyTimer(guildId);
-    await launchClaimedGame(client, guildId, game);
-  } finally {
-    launching.delete(guildId);
-  }
-}
-
-async function launchClaimedGame(client: import("discord.js").Client, guildId: string, game: MafiaGame): Promise<void> {
-  const players = Object.values(game.players);
-  assignRoles(players);
-
-  await updateGame(guildId, (g) => {
-    for (const p of players) {
-      const entry = g.players[p.userId];
-      if (entry === undefined) throw new Error(`mafia game has no player ${p.userId}`);
-      entry.role = p.role;
-    }
-  });
-
-  const updated = await loadGame(guildId);
-  if (!updated) return;
-
-  const failed = await sendRoleDms(client, updated);
-  if (failed.length > 0) {
-    try {
-      const thread = (await client.channels.fetch(updated.threadId)) as ThreadChannel | null;
-      if (thread && thread.isSendable()) {
-        const mentions = failed.map((id) => `<@${id}>`).join(", ");
-        await thread.send({
-          content: `⚠️ Could not DM the following players (DMs likely closed): ${mentions}. They have been removed from the game.`,
-        });
-      }
-    } catch {
-      // ignore
-    }
-
-    await updateGame(guildId, (g) => {
-      for (const uid of failed) {
-        delete g.players[uid];
-      }
-    });
-
-    const afterRemoval = await loadGame(guildId);
-    if (!afterRemoval) return;
-    const remaining = Object.keys(afterRemoval.players).length;
-    if (remaining < MIN_PLAYERS) {
-      await deleteGame(guildId);
-      try {
-        const thread = (await client.channels.fetch(afterRemoval.threadId)) as ThreadChannel | null;
-        if (thread && thread.isSendable()) {
-          await thread.send({ content: `❌ Not enough players after removing DM-closed users. Game cancelled.` });
-        }
-      } catch {
-        // ignore
-      }
-      return;
-    }
-  }
-
-  const finalGame = await loadGame(guildId);
-  if (!finalGame) return;
-
-  try {
-    const thread = (await client.channels.fetch(finalGame.threadId)) as ThreadChannel | null;
-    if (thread && thread.isSendable()) {
-      await thread.send({ embeds: [gameStartedEmbed(finalGame)] });
-    }
-  } catch {
-    // ignore
-  }
-
-  const win = checkWin(finalGame);
-  if (win) {
-    const { endGame } = await import("../mafia/phases.ts");
-    await endGame(client, guildId, win);
-    return;
-  }
-
-  await startDay(client, guildId);
-}
-
-async function refreshLobbyMessage(client: import("discord.js").Client, guildId: string): Promise<void> {
-  const game = await loadGame(guildId);
-  if (!game || game.phase !== "lobby") return;
-
-  try {
-    const thread = (await client.channels.fetch(game.threadId)) as ThreadChannel | null;
-    if (!thread || !thread.isSendable()) return;
-
-    const messages = await thread.messages.fetch({ limit: 10 });
-    const lobbyMsg = messages.find((m) => m.author.id === client.user?.id && m.components.length > 0);
-    if (lobbyMsg) {
-      await lobbyMsg.edit({ embeds: [lobbyEmbed(game)], components: [joinButton(guildId)] });
-    }
-  } catch {
-    // ignore
-  }
 }
 
 async function replyEphemeral(interaction: ChatInputCommandInteraction, content: string): Promise<void> {
