@@ -6,7 +6,7 @@ vars, the gateway intents, registering slash commands, running the bot) is in
 
 ## Requirements
 
-- **Node ≥ 22.12** (`engines` in the root `package.json`).
+- **Node ≥ 26** (`engines` in the root `package.json`).
 - npm (the repo uses npm workspaces: `shared`, `bots/discord`, `docs-site`).
 
 ## Install

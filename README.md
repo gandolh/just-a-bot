@@ -85,7 +85,7 @@ State is gitignored JSON under `bots/data/` and `bots/discord/data/`, read throu
 
 ## Run it locally
 
-Requires Node 22.12 or later, and a Discord application of your own: its bot token, its application id, and the id of a test server you have added it to.
+Requires Node 26 or later (`.nvmrc` pins 26.15.0), and a Discord application of your own: its bot token, its application id, and the id of a test server you have added it to.
 
 ```bash
 npm ci

@@ -27,7 +27,7 @@ than defended; if it ever matters, revisit deliberately and record the why.
 
 _pre-2026-06-26_ — The bots run `tsx src/index.ts` in dev **and** in production
 under pm2; imports carry explicit `.ts` suffixes (`from './play.ts'`), and
-`engines.node` is `>=22.12.0`. Rejected: a `tsc` → `dist/` build.
+`engines.node` is `>=26` (was `>=22.12.0` until 2026-12-14). Rejected: a `tsc` → `dist/` build.
 Reason: there is no compiled artifact to keep in sync with source, so dev and
 prod run the same files and a deploy is a `git pull` + restart — a few seconds of
 startup traded for one less moving part.

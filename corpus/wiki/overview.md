@@ -17,7 +17,7 @@ lived here until 2026-08-27, when they were removed to make this a Discord-only
 repo ([decisions.md](decisions.md)). `shared/` stays a separate workspace because
 it holds code with no Discord dependency, and the boundary enforces that.
 
-- **Language/runtime:** TypeScript on Node ≥ 22.12, run directly via `tsx` (no
+- **Language/runtime:** TypeScript on Node ≥ 26, run directly via `tsx` (no
   build step for the bots). ESM (`"type": "module"`), `.ts` import suffixes.
 - **Structure:** npm workspaces — `shared/` (the `@bots/shared` package),
   `bots/discord`, and `docs-site/` (the build-time documentation site, not a
