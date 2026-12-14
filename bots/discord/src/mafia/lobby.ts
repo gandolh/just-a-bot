@@ -3,7 +3,7 @@ import { deleteGame, loadGame, updateGame } from "./store.ts";
 import type { MafiaGame } from "./store.ts";
 import { assignRoles, checkWin } from "./roles.ts";
 import { gameStartedEmbed, joinButton, lobbyEmbed } from "./render.ts";
-import { armLobbyTimer, clearLobbyTimer, startDay } from "./phases.ts";
+import { armLobbyTimer, clearLobbyTimer, endGame, startDay } from "./phases.ts";
 import { sendRoleDms } from "./dm.ts";
 
 export const MIN_PLAYERS = 5;
@@ -119,7 +119,6 @@ async function launchClaimedGame(client: import("discord.js").Client, guildId: s
 
   const win = checkWin(finalGame);
   if (win) {
-    const { endGame } = await import("../mafia/phases.ts");
     await endGame(client, guildId, win);
     return;
   }

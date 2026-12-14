@@ -11,7 +11,7 @@ import type { Command, GuildCommandInteraction } from "./types.ts";
 import { createGame, deleteGame, loadGame, updateGame } from "../mafia/store.ts";
 import { alivePlayers } from "../mafia/roles.ts";
 import { joinButton, lobbyEmbed } from "../mafia/render.ts";
-import { cancelTimers } from "../mafia/phases.ts";
+import { cancelTimers, checkNightComplete, resolveDay } from "../mafia/phases.ts";
 import { MIN_PLAYERS, armLobbyExpiry, isLaunching, launchGame, refreshLobbyMessage } from "../mafia/lobby.ts";
 
 const data = new SlashCommandBuilder()
@@ -191,7 +191,6 @@ async function handleVote(interaction: GuildCommandInteraction): Promise<void> {
   const threshold = Math.floor(alivePlayers(updated).length / 2) + 1;
   const votes = updated.votes.filter((v) => v.targetId === target.id).length;
   if (votes >= threshold) {
-    const { resolveDay } = await import("../mafia/phases.ts");
     await resolveDay(interaction.client, guildId);
   }
 }
@@ -314,7 +313,6 @@ async function handleNightActionButton(
     ephemeral: true,
   });
 
-  const { checkNightComplete } = await import("../mafia/phases.ts");
   await checkNightComplete(interaction.client, guildId);
 }
 

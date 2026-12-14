@@ -1,5 +1,6 @@
 import type { Client } from "discord.js";
 import { listPersistedGames } from "./store.ts";
+import { armLobbyExpiry } from "./lobby.ts";
 import { DAY_MS, NIGHT_MS, armDayTimer, armNightTimer, resolveDay, resolveNight } from "./phases.ts";
 
 export async function rearmMafiaTimers(client: Client): Promise<void> {
@@ -9,7 +10,6 @@ export async function rearmMafiaTimers(client: Client): Promise<void> {
   for (const game of await listPersistedGames()) {
     const { guildId } = game;
     if (game.phase === "lobby") {
-      const { armLobbyExpiry } = await import("./lobby.ts");
       armLobbyExpiry(client, game, remaining(game.lobbyExpiresAt, 0));
     } else if (game.phase === "day") {
       const ms = remaining(game.phaseDeadline, DAY_MS);
