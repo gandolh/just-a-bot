@@ -27,12 +27,14 @@ before(() => {
 });
 
 afterEach(async () => {
-  for (const guildId of guilds.splice(0)) cancelTimers(guildId);
+  const used = guilds.splice(0);
+  for (const guildId of used) cancelTimers(guildId);
   await flushPendingWrites();
-  await rm(dataDir, { recursive: true, force: true });
+  for (const guildId of used) await rm(join(dataDir, `${guildId}.json`), { force: true });
 });
 
 after(async () => {
+  await rmdir(dataDir).catch(() => {});
   if (madeDataRoot) await rmdir(dataRoot).catch(() => {});
 });
 
