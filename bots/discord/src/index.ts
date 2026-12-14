@@ -17,7 +17,7 @@ import { handleTriviaButton } from "./commands/trivia.ts";
 import { handleRpgButton } from "./commands/rpg-buttons.ts";
 import { handleMafiaButton } from "./commands/mafia.ts";
 import { handleConnectFourButton } from "./commands/connect-four.ts";
-import { rearmMafiaTimers } from "./mafia/phases.ts";
+import { rearmMafiaTimers } from "./mafia/rearm.ts";
 import { startJukeboxLink, type JukeboxLink } from "./jukebox/link.ts";
 import { drainStores } from "./drain.ts";
 import { clientCacheOptions } from "./client-cache.ts";

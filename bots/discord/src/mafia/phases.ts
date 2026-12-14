@@ -1,12 +1,12 @@
 import type { Client } from "discord.js";
-import { listPersistedGames, loadGame, updateGame } from "./store.ts";
+import { loadGame, updateGame } from "./store.ts";
 import type { MafiaGame, Player } from "./store.ts";
 import { alivePlayers, aliveByRole, checkWin } from "./roles.ts";
 import { dayEmbed, eliminatedEmbed, nightEmbed, nightResultEmbed, winEmbed } from "./render.ts";
 import { postToThread, sendNightActionDms } from "./dm.ts";
 
-const DAY_MS = 5 * 60_000;
-const NIGHT_MS = 2 * 60_000;
+export const DAY_MS = 5 * 60_000;
+export const NIGHT_MS = 2 * 60_000;
 
 const dayTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const nightTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -14,7 +14,7 @@ const lobbyTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
 const resolving = new Set<string>();
 
-function armDayTimer(client: Client, guildId: string, ms: number): void {
+export function armDayTimer(client: Client, guildId: string, ms: number): void {
   clearTimer(dayTimers, guildId);
   dayTimers.set(
     guildId,
@@ -25,7 +25,7 @@ function armDayTimer(client: Client, guildId: string, ms: number): void {
   );
 }
 
-function armNightTimer(client: Client, guildId: string, ms: number): void {
+export function armNightTimer(client: Client, guildId: string, ms: number): void {
   clearTimer(nightTimers, guildId);
   nightTimers.set(
     guildId,
@@ -222,27 +222,6 @@ export function cancelTimers(guildId: string): void {
   clearTimer(dayTimers, guildId);
   clearTimer(nightTimers, guildId);
   clearTimer(lobbyTimers, guildId);
-}
-
-export async function rearmMafiaTimers(client: Client): Promise<void> {
-  const remaining = (iso: string | null, fallback: number) =>
-    iso === null ? fallback : Math.max(0, new Date(iso).getTime() - Date.now());
-
-  for (const game of await listPersistedGames()) {
-    const { guildId } = game;
-    if (game.phase === "lobby") {
-      const { armLobbyExpiry } = await import("./lobby.ts");
-      armLobbyExpiry(client, game, remaining(game.lobbyExpiresAt, 0));
-    } else if (game.phase === "day") {
-      const ms = remaining(game.phaseDeadline, DAY_MS);
-      if (ms === 0) void resolveDay(client, guildId);
-      else armDayTimer(client, guildId, ms);
-    } else if (game.phase === "night") {
-      const ms = remaining(game.phaseDeadline, NIGHT_MS);
-      if (ms === 0) void resolveNight(client, guildId);
-      else armNightTimer(client, guildId, ms);
-    }
-  }
 }
 
 function clearTimer(map: Map<string, ReturnType<typeof setTimeout>>, key: string): void {

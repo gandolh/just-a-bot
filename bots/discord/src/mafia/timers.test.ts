@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import { ChannelType, type ButtonInteraction, type ChatInputCommandInteraction, type Client } from "discord.js";
 import { flushPendingWrites } from "@bots/shared";
 import { handleMafiaButton, mafia } from "../commands/mafia.ts";
-import { cancelTimers, rearmMafiaTimers } from "./phases.ts";
+import { cancelTimers } from "./phases.ts";
+import { rearmMafiaTimers } from "./rearm.ts";
 import type { MafiaGame, Phase, Player, Role } from "./store.ts";
 
 const dataRoot = fileURLToPath(new URL("../../data/", import.meta.url));
