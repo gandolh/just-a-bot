@@ -1425,7 +1425,7 @@ indexed reads were narrowed. The todo keeps only its dependency-cruiser item. Se
 
 ## [2026-12-12] decision | The Romanian law app is dropped; task 26 filed
 
-The owner dropped the law Q&A app, so [task 20](briefs/superseded/20-a-romanian-law-index-and-a-recall-check.md) goes to `superseded/` without being run; the research stays. [26](briefs/todo/26-the-mafia-game-loses-its-import-loop.md) puts the mafia game's modules in one direction, with tests around its timers first, and makes `no-circular` an error again.
+The owner dropped the law Q&A app, so [task 20](briefs/superseded/20-a-romanian-law-index-and-a-recall-check.md) goes to `superseded/` without being run; the research stays. [26](briefs/done/26-the-mafia-game-loses-its-import-loop.md) puts the mafia game's modules in one direction, with tests around its timers first, and makes `no-circular` an error again.
 
 ## [2026-12-12] todo | Task 27 filed: security updates: the image drawing, zod, Node 24.24.0 and the docs build
 
@@ -1434,3 +1434,11 @@ The owner asked for an audit of every dependency, not only npm's, with upgrades 
 ## [2026-12-12] todo | Task 28 filed: Node 26.15.0 and npm 11.21.3
 
 The owner asked to move every repo to Node 26, and npm with it. [Task 28](briefs/todo/28-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md) has the files and the versions; it comes after Task 27. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed, but for one type error with a one-line cure. No code or version changed here.
+
+## [2026-12-14] done | Task 26: the mafia game loses its import loop
+
+The game's modules point one way: command, `mafia/lobby.ts`, phases, DMs, then render, roles and store, with
+`rearmMafiaTimers` in `mafia/rearm.ts` and no run-time import left. Ten timer tests came first and passed before and
+after the moves. `no-circular` is an error again, so the lowered-rules todo is done. Built in `c3d43bf`..`6c5e3a9`;
+ready for deploy with `node cli.ts just-a-bot server` when no game is running. See
+[briefs/done/26-the-mafia-game-loses-its-import-loop.md](briefs/done/26-the-mafia-game-loses-its-import-loop.md).

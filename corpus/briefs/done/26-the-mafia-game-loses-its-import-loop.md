@@ -54,3 +54,28 @@ All settled. None is open.
 ## Owner steps
 
 - Deploy just-a-bot when no mafia game is running.
+
+## Outcome (2026-12-14)
+
+Built in six commits: `c3d43bf` the tests, `9ca47f5` `handleNightDone` and `handleDayDone` deleted, `3eb8748` the lobby
+to `mafia/lobby.ts`, `6cd4fdf` `rearmMafiaTimers` to `mafia/rearm.ts`, `bbab228` the four run-time imports made
+static, `6c5e3a9` the `no-circular` override dropped. The depcruise command reports no violation (155 modules), the
+`await import` grep finds nothing, and a cycle added by hand now fails as an error.
+
+- **Tests.** `bots/discord/src/mafia/timers.test.ts`, ten tests: the lobby closing short and full, a day ending on its
+  deadline, a night ending once the mafia and the doctor have acted, and `rearmMafiaTimers` for a saved lobby, day and
+  night with 30 seconds left and with none. They go through the command and its buttons with a fake client and a fake
+  clock (`setTimeout` and `Date`), and read and seed the saved JSON files. They passed on the old code, after each
+  move and in the gate. Three deliberate breaks (lobby at 30 s, doctor ignored, a rearmed day given a full day) each
+  failed a test.
+- **The temporary data folder** is the store's own `bots/discord/data/mafia`, inside the copy `test:clean` makes: the
+  store fixes its folder from its own path, and a seam only for the tests was not added. A run by hand refuses to start
+  if that folder exists, and removes what it made.
+- **Beyond the brief's list.** `MIN_PLAYERS` and the `launching` claim moved with the lobby, because `launchGame` and
+  `lobbyExpire` use them; the command reads the claim through `isLaunching` and imports `MIN_PLAYERS`. The phases now
+  export `armDayTimer`, `armNightTimer`, `DAY_MS` and `NIGHT_MS` for `rearm.ts`. The test file's import of
+  `rearmMafiaTimers` changed in the rearm commit; nothing else in it did.
+- **Checks.** `npm run check` exits 0: 5 tests in `shared` (1 file) and 131 in `bots/discord` (28 files), up from 121.
+  Nothing a player sees changed; no command text changed, so no `discord:register`.
+- **Owner step.** `node cli.ts just-a-bot server` from vps-deploy, when no mafia game is running. Briefs 27 and 28
+  change the same bot, so one deploy after 28 can cover 26 to 28.
