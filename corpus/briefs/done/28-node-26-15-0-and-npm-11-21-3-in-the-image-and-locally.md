@@ -6,6 +6,25 @@
 
 **Before you start:** run `brief-board guide`.
 
+## Outcome (2026-12-14)
+
+Built in two commits: the versions and the upload line, then the docs lines that say what the repo needs (README,
+`docs/common/setup.md`, the docs site's index, `decisions.md`, `overview.md`; dated lines left).
+
+- `.nvmrc` 26.15.0; the image's two stages `node:26.15.0-alpine`; `engines` `node >=26`, `npm >=11.21.3`;
+  `@types/node` 26.6.12. `bash -c 'source ~/.nvm/nvm.sh && nvm exec npm --version'` at the root prints
+  "Running node v26.15.0 (npm v11.21.3)".
+- `bots/discord/src/img/upload.ts` line 30 is `new Blob([new Uint8Array(buf)], ...)`, as the brief says. No other
+  source needed a change.
+- **Checks on Node 26.15.0.** `npm ci` exits 0 with install scripts blocked and leaves the lockfile as `npm install`
+  wrote it. `npm run check` exits 0 with 5 tests in `shared` (1 file) and 131 in `bots/discord` (28 files), the same
+  as Brief 27's run; the mafia timer tests (node:test `mock.timers`) pass unchanged. The docs build exits 0 with no
+  broken link. A script drawing every card template on Node 26 gives the same PNGs as on Node 24.
+- **Not run here.** The image build, its health check, and `node --version` in it (v26.15.0): the controller's step.
+  Nothing started the bot or touched a `.env`.
+- **Owner step.** `node cli.ts just-a-bot server` from vps-deploy, plus `node cli.ts just-a-bot-docs deploy` for the
+  docs site, once for Briefs 26, 27 and 28 together.
+
 ## Context
 
 just-a-bot runs on Node 24, which now gets security fixes only. This moves the image, the local setup and the types to Node 26.15.0, with the npm 11.21.3 that comes with it.

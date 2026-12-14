@@ -1433,7 +1433,7 @@ The owner asked for an audit of every dependency, not only npm's, with upgrades 
 
 ## [2026-12-12] todo | Task 28 filed: Node 26.15.0 and npm 11.21.3
 
-The owner asked to move every repo to Node 26, and npm with it. [Task 28](briefs/todo/28-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md) has the files and the versions; it comes after Task 27. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed, but for one type error with a one-line cure. No code or version changed here.
+The owner asked to move every repo to Node 26, and npm with it. [Task 28](briefs/done/28-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md) has the files and the versions; it comes after Task 27. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed, but for one type error with a one-line cure. No code or version changed here.
 
 ## [2026-12-14] done | Task 26: the mafia game loses its import loop
 
@@ -1450,3 +1450,9 @@ ready for deploy with `node cli.ts just-a-bot server` when no game is running. S
 moderate, both under typedoc ([todo](todos/typedoc-keeps-minimatch-10.md)). The card template needed
 `box-sizing: border-box` for the new layout. Built in `e045bd1`, `cabf4e5`, `8ae4f91`; ready for deploy together with
 26 and 28. See [briefs/done/27-security-updates-the-image-drawing-zod-node-24-24-0-and-the-docs-build.md](briefs/done/27-security-updates-the-image-drawing-zod-node-24-24-0-and-the-docs-build.md).
+
+## [2026-12-14] done | Task 28: Node 26.15.0 and npm 11.21.3
+
+`.nvmrc`, `engines`, `@types/node` 26.6.12 and the image moved to Node 26.15.0; `upload.ts` wraps the PNG in a
+`Uint8Array`. The check still runs 5 + 131 tests. Ready for deploy with 26 and 27 in one run of
+`node cli.ts just-a-bot server`. See [briefs/done/28-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md](briefs/done/28-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md).
