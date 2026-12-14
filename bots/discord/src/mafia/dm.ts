@@ -81,13 +81,3 @@ export async function postToThread(
     // thread may be archived/deleted
   }
 }
-
-export async function handleNightDone(client: Client, guildId: string): Promise<void> {
-  const { resolveNight } = await import("./phases.ts");
-  await resolveNight(client, guildId);
-}
-
-export async function handleDayDone(client: Client, guildId: string): Promise<void> {
-  const { resolveDay } = await import("./phases.ts");
-  await resolveDay(client, guildId);
-}
