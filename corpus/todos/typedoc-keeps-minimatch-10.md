@@ -1,11 +1,13 @@
 ---
 title: typedoc keeps minimatch 10
 created: 2026-12-14
-status: open
+status: promoted
 tags: [deps, docs]
 ---
 
 # typedoc keeps minimatch 10
+
+Promoted 2026-12-15 to [task 29](../briefs/todo/29-the-docs-site-drops-typedoc.md): the owner chose to drop typedoc.
 
 `npm audit` reports 2 moderate findings (denial of service in `minimatch` 7.0.0 to 11.0.7) in
 `node_modules/typedoc/node_modules/minimatch` 10.2.6. They are accepted: typedoc reads only this repo's own entry

@@ -1456,3 +1456,7 @@ moderate, both under typedoc ([todo](todos/typedoc-keeps-minimatch-10.md)). The 
 `.nvmrc`, `engines`, `@types/node` 26.6.12 and the image moved to Node 26.15.0; `upload.ts` wraps the PNG in a
 `Uint8Array`. The check still runs 5 + 131 tests. Ready for deploy with 26 and 27 in one run of
 `node cli.ts just-a-bot server`. See [briefs/done/28-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md](briefs/done/28-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md).
+
+## [2026-12-15] todo | Task 29 filed: the docs site drops TypeDoc
+
+Promoted from the todo of 2026-12-14. typedoc 0.28.20 run on minimatch 11.0.13 against this repo's settings failed the same day (`mini.matchOne is not a function`: its own glob calls it on every subfolder), no minimatch 10.x has the fixes, and nothing more widely used replaces it. Asked, the owner chose to drop typedoc and the `@bots/shared` reference (rejected: waiting for a typedoc release). `npm audit` goes to 0. See [the brief](briefs/todo/29-the-docs-site-drops-typedoc.md).
