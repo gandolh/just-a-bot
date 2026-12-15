@@ -6,8 +6,6 @@ dist/
 #   scripts/sync-corpus.mjs renders corpus/ and the repo's docs/ into here
 docs/wiki/
 docs/manual/
-#   typedoc renders the published surface into here
-static/reference/
 
 # NOTE: static/diagrams/ is deliberately NOT ignored — archify is an agent skill
 # installed per-machine, not an npm dependency, and the docs build has to work

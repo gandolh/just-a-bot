@@ -6,11 +6,10 @@
   "scripts": {
     "sync-corpus": "node scripts/sync-corpus.mjs",
     "diagrams": "node scripts/build-diagrams.mjs",
-    "ref": "typedoc",
     "prestart": "npm run sync-corpus && npm run diagrams",
     "start": "docusaurus start",
     "dev": "npm run start",
-    "docs": "npm run sync-corpus && npm run diagrams && npm run ref && docusaurus build --out-dir dist",
+    "docs": "npm run sync-corpus && npm run diagrams && docusaurus build --out-dir dist",
     "typecheck": "tsc",
     "clear": "docusaurus clear"
   },
@@ -32,7 +31,6 @@
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@types/react": "19.3.0",
-    "typedoc": "0.28.20",
     "typescript": "6.0.3"
   },
   "browserslist": {

@@ -50,10 +50,6 @@ const sidebars: SidebarsConfig = {
       label: 'Reference and state',
       collapsible: false,
       items: [
-        // Generated HTML in static/, not a Docusaurus route: `pathname://` makes
-        // it a plain link (new tab, baseUrl still applied) instead of a router
-        // navigation that would 404.
-        { type: 'link', label: '@bots/shared (TypeDoc) ↗', href: 'pathname:///reference/' },
         { type: 'doc', id: 'wiki/status', label: 'Status' },
         { type: 'doc', id: 'wiki/log', label: 'Change log' },
       ],
