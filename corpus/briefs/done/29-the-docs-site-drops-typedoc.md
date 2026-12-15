@@ -67,3 +67,13 @@ All settled. None is open.
 - `npm run check` exits 0 with the same test count as before.
 - The outcome names the owner step: `node cli.ts just-a-bot-docs deploy` from vps-deploy.
 - `npm run corpus:lint` is clean.
+
+## Outcome (2026-12-15)
+
+Built in `ee286ae`. typedoc, `ref`, `typedoc.json`, the `static/reference/` ignore and the sidebar link are gone;
+`npm uninstall typedoc --workspace docs-site` dropped 14 lockfile entries, all typedoc's own (no other dependency
+touched). `npm ls minimatch` lists 3.1.5 and 11.0.13 only, `npm audit` reports 0, and the docs build exits 0 with no
+`reference/` folder in `dist/`. `npm run check` passes with the same count as before: 5 tests in 1 file (shared) and
+131 in 28 files (discord). Owner step: `node cli.ts just-a-bot-docs deploy` from vps-deploy. Note: a stale generated
+`static/reference/` folder from earlier builds was deleted locally (it would have shown as untracked once its
+ignore line went).

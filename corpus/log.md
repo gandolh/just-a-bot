@@ -1459,4 +1459,8 @@ moderate, both under typedoc ([todo](todos/typedoc-keeps-minimatch-10.md)). The 
 
 ## [2026-12-15] todo | Task 29 filed: the docs site drops TypeDoc
 
-Promoted from the todo of 2026-12-14. typedoc 0.28.20 run on minimatch 11.0.13 against this repo's settings failed the same day (`mini.matchOne is not a function`: its own glob calls it on every subfolder), no minimatch 10.x has the fixes, and nothing more widely used replaces it. Asked, the owner chose to drop typedoc and the `@bots/shared` reference (rejected: waiting for a typedoc release). `npm audit` goes to 0. See [the brief](briefs/todo/29-the-docs-site-drops-typedoc.md).
+Promoted from the todo of 2026-12-14. typedoc 0.28.20 run on minimatch 11.0.13 against this repo's settings failed the same day (`mini.matchOne is not a function`: its own glob calls it on every subfolder), no minimatch 10.x has the fixes, and nothing more widely used replaces it. Asked, the owner chose to drop typedoc and the `@bots/shared` reference (rejected: waiting for a typedoc release). `npm audit` goes to 0. See [the brief](briefs/done/29-the-docs-site-drops-typedoc.md).
+
+## [2026-12-15] done | Task 29: the docs site drops TypeDoc
+
+typedoc, its script, settings, ignore line and sidebar link are removed; the lockfile loses typedoc's own entries and the nested minimatch 10. `npm audit` reports 0. The check still runs 5 + 131 tests. Ready for deploy: `node cli.ts just-a-bot-docs deploy`. See [briefs/done/29-the-docs-site-drops-typedoc.md](briefs/done/29-the-docs-site-drops-typedoc.md).
