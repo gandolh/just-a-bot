@@ -73,3 +73,13 @@ All settled. None is open.
 ## Owner decisions
 
 - 2026-12-21, owner: write all the briefs. A brief per repo replaces the plan to let the next sweep carry the switch.
+
+## Outcome (2026-12-21)
+
+Built in `910cb47`. `vendor/house-style/` is 1.10.0 (synced from `house-style-v1.10.0`, which adds
+`bin/check-fast.mjs`). `check` now calls `vendor/house-style/bin/check.mjs` with the same five steps, and `check:fast`
+keeps its typecheck and calls `vendor/house-style/bin/check-fast.mjs`. `scripts/check.mjs` and `scripts/check-fast.mjs`
+are deleted; `scripts/` keeps `test-clean.mjs` and `conventions.json`, so knip's `entry` stays. The setup page in
+`docs/` no longer lists `check-fast.mjs` (the docs-site copy is generated). `npm run check` exits 0: typecheck, lint,
+format:check, check:conventions and test:clean, with the same 5 + 131 tests. `npm run check:fast` with one changed file
+exits 0 (the change was undone). Nothing deploys.

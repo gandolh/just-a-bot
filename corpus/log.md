@@ -1464,3 +1464,7 @@ Promoted from the todo of 2026-12-14. typedoc 0.28.20 run on minimatch 11.0.13 a
 ## [2026-12-15] done | Task 29: the docs site drops TypeDoc
 
 typedoc, its script, settings, ignore line and sidebar link are removed; the lockfile loses typedoc's own entries and the nested minimatch 10. `npm audit` reports 0. The check still runs 5 + 131 tests. Ready for deploy: `node cli.ts just-a-bot-docs deploy`. See [briefs/done/29-the-docs-site-drops-typedoc.md](briefs/done/29-the-docs-site-drops-typedoc.md).
+
+## [2026-12-21] done | Task 30: house-style 1.10.0, the vendored check and fast check
+
+`vendor/house-style/` moves to 1.10.0; `npm run check` and `check:fast` call the vendored `check.mjs` and `check-fast.mjs`, and the repo's own `scripts/check.mjs` and `scripts/check-fast.mjs` are gone. The check still runs 5 + 131 tests. Nothing deploys. See [briefs/done/30-house-style-1-10-0-the-vendored-check-and-fast-check.md](briefs/done/30-house-style-1-10-0-the-vendored-check-and-fast-check.md).
