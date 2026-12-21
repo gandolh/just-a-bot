@@ -21,6 +21,9 @@ side by side);
 
 `docs/common/setup.md` and `docs-site/docs/manual/common/setup.md` name the scripts; they follow.
 
+`npm run check` runs the tests through `test:clean`, in a copy that holds no `.env`. Never run `npm test` here (the
+root `CLAUDE.md` says why), and `scripts/test-clean.mjs` stays.
+
 ## Decisions
 
 All settled. None is open.
