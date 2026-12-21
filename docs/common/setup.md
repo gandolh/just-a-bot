@@ -67,7 +67,7 @@ is still checked by running the bot.
 | `docs/`                | these docs — per-feature operating manuals                     |
 | `docs-site/`           | the Docusaurus site that renders `docs/` and `corpus/`         |
 | `infrastructure/`      | the production container's Dockerfile and compose file         |
-| `scripts/`             | `test-clean.mjs`, `check-fast.mjs` and the conventions config   |
+| `scripts/`             | `test-clean.mjs` and the conventions config                    |
 | `vendor/house-style/`  | the shared lint, format and TypeScript config; generated, never edited |
 
 ## Environment
