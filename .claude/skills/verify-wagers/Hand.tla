@@ -13,7 +13,7 @@ CONSTANTS
   Restarts,        \* TRUE: the bot can restart at any moment
   RestartPaysBack, \* TRUE: the bets of an open hand come back at the next start. FALSE: the code today
   RepliesFail,     \* TRUE: Discord can refuse the reply that shows the cards
-  FailurePaysBack  \* TRUE: the bet comes back when that happens. FALSE: the code today
+  FailurePaysBack  \* TRUE: the bet comes back when that happens (the code today). FALSE: it stays taken
 
 VARIABLES
   wallet,   \* the player's coins, counted in bets
@@ -63,7 +63,8 @@ ReplyArrives ==
   /\ hand' = "open"
   /\ UNCHANGED <<wallet, cards, doubled, waiting, bet, extra, back>>
 
-(* The reply throws, so games.set never runs. index.ts logs it and says "That command failed." *)
+(* The reply throws, so games.set never runs: execute() credits the bet back and throws on. index.ts logs
+   it and says "That command failed." *)
 ReplyFails ==
   /\ RepliesFail
   /\ hand = "sent"

@@ -62,7 +62,9 @@ async function startBot(walletsJson = EVERYONE_HAS_100) {
     blackjack: () => blackjack.execute(command(messageIsShown)),
     blackjackRefusedByDiscord: () => blackjack.execute(command(replyIsRefused)),
     blackjack2: () => blackjack2.execute(command(messageIsShown)),
+    blackjack2RefusedByDiscord: () => blackjack2.execute(command(replyIsRefused)),
     dice2: () => dice2.execute(command(messageIsShown)),
+    dice2RefusedByDiscord: () => dice2.execute(command(replyIsRefused)),
     click: (button: string) => handleBlackjackButton(click(`bj:${button}`, CHALLENGER)),
     click2: (button: string, userId: string) => handleBlackjack2Button(click(`bj2:${button}`, userId)),
     clickDice2: (button: string, userId: string) => handleDice2Button(click(`dice2:${button}`, userId)),
@@ -117,9 +119,9 @@ test("/blackjack: the hand takes the next click after a Double it can't pay for"
   assert.equal(await bot.getBalance(CHALLENGER), BET);
 });
 
-test("/blackjack: the bet comes back when Discord refuses the reply", failsToday(90, 100), async () => {
+test("/blackjack: the bet comes back when Discord refuses the reply", async () => {
   const bot = await startBot();
-  await bot.blackjackRefusedByDiscord().catch(() => {});
+  await assert.rejects(bot.blackjackRefusedByDiscord(), /Unknown interaction/);
   assert.equal(await bot.getBalance(CHALLENGER), 100);
 });
 
@@ -162,6 +164,18 @@ test("/blackjack2: two quick clicks on Double take one more bet", async () => {
     () => bot.click2("double", CHALLENGER),
   );
   assert.equal(await bot.getBalance(CHALLENGER), 80);
+});
+
+test("/blackjack2: the ante comes back when Discord refuses the reply", async () => {
+  const bot = await startBot();
+  await assert.rejects(bot.blackjack2RefusedByDiscord(), /Unknown interaction/);
+  assert.equal(await bot.getBalance(CHALLENGER), 100);
+});
+
+test("/dice2: the ante comes back when Discord refuses the reply", async () => {
+  const bot = await startBot();
+  await assert.rejects(bot.dice2RefusedByDiscord(), /Unknown interaction/);
+  assert.equal(await bot.getBalance(CHALLENGER), 100);
 });
 
 test("/dice2: two quick clicks on Accept take one ante", async (context) => {

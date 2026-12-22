@@ -293,11 +293,12 @@ export const blackjack2: Command = {
     };
 
     const v = view(table);
-    const reply = await interaction.reply({
-      content: v.content,
-      components: v.components,
-      withResponse: true,
-    });
+    const reply = await interaction
+      .reply({ content: v.content, components: v.components, withResponse: true })
+      .catch(async (err: unknown) => {
+        await credit(challengerId, bet);
+        throw err;
+      });
     const messageId = reply.resource?.message?.id;
     if (messageId) tables.set(messageId, table);
   },

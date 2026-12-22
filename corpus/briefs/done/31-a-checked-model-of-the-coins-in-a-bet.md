@@ -153,7 +153,7 @@ The replay runs the real handlers on a copy of their files in a temporary folder
 | 5. Two commands right after a start | Happens, also when the second one only looks. [Task 36](36-the-wallet-keeps-the-copy-that-is-already-in-memory.md) |
 
 The model showed one more: the bet is gone when Discord refuses the message with the cards
-([Task 37](../todo/37-a-bet-comes-back-when-discord-refuses-the-reply.md)). The fixes of 34 to 37 hold in the model, and
+([Task 37](37-a-bet-comes-back-when-discord-refuses-the-reply.md)). The fixes of 34 to 37 hold in the model, and
 in a copy of the code they turned six of the seven replays green (the seventh is the restart).
 
 **Checks.** `npm run check` exits 0 with 5 + 138 tests (131 before). With one line of `wallet.ts` changed,

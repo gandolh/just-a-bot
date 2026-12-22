@@ -18,7 +18,7 @@ import {
   renderHand,
   settle,
 } from "../gambling/blackjack.ts";
-import { getBalance, tryDebit } from "../gambling/wallet.ts";
+import { credit, getBalance, tryDebit } from "../gambling/wallet.ts";
 import type { Command } from "./types.ts";
 
 function buttons(disabled: boolean, canDouble: boolean): ActionRowBuilder<ButtonBuilder> {
@@ -164,11 +164,12 @@ export const blackjack: Command = {
     }
 
     const view = gameView(game, { reveal: false });
-    const reply = await interaction.reply({
-      content: view.content,
-      components: view.components,
-      withResponse: true,
-    });
+    const reply = await interaction
+      .reply({ content: view.content, components: view.components, withResponse: true })
+      .catch(async (err: unknown) => {
+        await credit(userId, bet);
+        throw err;
+      });
     const messageId = reply.resource?.message?.id;
     if (messageId) games.set(messageId, game);
   },

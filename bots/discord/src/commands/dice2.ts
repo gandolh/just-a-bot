@@ -150,16 +150,21 @@ export const dice2: Command = {
       opponentName: opponent.username,
     };
 
-    const reply = await interaction.reply({
-      content: [
-        `🎲 **Dice duel**, 2d6 • bet each: **${bet.toLocaleString()}**`,
-        "",
-        `<@${challengerId}> challenged <@${opponent.id}>.`,
-        `<@${opponent.id}>, accept to ante **${bet.toLocaleString()}** coins and roll.`,
-      ].join("\n"),
-      components: lobbyButtons(),
-      withResponse: true,
-    });
+    const reply = await interaction
+      .reply({
+        content: [
+          `🎲 **Dice duel**, 2d6 • bet each: **${bet.toLocaleString()}**`,
+          "",
+          `<@${challengerId}> challenged <@${opponent.id}>.`,
+          `<@${opponent.id}>, accept to ante **${bet.toLocaleString()}** coins and roll.`,
+        ].join("\n"),
+        components: lobbyButtons(),
+        withResponse: true,
+      })
+      .catch(async (err: unknown) => {
+        await credit(challengerId, bet);
+        throw err;
+      });
 
     const messageId = reply.resource?.message?.id;
     if (messageId) duels.set(messageId, duel);

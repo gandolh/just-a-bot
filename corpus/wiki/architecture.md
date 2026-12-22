@@ -52,7 +52,8 @@ just-a-bot/
   start can lose a change (the wallet keeps its first copy since brief 36). Briefs 34 to 37 hold the fixes. The rule they share
   is that a hand plays one click to its end before the next one starts. A
   `/blackjack` hand does since brief 34, a `/blackjack2` table and a `/dice2`
-  duel since brief 35.
+  duel since brief 35. Since brief 37 a reply that Discord refuses gives the bet
+  back.
   `check:conventions` fails when a covered file changes without its model.
 - **Feature logic avoids `discord.js` imports** where cheap — now a readability
   convention rather than a portability requirement, since Discord is the only

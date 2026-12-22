@@ -59,3 +59,19 @@ tried.
 
 - `npm run check` exits 0, with the replay's tests as plain tests.
 - `node vendor/house-style/bin/check-models.mjs run verify-wagers` gives the recorded result for every config.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 37)". In `execute` of `/blackjack`, `/blackjack2` and `/dice2`, the reply with the
+buttons has a `catch` that credits the bet back and throws the same error on. A dealt 21 replies on another line and is
+untouched.
+
+In `verify-wagers`, `FailurePaysBack` is `TRUE` in the three `Hand.today` configs, `Hand.today-refused.cfg` holds, and
+the new `Hand.refused-keeps.cfg` keeps `FALSE` and still breaks the rule. The refused reply's replay is a plain test,
+with one new test each for `/blackjack2` and `/dice2`. All three failed before the change (90, not 100), and each asks
+for the error to come through.
+
+**Checks.** `npm run check` exits 0 with 5 + 142 tests, and `check-models.mjs run verify-wagers` gives every recorded
+result. Not run in Discord.
+
+**Owner:** deploy from vps-deploy (`node cli.ts just-a-bot server`).

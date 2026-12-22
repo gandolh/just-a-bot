@@ -53,11 +53,10 @@ deployed yet); `npm audit` reports 0; typedoc dropped on the owner's call, 2026-
 - **The mafia game's modules** (2026-12-14, brief 26, not deployed). One direction: command, lobby, phases, DMs, then
   render, roles and store; `rearmMafiaTimers` in `mafia/rearm.ts`; timer tests in `mafia/timers.test.ts`. `no-circular`
   is an error again, so no house-style rule is left lowered.
-- **The coins in a bet** (2026-12-22, brief 31, nothing deploys). A checked model, `verify-wagers`, and seven replays that
-  fail today: the code can lose a player's coins in five ways ([architecture.md](architecture.md)). Four have a brief (34 to 37), and
-  a restart in the middle of a hand waits for the owner ([the todo](../todos/open-bets-after-a-restart.md)). Since brief 34
-  (not deployed) a `/blackjack` hand takes one click at a time, and since brief 35 a `/blackjack2` table and a `/dice2`
-  duel do too.
+- **The coins in a bet** (2026-12-22, brief 31, nothing deploys). A checked model, `verify-wagers`, and replays of what it
+  found ([architecture.md](architecture.md)). Briefs 34 to 37 are built (not deployed): one click at a time on a hand, a
+  table and a duel, the wallet's first copy stays, and a refused reply gives the bet back. A restart in the middle of a
+  hand waits for the owner ([the todo](../todos/open-bets-after-a-restart.md)).
   House-style is 1.11.0. The five main flows are drawn in [`docs/user-flows.md`](../../docs/user-flows.md).
 - **Knowledge layers.** Root `CLAUDE.md` points at the corpus; `docs/` is the
   how and ranks last; the code graph is installed for impact queries only
@@ -91,9 +90,8 @@ manuals no longer describe the RPG's old grid, mob tick or map renderer. 18,
 done on 2026-11-11, not deployed: the house style and the quality harness. 19,
 done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 `npm ci --omit=dev` (`node_modules` 197 MB to 65 MB). Open since
-2026-12-22: 32, the trade card's headings, 33, exports nobody uses, and from brief 31: 37, a
-bet whose reply Discord refuses. 34 and 35, one click at a time on a `/blackjack` hand, a `/blackjack2` table and a
-`/dice2` duel, and 36, the wallet right after a start, were built on 2026-12-22, not deployed.
+2026-12-22: 32, the trade card's headings, 33, exports nobody uses. From brief 31, 34 and 35, one click at a time on a `/blackjack` hand, a `/blackjack2` table and a
+`/dice2` duel, 36, the wallet right after a start, and 37, a bet whose reply Discord refuses, were built on 2026-12-22, not deployed.
 
 ## Next (owner)
 

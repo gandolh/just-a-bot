@@ -8,7 +8,8 @@
   "runs": {
     "Hand.today-double.cfg": "holds",
     "Hand.both-run.cfg": "DoubleTakesOneBet",
-    "Hand.today-refused.cfg": "NoBetIsLeftBehind",
+    "Hand.today-refused.cfg": "holds",
+    "Hand.refused-keeps.cfg": "NoBetIsLeftBehind",
     "Hand.today-restart.cfg": "NoBetIsLeftBehind",
     "Hand.fixed.cfg": "holds",
     "Challenge.today-accept.cfg": "holds",
@@ -27,9 +28,9 @@
     "code": {
       "bots/discord/src/gambling/wallet.ts": "7dbc7088f73ddf8dac24a593fbddda8179954391",
       "bots/discord/src/gambling/blackjack.ts": "5634c7adf6e019362309ed9080e4eb11ed7fe9b7",
-      "bots/discord/src/commands/blackjack.ts": "cb8e5117f955d744d593cf22f2fb8bd7aac7dad8",
-      "bots/discord/src/commands/blackjack2.ts": "ba51a5a459c7ddf1de8fb083a6204749ac2c2a95"
+      "bots/discord/src/commands/blackjack.ts": "c52212bc2aad5d204b42ff007461a43a7507abb9",
+      "bots/discord/src/commands/blackjack2.ts": "b96bef63c4cb87161926493afe3858b1cc5ed193"
     },
-    "model": "4cb1cb1919d6403a31dacbda3a71d222b3578bfdcb17402e73ae7d58985d6989"
+    "model": "96cf89683e112964044ab674a179b957b59a60deec2339291d595223ec88d3a2"
   }
 }

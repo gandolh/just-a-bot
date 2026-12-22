@@ -32,8 +32,9 @@ The code of 2026-12-22 broke all of them. Each path was replayed on the real cod
 - **The wallet after a start (fixed).** Two commands read the file, and the second copy took the place of the first with
   its change. `load` now keeps the copy that is in memory first.
   [Task 36](../../../corpus/briefs/done/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md).
-- **A refused reply.** The bet is taken, Discord refuses the message with the cards, and there is no hand.
-  [Task 37](../../../corpus/briefs/todo/37-a-bet-comes-back-when-discord-refuses-the-reply.md).
+- **A refused reply (fixed).** The bet was taken, Discord refused the message with the buttons, and there was no hand.
+  `execute` of `/blackjack`, `/blackjack2` and `/dice2` now gives the bet back and throws on.
+  [Task 37](../../../corpus/briefs/done/37-a-bet-comes-back-when-discord-refuses-the-reply.md).
 - **A restart in the middle of a hand.** The bets are gone. Whether they should come back is the owner's call:
   [the todo](../../../corpus/todos/open-bets-after-a-restart.md) has both answers.
 
