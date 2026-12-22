@@ -59,3 +59,17 @@ were in the file.
 
 - `npm run check` exits 0, with the replay's test as a plain test.
 - `node vendor/house-style/bin/check-models.mjs run verify-wagers` gives the recorded result for every config.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 36)". `load` in `gambling/wallet.ts` sets `state` with `??=` in both places, so a
+read that ends second keeps the copy that is already there.
+
+In `verify-wagers`, `Wallet.today.cfg` has `FirstCopyStays = TRUE` and holds, and the new `Wallet.second-copy.cfg` keeps
+`FALSE` and still breaks the rule. The wallet's replay is a plain test: with the old lines it saved 250, not 300. The
+sentence under "Wallet model" in `docs/discord/gambling/README.md` is right after the fix and stays.
+
+**Checks.** `check:fast`, the replay file (9 of 9) and `check-models.mjs run verify-wagers` pass. The full
+`npm run check` ran after brief 37. Not run in Discord.
+
+**Owner:** deploy from vps-deploy (`node cli.ts just-a-bot server`).

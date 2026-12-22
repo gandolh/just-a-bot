@@ -150,7 +150,7 @@ The replay runs the real handlers on a copy of their files in a temporary folder
 | 2. Hit or Stand while Double waits | Checked with a model and a replay outside this repo. The owner has the answer |
 | 3. Accept twice, Accept and Decline | Both happen. The opponent pays two antes, or loses the one. [Task 35](../done/35-a-blackjack2-table-takes-one-click-at-a-time.md) |
 | 4. A restart | Happens: the bets are gone. [The todo](../../todos/open-bets-after-a-restart.md) has both answers for the owner |
-| 5. Two commands right after a start | Happens, also when the second one only looks. [Task 36](../todo/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md) |
+| 5. Two commands right after a start | Happens, also when the second one only looks. [Task 36](36-the-wallet-keeps-the-copy-that-is-already-in-memory.md) |
 
 The model showed one more: the bet is gone when Discord refuses the message with the cards
 ([Task 37](../todo/37-a-bet-comes-back-when-discord-refuses-the-reply.md)). The fixes of 34 to 37 hold in the model, and

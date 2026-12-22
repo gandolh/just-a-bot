@@ -17,10 +17,10 @@ async function load(): Promise<WalletState> {
   try {
     const raw = await readFile(dataFile, "utf8");
     const parsed: unknown = JSON.parse(raw);
-    state = parsed && typeof parsed === "object" ? (parsed as WalletState) : {};
+    state ??= parsed && typeof parsed === "object" ? (parsed as WalletState) : {};
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
-    state = {};
+    state ??= {};
   }
   return state;
 }

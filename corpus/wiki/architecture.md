@@ -49,7 +49,7 @@ just-a-bot/
   models in [`verify-wagers`](../../.claude/skills/verify-wagers/SKILL.md) say
   what that does to a bet: a second Double or Accept takes another one, Accept
   with Decline loses the opponent's ante, and the first two commands after a
-  start can lose a change. Briefs 34 to 37 hold the fixes. The rule they share
+  start can lose a change (the wallet keeps its first copy since brief 36). Briefs 34 to 37 hold the fixes. The rule they share
   is that a hand plays one click to its end before the next one starts. A
   `/blackjack` hand does since brief 34, a `/blackjack2` table and a `/dice2`
   duel since brief 35.

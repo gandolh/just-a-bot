@@ -29,9 +29,9 @@ The code of 2026-12-22 broke all of them. Each path was replayed on the real cod
   [Task 35](../../../corpus/briefs/done/35-a-blackjack2-table-takes-one-click-at-a-time.md). Setting `table.started`
   before the bet is taken would have closed the first and left the second open: Decline, then Accept
   (`Challenge.started-first.cfg`).
-- **The wallet after a start.** Two commands read the file, and the second copy takes the place of the first with its
-  change. A command that only looks at a balance does it too.
-  [Task 36](../../../corpus/briefs/todo/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md).
+- **The wallet after a start (fixed).** Two commands read the file, and the second copy took the place of the first with
+  its change. `load` now keeps the copy that is in memory first.
+  [Task 36](../../../corpus/briefs/done/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md).
 - **A refused reply.** The bet is taken, Discord refuses the message with the cards, and there is no hand.
   [Task 37](../../../corpus/briefs/todo/37-a-bet-comes-back-when-discord-refuses-the-reply.md).
 - **A restart in the middle of a hand.** The bets are gone. Whether they should come back is the owner's call:

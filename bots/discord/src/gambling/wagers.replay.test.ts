@@ -177,7 +177,7 @@ test("/dice2: two quick clicks on Accept take one ante", async (context) => {
   assert.equal(await bot.getBalance(OPPONENT), 90);
 });
 
-test("the wallet: two commands right after a start both keep their change", failsToday(250, 300), async () => {
+test("the wallet: two commands right after a start both keep their change", async () => {
   const bot = await startBot();
   await Promise.all([bot.addCoins(CHALLENGER, 50), bot.addCoins(OPPONENT, 50)]);
   const saved = JSON.parse(bot.walletsJson()) as Record<string, number>;

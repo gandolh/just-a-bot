@@ -10,8 +10,9 @@ EXTENDS Naturals, Sequences, FiniteSets
 CONSTANTS
   Changers,       \* commands that change a balance, such as /coins add
   Readers,        \* commands that only look, such as /coins balance or /top
-  FirstCopyStays  \* TRUE: load() keeps the copy another command put there while it read.
-                  \* FALSE: it puts its own in that place (the code today)
+  FirstCopyStays  \* TRUE: load() keeps the copy another command put there while it read
+                  \* (the code today).
+                  \* FALSE: it puts its own in that place.
 
 Commands == Changers \cup Readers
 

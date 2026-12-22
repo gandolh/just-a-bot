@@ -91,9 +91,9 @@ manuals no longer describe the RPG's old grid, mob tick or map renderer. 18,
 done on 2026-11-11, not deployed: the house style and the quality harness. 19,
 done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 `npm ci --omit=dev` (`node_modules` 197 MB to 65 MB). Open since
-2026-12-22: 32, the trade card's headings, 33, exports nobody uses, and from brief 31: 36, the wallet right after a start, and 37, a
+2026-12-22: 32, the trade card's headings, 33, exports nobody uses, and from brief 31: 37, a
 bet whose reply Discord refuses. 34 and 35, one click at a time on a `/blackjack` hand, a `/blackjack2` table and a
-`/dice2` duel, were built on 2026-12-22, not deployed.
+`/dice2` duel, and 36, the wallet right after a start, were built on 2026-12-22, not deployed.
 
 ## Next (owner)
 
