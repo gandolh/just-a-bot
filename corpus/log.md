@@ -1525,3 +1525,9 @@ When two commands read `wallets.json` at once after a start, the second now goes
 the error. `verify-wagers` records it, and the replays are plain tests. `npm run check` passes (5 + 142 tests). Not
 deployed. See
 [briefs/done/37-a-bet-comes-back-when-discord-refuses-the-reply.md](briefs/done/37-a-bet-comes-back-when-discord-refuses-the-reply.md).
+
+## [2026-12-22] brief | Task 38: the old buttons of a dealt table draw it again
+
+Filed from task 37's hand-back. When Discord refuses the message that deals a `/blackjack2` table, the old Accept and Decline
+stay and do nothing, and both antes are stuck. A click on them will draw the table again. See
+[the brief](briefs/todo/38-the-old-buttons-of-a-dealt-table-draw-it-again.md).
