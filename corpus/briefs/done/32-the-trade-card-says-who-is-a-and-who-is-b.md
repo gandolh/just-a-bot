@@ -43,3 +43,16 @@ All settled. None is open.
 
 - No field name in the bot holds `<@`.
 - `npm run check` exits 0. **Owner:** after the deploy, open one trade and look at the card.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 32)". `buildTradeEmbed` in `rpg-buttons.ts` now builds the card for the proposal and
+for every update. A column is headed with the status sign and "A · <character name>" (only "A" or "B" when that character
+has left the world), and the mention is the first line of its text. It is exported for `rpg-buttons.test.ts`, which
+covers an empty card and a full one. `postTradeProposal` now takes the two characters, as `postDuelProposal` does.
+
+**Checks.** `check:fast` and the new test pass; the full `npm run check` ran once after brief 33. Not looked at in a
+Discord client.
+
+**Owner:** deploy from vps-deploy (`node cli.ts just-a-bot server`; no slash command changed), then open one trade and look
+at the card.

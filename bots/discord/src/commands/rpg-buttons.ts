@@ -15,7 +15,7 @@ import { getOrCreateWorld, updateWorld } from "../rpg/world.ts";
 import { makeCharacter } from "./rpg.ts";
 import { startDuel, declineDuel, isDuelExpired, runDuel, type DuelRunResult } from "../rpg/duel.ts";
 import { startTrade, adjustCoins, confirmSide, cancelTrade, executeTrade } from "../rpg/trade.ts";
-import type { Character, Trade } from "../rpg/world.ts";
+import type { Character, Trade, TradeOffer } from "../rpg/world.ts";
 import { claimProposalSlot, proposalConflict } from "../rpg/proposals.ts";
 import {
   type Screen,
@@ -358,7 +358,7 @@ async function handleSocialInitiation(
   if (kind === "duel") {
     await postDuelProposal(interaction, guildId, userId, targetId, self, target);
   } else {
-    await postTradeProposal(interaction, guildId, userId, targetId);
+    await postTradeProposal(interaction, guildId, userId, targetId, self, target);
   }
 }
 
@@ -391,15 +391,12 @@ async function postTradeProposal(
   guildId: string,
   aId: string,
   bId: string,
+  a: Character,
+  b: Character,
 ): Promise<void> {
-  const embed = new EmbedBuilder()
-    .setColor(0xe67e22)
-    .setTitle("🤝 Trade proposal")
-    .addFields(
-      { name: `⏳ <@${aId}> offers`, value: "Coins: 0\nItems: none", inline: true },
-      { name: `⏳ <@${bId}> offers`, value: "Coins: 0\nItems: none", inline: true },
-    )
-    .setFooter({ text: "Both sides must confirm to execute. Any change resets confirmations." });
+  const nothing = { coins: 0, items: [] };
+  const unconfirmed = { aOffer: nothing, bOffer: nothing, aConfirmed: false, bConfirmed: false };
+  const embed = buildTradeEmbed({ aId, bId, ...unconfirmed }, a.name, b.name);
 
   const sent = await interaction.followUp({ embeds: [embed], ephemeral: false });
 
@@ -567,18 +564,26 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
   }
 }
 
-function buildTradeEmbed(trade: Trade): EmbedBuilder {
-  const aOffer = `Coins: ${trade.aOffer.coins}\nItems: ${trade.aOffer.items.length ? trade.aOffer.items.join(", ") : "none"}`;
-  const bOffer = `Coins: ${trade.bOffer.coins}\nItems: ${trade.bOffer.items.length ? trade.bOffer.items.join(", ") : "none"}`;
-  const aStatus = trade.aConfirmed ? "✅" : "⏳";
-  const bStatus = trade.bConfirmed ? "✅" : "⏳";
+type TradeCard = Pick<Trade, "aId" | "bId" | "aOffer" | "bOffer" | "aConfirmed" | "bConfirmed">;
 
+function tradeColumn(side: "A" | "B", userId: string, name: string | undefined, offer: TradeOffer, confirmed: boolean) {
+  const status = confirmed ? "✅" : "⏳";
+  const items = offer.items.length ? offer.items.join(", ") : "none";
+  return {
+    name: `${status} ${side}${name === undefined ? "" : ` · ${name}`}`,
+    value: `<@${userId}>\nCoins: ${offer.coins}\nItems: ${items}`,
+    inline: true,
+  };
+}
+
+// Discord shows a mention in a field's value, never in its name.
+export function buildTradeEmbed(trade: TradeCard, aName: string | undefined, bName: string | undefined): EmbedBuilder {
   return new EmbedBuilder()
     .setColor(0xe67e22)
     .setTitle("🤝 Trade proposal")
     .addFields(
-      { name: `${aStatus} <@${trade.aId}> offers`, value: aOffer, inline: true },
-      { name: `${bStatus} <@${trade.bId}> offers`, value: bOffer, inline: true },
+      tradeColumn("A", trade.aId, aName, trade.aOffer, trade.aConfirmed),
+      tradeColumn("B", trade.bId, bName, trade.bOffer, trade.bConfirmed),
     )
     .setFooter({ text: "Both sides must confirm to execute. Any change resets confirmations." });
 }
@@ -708,7 +713,7 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
     if (trade === undefined) throw new Error(`rpg world has no trade ${tradeId}`);
     const aChar = updatedWorld.chars[trade.aId];
     const bChar = updatedWorld.chars[trade.bId];
-    const embed = buildTradeEmbed(trade);
+    const embed = buildTradeEmbed(trade, aChar?.name, bChar?.name);
     const components = buildTradeComponents(trade, aChar?.inventory ?? [], bChar?.inventory ?? []);
     await interaction.update({ embeds: [embed], components });
   } else if (action === "confirm") {
@@ -765,7 +770,7 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
     } else {
       const aChar = updatedWorld.chars[trade.aId];
       const bChar = updatedWorld.chars[trade.bId];
-      const embed = buildTradeEmbed(trade);
+      const embed = buildTradeEmbed(trade, aChar?.name, bChar?.name);
       const components = buildTradeComponents(trade, aChar?.inventory ?? [], bChar?.inventory ?? []);
       await interaction.update({ embeds: [embed], components });
     }
@@ -852,7 +857,7 @@ async function handleTradeSelect(interaction: StringSelectMenuInteraction, parts
   if (trade === undefined) throw new Error(`rpg world has no trade ${tradeId}`);
   const aChar = updatedWorld.chars[trade.aId];
   const bChar = updatedWorld.chars[trade.bId];
-  const embed = buildTradeEmbed(trade);
+  const embed = buildTradeEmbed(trade, aChar?.name, bChar?.name);
   const components = buildTradeComponents(trade, aChar?.inventory ?? [], bChar?.inventory ?? []);
   await interaction.update({ embeds: [embed], components });
 }

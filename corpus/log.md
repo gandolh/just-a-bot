@@ -1478,7 +1478,7 @@ My-personal-skills read this repo for code whose steps can happen in more than o
 Agents read this repo on 2026-12-22 for faults, dead code and structure, and each finding was read again in the code
 before it became a brief. Nothing was built.
 
-- [Task 32](briefs/todo/32-the-trade-card-says-who-is-a-and-who-is-b.md), The trade card says who is A and who is B:
+- [Task 32](briefs/done/32-the-trade-card-says-who-is-a-and-who-is-b.md), The trade card says who is A and who is B:
   Discord shows mentions in a field's name as raw text.
 - [Task 33](briefs/todo/33-exports-nobody-uses-go.md), Exports nobody uses go: thirteen names that appear in no other
   place.
@@ -1537,3 +1537,9 @@ stay and do nothing, and both antes are stuck. A click on them will draw the tab
 A click on Accept or Decline at a dealt `/blackjack2` table now draws the table with Hit, Stand and Double, so the hand
 goes on when Discord refused the edit that dealt it. Not deployed. See
 [briefs/done/38-the-old-buttons-of-a-dealt-table-draw-it-again.md](briefs/done/38-the-old-buttons-of-a-dealt-table-draw-it-again.md).
+
+## [2026-12-22] done | Task 32: the trade card says who is A and who is B
+
+A trade's column headings show "A · <name>" and "B · <name>" in place of a raw mention, which moved into the column's
+text. Not deployed, and not looked at in Discord. See
+[briefs/done/32-the-trade-card-says-who-is-a-and-who-is-b.md](briefs/done/32-the-trade-card-says-who-is-a-and-who-is-b.md).
