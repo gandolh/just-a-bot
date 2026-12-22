@@ -1,6 +1,6 @@
 ---
 summary: How the repo and the Discord bot are put together: the three workspaces (two runtime, one docs build), the no-build tsx runtime, one-feature-dir-per-capability layout, and the commands→features→shared dependency direction.
-updated: 2026-11-05
+updated: 2026-12-22
 ---
 
 # Architecture
@@ -43,6 +43,15 @@ just-a-bot/
 - **Persistence is gitignored JSON**, never a database — see
   [decisions.md](decisions.md). In-memory cache + a serialized write chain
   (per-key for per-guild files, one chain for shared files like wallets).
+- **Bets are checked in every order of clicks** (2026-12-22, brief 31). A
+  button's handler checks the hand, waits for the wallet's file, and changes the
+  hand afterwards, so a second click in between sees it as it was. Three TLA+
+  models in [`verify-wagers`](../../.claude/skills/verify-wagers/SKILL.md) say
+  what that does to a bet: a second Double or Accept takes another one, Accept
+  with Decline loses the opponent's ante, and the first two commands after a
+  start can lose a change. Briefs 34 to 37 hold the fixes. The rule they share
+  is that a hand plays one click to its end before the next one starts.
+  `check:conventions` fails when a covered file changes without its model.
 - **Feature logic avoids `discord.js` imports** where cheap — now a readability
   convention rather than a portability requirement, since Discord is the only
   target. See the revisit note in [decisions.md](decisions.md).

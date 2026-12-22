@@ -135,3 +135,30 @@ leaves out, and the commit it was read from.
 - Before: merge my-personal-skills' branch, push the tag `house-style-v1.11.0`, update the plugin to 0.98.0.
 - Before: Java 11 or later on the machine that builds this (`java -version`). TLC downloads itself.
 - After: read what broke, if anything did, and say which fix goes first.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 31)", after `Tooling: house-style 1.11.0`, which found nothing new.
+
+`verify-wagers` has three models: one `/blackjack` hand, one `/blackjack2` table, and the first commands after a start.
+Eleven configs, each with the recorded result; larger numbers of coins and clicks were tried once and changed nothing.
+The replay runs the real handlers on a copy of their files in a temporary folder, with the real wallet file in it.
+
+| Suspicion | Answer |
+|---|---|
+| 1. Two clicks on Double | Happens, alone and at a table. A third bet is taken. [Task 34](../todo/34-a-blackjack-hand-takes-one-click-at-a-time.md), [Task 35](../todo/35-a-blackjack2-table-takes-one-click-at-a-time.md) |
+| 2. Hit or Stand while Double waits | Checked with a model and a replay outside this repo. The owner has the answer |
+| 3. Accept twice, Accept and Decline | Both happen. The opponent pays two antes, or loses the one. [Task 35](../todo/35-a-blackjack2-table-takes-one-click-at-a-time.md) |
+| 4. A restart | Happens: the bets are gone. [The todo](../../todos/open-bets-after-a-restart.md) has both answers for the owner |
+| 5. Two commands right after a start | Happens, also when the second one only looks. [Task 36](../todo/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md) |
+
+The model showed one more: the bet is gone when Discord refuses the message with the cards
+([Task 37](../todo/37-a-bet-comes-back-when-discord-refuses-the-reply.md)). The fixes of 34 to 37 hold in the model, and
+in a copy of the code they turned six of the seven replays green (the seventh is the restart).
+
+**Checks.** `npm run check` exits 0 with 5 + 138 tests (131 before). With one line of `wallet.ts` changed,
+`check-models.mjs` failed; the line was put back. `git diff` shows no product code. The docs site builds. The five
+charts were rendered with Mermaid 11.17.2 and looked at; GitHub itself shows them after the push.
+
+**Different from the brief.** The replays use `expectFailure` with the wrong number of today in place of `true`, so that a
+broken test setup doesn't count as the expected failure. The docs site has no Mermaid, so it shows the charts as text.

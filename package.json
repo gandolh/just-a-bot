@@ -18,7 +18,7 @@
     "format:check": "prettier --check . --cache --cache-location node_modules/.cache/prettier-check/.prettier-cache",
     "check": "node vendor/house-style/bin/check.mjs typecheck lint format:check check:conventions test:clean",
     "check:fast": "npm run typecheck && node vendor/house-style/bin/check-fast.mjs",
-    "check:conventions": "knip && depcruise shared/src bots/discord/src --cache node_modules/.cache/dependency-cruiser && node vendor/house-style/bin/check-base-ui.mjs && node vendor/house-style/bin/check-structure.mjs",
+    "check:conventions": "knip && depcruise shared/src bots/discord/src --cache node_modules/.cache/dependency-cruiser && node vendor/house-style/bin/check-base-ui.mjs && node vendor/house-style/bin/check-structure.mjs && node vendor/house-style/bin/check-models.mjs",
     "corpus:lint": "bash corpus/lint.sh",
     "codegraph:init": "codegraph init",
     "codegraph:sync": "codegraph sync",

@@ -1,6 +1,6 @@
 ---
 summary: Dated snapshot (2026-11-11) of just-a-bot, per area — the Discord-only bot, deployed as a container with its state outside the mirror (2026-10-07); the 2026-09-26 audit fixes (2026-10-02); the Jukebox built (2026-10-09, atrium's own login 2026-10-13) but not heard in Discord or deployed; the docs site on Docusaurus (2026-10-19, not deployed); the eleven briefs of the 2026-10-20 sweep built on 2026-11-02, not deployed; briefs 12-17 built on 2026-11-04 and 2026-11-05 (13-17 not deployed); brief 18, the house style and npm run check, built 2026-11-11 (its flaky RPG test fixed the same day); the image's dev tools as a todo; the local .env's WICKET_URL is not a URL; what is left for the owner.
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 # Status — 2026-11-11
@@ -53,6 +53,10 @@ deployed yet); `npm audit` reports 0; typedoc dropped on the owner's call, 2026-
 - **The mafia game's modules** (2026-12-14, brief 26, not deployed). One direction: command, lobby, phases, DMs, then
   render, roles and store; `rearmMafiaTimers` in `mafia/rearm.ts`; timer tests in `mafia/timers.test.ts`. `no-circular`
   is an error again, so no house-style rule is left lowered.
+- **The coins in a bet** (2026-12-22, brief 31, nothing deploys). A checked model, `verify-wagers`, and seven replays that
+  fail today: the code can lose a player's coins in five ways ([architecture.md](architecture.md)). Four have a brief (34 to 37), and
+  a restart in the middle of a hand waits for the owner ([the todo](../todos/open-bets-after-a-restart.md)).
+  House-style is 1.11.0. The five main flows are drawn in [`docs/user-flows.md`](../../docs/user-flows.md).
 - **Knowledge layers.** Root `CLAUDE.md` points at the corpus; `docs/` is the
   how and ranks last; the code graph is installed for impact queries only
   ([code-graph.md](code-graph.md)).
@@ -85,11 +89,13 @@ manuals no longer describe the RPG's old grid, mob tick or map renderer. 18,
 done on 2026-11-11, not deployed: the house style and the quality harness. 19,
 done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 `npm ci --omit=dev` (`node_modules` 197 MB to 65 MB). Open since
-2026-12-22, none built: 31, a checked model of the coins in a bet, 32, the trade card's headings, and 33, exports
-nobody uses.
+2026-12-22, none built: 32, the trade card's headings, 33, exports nobody uses, and 34 to 37 from brief 31: 34, one click at a
+time on a `/blackjack` hand, 35, the same for `/blackjack2` and `/dice2`, 36, the wallet right after a start, and 37, a
+bet whose reply Discord refuses.
 
 ## Next (owner)
 
+- **Say whether open bets come back after a restart**: [the todo](../todos/open-bets-after-a-restart.md) has both answers.
 - **The Jukebox in production**, in order: seed a `jukebox` user in atrium;
   put `JUKEBOX_ATRIUM_URL`, `JUKEBOX_ATRIUM_USERNAME` and
   `JUKEBOX_ATRIUM_PASSWORD` in the server's `.env` and drop the old

@@ -1471,7 +1471,7 @@ typedoc, its script, settings, ignore line and sidebar link are removed; the loc
 
 ## [2026-12-22] todo | Task 31 filed: a checked model of the coins in a bet, and charts of the main flows
 
-My-personal-skills read this repo for code whose steps can happen in more than one order. What qualifies: bets. The reading left five suspicions, none run yet. The brief also asks for `docs/user-flows.md` and takes house-style 1.11.0. See [the brief](briefs/todo/31-a-checked-model-of-the-coins-in-a-bet.md).
+My-personal-skills read this repo for code whose steps can happen in more than one order. What qualifies: bets. The reading left five suspicions, none run yet. The brief also asks for `docs/user-flows.md` and takes house-style 1.11.0. See [the brief](briefs/done/31-a-checked-model-of-the-coins-in-a-bet.md).
 
 ## [2026-12-22] todo | Tasks 32 to 33 filed: an improvements sweep
 
@@ -1486,3 +1486,16 @@ before it became a brief. Nothing was built.
 ## [2026-12-22] done | Dependencies: faulty packages moved
 
 From a dependency audit. `parse5` 7.3.0 to 8.1.1 (GHSA-wp8c-jm64-5g84, docs build), with a root override because `cheerio` and others still ask for 7; its `entities` goes from 6.0.1 to 9.0.0, and the override goes once they ask for 8. `semver` 6.3.1 to 6.3.2 (GHSA-rfgr-cjwv-66j6). `npm run check` passes (131 and 5 tests), and the docs build. Build tools only, so no deploy.
+
+## [2026-12-22] done | Task 31: a checked model of the coins in a bet, and charts of the main flows
+
+`.claude/skills/verify-wagers/` checks the bets of `/blackjack`, `/blackjack2` and the wallet file in every order of
+clicks, and `check:conventions` fails when a covered file changes without it. The code can lose a player's coins in five
+ways, each replayed in `wagers.replay.test.ts` as an expected failure. Filed: tasks
+[34](briefs/todo/34-a-blackjack-hand-takes-one-click-at-a-time.md),
+[35](briefs/todo/35-a-blackjack2-table-takes-one-click-at-a-time.md),
+[36](briefs/todo/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md) and
+[37](briefs/todo/37-a-bet-comes-back-when-discord-refuses-the-reply.md), and
+[a question for the owner](todos/open-bets-after-a-restart.md) about restarts. `docs/user-flows.md` draws the five main
+flows. House-style is 1.11.0. The check runs 5 + 138 tests. Nothing deploys. See
+[briefs/done/31-a-checked-model-of-the-coins-in-a-bet.md](briefs/done/31-a-checked-model-of-the-coins-in-a-bet.md).

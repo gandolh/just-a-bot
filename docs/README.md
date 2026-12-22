@@ -14,6 +14,7 @@ If you are an agent orienting in this repo, start at [corpus/index.md](../corpus
 |---|---|
 | [common/setup.md](common/setup.md) | Install, the checks (`npm run check` and its parts), tests, the repo layout, how env vars are loaded |
 | [common/architecture.md](common/architecture.md) | The three workspaces, the no-build runtime, the source layout, JSON persistence |
+| [user-flows.md](user-flows.md) | Five charts: a hand of blackjack, a challenge, a Mafia game, the RPG's day, a song on the jukebox |
 | [discord/README.md](discord/README.md) | The bot's feature index |
 | [discord/setup.md](discord/setup.md) | Token and env vars, the Jukebox's variables, registering commands, running, the data files |
 | [discord/architecture.md](discord/architecture.md) | Interaction routing, button prefixes, where each feature keeps its state |
