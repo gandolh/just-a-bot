@@ -1472,3 +1472,13 @@ typedoc, its script, settings, ignore line and sidebar link are removed; the loc
 ## [2026-12-22] todo | Task 31 filed: a checked model of the coins in a bet, and charts of the main flows
 
 My-personal-skills read this repo for code whose steps can happen in more than one order. What qualifies: bets. The reading left five suspicions, none run yet. The brief also asks for `docs/user-flows.md` and takes house-style 1.11.0. See [the brief](briefs/todo/31-a-checked-model-of-the-coins-in-a-bet.md).
+
+## [2026-12-22] todo | Tasks 32 to 33 filed: an improvements sweep
+
+Agents read this repo on 2026-12-22 for faults, dead code and structure, and each finding was read again in the code
+before it became a brief. Nothing was built.
+
+- [Task 32](briefs/todo/32-the-trade-card-says-who-is-a-and-who-is-b.md), The trade card says who is A and who is B:
+  Discord shows mentions in a field's name as raw text.
+- [Task 33](briefs/todo/33-exports-nobody-uses-go.md), Exports nobody uses go: thirteen names that appear in no other
+  place.

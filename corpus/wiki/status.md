@@ -84,7 +84,9 @@ the start, since equipping takes the item out of the bag). 17, done on 2026-11-0
 manuals no longer describe the RPG's old grid, mob tick or map renderer. 18,
 done on 2026-11-11, not deployed: the house style and the quality harness. 19,
 done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
-`npm ci --omit=dev` (`node_modules` 197 MB to 65 MB). No brief is open.
+`npm ci --omit=dev` (`node_modules` 197 MB to 65 MB). Open since
+2026-12-22, none built: 31, a checked model of the coins in a bet, 32, the trade card's headings, and 33, exports
+nobody uses.
 
 ## Next (owner)
 
