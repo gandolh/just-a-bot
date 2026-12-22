@@ -1549,3 +1549,8 @@ text. Not deployed, and not looked at in Discord. See
 The thirteen unused exports are deleted, with `terrainAt`, `isWalkable` and `entityAt` in the RPG's world, which only one
 of them used. `npm run check` passes (5 + 146 tests). See
 [briefs/done/33-exports-nobody-uses-go.md](briefs/done/33-exports-nobody-uses-go.md).
+
+## [2026-12-22] filed | Task 39: a lost answer from Wicket is asked for again
+
+Wicket's task 35 lets a call be sent twice and still get one ticket. The bot doesn't send the header yet:
+[Task 39](briefs/todo/39-a-lost-answer-from-wicket-is-asked-for-again.md).
