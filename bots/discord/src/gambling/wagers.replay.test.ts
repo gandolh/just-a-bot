@@ -89,7 +89,7 @@ async function secondWhileFirstWaitsForTheFile(first: () => Promise<unknown>, se
 
 const failsToday = (actual: number, expected: number) => ({ expectFailure: { actual, expected } });
 
-test("/blackjack: two quick clicks on Double take one more bet", failsToday(70, 80), async () => {
+test("/blackjack: two quick clicks on Double take one more bet", async () => {
   const bot = await startBot();
   await bot.blackjack();
   await secondWhileFirstWaitsForTheFile(
@@ -97,6 +97,14 @@ test("/blackjack: two quick clicks on Double take one more bet", failsToday(70, 
     () => bot.click("double"),
   );
   assert.equal(await bot.getBalance(CHALLENGER), 80);
+});
+
+test("/blackjack: the hand takes the next click after a Double it can't pay for", async () => {
+  const bot = await startBot(JSON.stringify({ [CHALLENGER]: BET }));
+  await bot.blackjack();
+  await bot.click("double");
+  await bot.click("stand");
+  assert.equal(await bot.getBalance(CHALLENGER), BET);
 });
 
 test("/blackjack: the bet comes back when Discord refuses the reply", failsToday(90, 100), async () => {

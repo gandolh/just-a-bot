@@ -56,6 +56,7 @@ function gameView(
 }
 
 const games = new Map<string, Game>();
+const handsBeingPlayed = new Set<Game>();
 
 export async function handleBlackjackButton(interaction: ButtonInteraction): Promise<void> {
   const game = games.get(interaction.message.id);
@@ -67,11 +68,24 @@ export async function handleBlackjackButton(interaction: ButtonInteraction): Pro
     await interaction.reply({ content: "This is not your game.", ephemeral: true });
     return;
   }
+  if (handsBeingPlayed.has(game)) {
+    await interaction.reply({ content: "Your last click is still being played.", ephemeral: true });
+    return;
+  }
   if (game.finished) {
     await interaction.reply({ content: "Game already finished.", ephemeral: true });
     return;
   }
 
+  handsBeingPlayed.add(game);
+  try {
+    await playClick(interaction, game);
+  } finally {
+    handsBeingPlayed.delete(game);
+  }
+}
+
+async function playClick(interaction: ButtonInteraction, game: Game): Promise<void> {
   const action = interaction.customId.split(":")[1];
   let status: string | undefined;
   let reveal = false;

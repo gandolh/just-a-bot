@@ -55,7 +55,8 @@ deployed yet); `npm audit` reports 0; typedoc dropped on the owner's call, 2026-
   is an error again, so no house-style rule is left lowered.
 - **The coins in a bet** (2026-12-22, brief 31, nothing deploys). A checked model, `verify-wagers`, and seven replays that
   fail today: the code can lose a player's coins in five ways ([architecture.md](architecture.md)). Four have a brief (34 to 37), and
-  a restart in the middle of a hand waits for the owner ([the todo](../todos/open-bets-after-a-restart.md)).
+  a restart in the middle of a hand waits for the owner ([the todo](../todos/open-bets-after-a-restart.md)). Since brief 34
+  (not deployed) a `/blackjack` hand takes one click at a time.
   House-style is 1.11.0. The five main flows are drawn in [`docs/user-flows.md`](../../docs/user-flows.md).
 - **Knowledge layers.** Root `CLAUDE.md` points at the corpus; `docs/` is the
   how and ranks last; the code graph is installed for impact queries only
@@ -89,9 +90,9 @@ manuals no longer describe the RPG's old grid, mob tick or map renderer. 18,
 done on 2026-11-11, not deployed: the house style and the quality harness. 19,
 done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 `npm ci --omit=dev` (`node_modules` 197 MB to 65 MB). Open since
-2026-12-22, none built: 32, the trade card's headings, 33, exports nobody uses, and 34 to 37 from brief 31: 34, one click at a
-time on a `/blackjack` hand, 35, the same for `/blackjack2` and `/dice2`, 36, the wallet right after a start, and 37, a
-bet whose reply Discord refuses.
+2026-12-22: 32, the trade card's headings, 33, exports nobody uses, and from brief 31: 35, one click at a time for
+`/blackjack2` and `/dice2`, 36, the wallet right after a start, and 37, a bet whose reply Discord refuses. 34, the same
+guard on a `/blackjack` hand, was built on 2026-12-22, not deployed.
 
 ## Next (owner)
 

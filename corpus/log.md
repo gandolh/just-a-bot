@@ -1492,10 +1492,16 @@ From a dependency audit. `parse5` 7.3.0 to 8.1.1 (GHSA-wp8c-jm64-5g84, docs buil
 `.claude/skills/verify-wagers/` checks the bets of `/blackjack`, `/blackjack2` and the wallet file in every order of
 clicks, and `check:conventions` fails when a covered file changes without it. The code can lose a player's coins in five
 ways, each replayed in `wagers.replay.test.ts` as an expected failure. Filed: tasks
-[34](briefs/todo/34-a-blackjack-hand-takes-one-click-at-a-time.md),
+[34](briefs/done/34-a-blackjack-hand-takes-one-click-at-a-time.md),
 [35](briefs/todo/35-a-blackjack2-table-takes-one-click-at-a-time.md),
 [36](briefs/todo/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md) and
 [37](briefs/todo/37-a-bet-comes-back-when-discord-refuses-the-reply.md), and
 [a question for the owner](todos/open-bets-after-a-restart.md) about restarts. `docs/user-flows.md` draws the five main
 flows. House-style is 1.11.0. The check runs 5 + 138 tests. Nothing deploys. See
 [briefs/done/31-a-checked-model-of-the-coins-in-a-bet.md](briefs/done/31-a-checked-model-of-the-coins-in-a-bet.md).
+
+## [2026-12-22] done | Task 34: a /blackjack hand takes one click at a time
+
+A click that comes while the last one on the same hand is still being played gets a private "Your last click is still
+being played." and changes nothing. `verify-wagers` records it, and its replay is a plain test. Not deployed. See
+[briefs/done/34-a-blackjack-hand-takes-one-click-at-a-time.md](briefs/done/34-a-blackjack-hand-takes-one-click-at-a-time.md).

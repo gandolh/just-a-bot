@@ -19,10 +19,11 @@ path on the real code.
 
 ## What it found
 
-The code of 2026-12-22 breaks all of them. Each path was replayed on the real code.
+The code of 2026-12-22 broke all of them. Each path was replayed on the real code.
 
-- **Double, solo.** A second click passes the check, because `game.doubled` is set after the wallet has written. Two
-  clicks take two more bets. [Task 34](../../../corpus/briefs/todo/34-a-blackjack-hand-takes-one-click-at-a-time.md).
+- **Double, solo (fixed).** A second click passed the check, because `game.doubled` is set after the wallet has
+  written. The hand now takes one click at a time.
+  [Task 34](../../../corpus/briefs/done/34-a-blackjack-hand-takes-one-click-at-a-time.md).
 - **Accept twice, Accept and Decline, Double twice, at a table.** `table.started` and `tables.delete` come after the
   write too. [Task 35](../../../corpus/briefs/todo/35-a-blackjack2-table-takes-one-click-at-a-time.md). Setting
   `table.started` before the bet is taken closes the first and leaves the second open: Decline, then Accept
@@ -45,9 +46,9 @@ npm run test:clean
 ```
 
 The first needs Java 11 or later and takes under a minute. The second runs every test in a copy without the `.env`, with
-`bots/discord/src/gambling/wagers.replay.test.ts` among them. Each of its tests is expected to fail, with the wrong
-number of today written down in `failsToday(today, right)`. One that turns red means the bug is gone, or that the code
-now gives another wrong number.
+`bots/discord/src/gambling/wagers.replay.test.ts` among them. The test of an open finding is expected to fail, with the
+wrong number of today written down in `failsToday(today, right)`. One that turns red means the bug is gone, or that the
+code now gives another wrong number. The test of a fixed finding is a plain test.
 
 ## When you change the code
 

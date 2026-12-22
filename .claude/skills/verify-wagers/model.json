@@ -6,7 +6,8 @@
     "bots/discord/src/commands/blackjack2.ts"
   ],
   "runs": {
-    "Hand.today-double.cfg": "DoubleTakesOneBet",
+    "Hand.today-double.cfg": "holds",
+    "Hand.both-run.cfg": "DoubleTakesOneBet",
     "Hand.today-refused.cfg": "NoBetIsLeftBehind",
     "Hand.today-restart.cfg": "NoBetIsLeftBehind",
     "Hand.fixed.cfg": "holds",
@@ -22,9 +23,9 @@
     "code": {
       "bots/discord/src/gambling/wallet.ts": "718b673d64d280b9e2539f822e90034ea6b717b1",
       "bots/discord/src/gambling/blackjack.ts": "5634c7adf6e019362309ed9080e4eb11ed7fe9b7",
-      "bots/discord/src/commands/blackjack.ts": "b3f5abdbc2c1391731433ddeae26f5144421b525",
+      "bots/discord/src/commands/blackjack.ts": "cb8e5117f955d744d593cf22f2fb8bd7aac7dad8",
       "bots/discord/src/commands/blackjack2.ts": "a1158d664dbb2826b11f27c4e49ab5b4cdc990c3"
     },
-    "model": "0ce54a83bc99ca0b9175691e467e358d4047e96fb5cfee3cc91ae8c14235d2e2"
+    "model": "2454a614e5deadd3db29a0166969306a5b428dfbcec8da9dd2fc7249dbfa7083"
   }
 }

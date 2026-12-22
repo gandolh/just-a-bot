@@ -9,7 +9,7 @@ EXTENDS Naturals, Sequences
 
 CONSTANTS
   Coins,           \* what the player has before the hand, counted in bets
-  OneClickAtATime, \* TRUE: a click is refused while another one waits. FALSE: both run (the code today)
+  OneClickAtATime, \* TRUE: a click is refused while another one waits (the code today). FALSE: both run
   Restarts,        \* TRUE: the bot can restart at any moment
   RestartPaysBack, \* TRUE: the bets of an open hand come back at the next start. FALSE: the code today
   RepliesFail,     \* TRUE: Discord can refuse the reply that shows the cards
@@ -71,7 +71,7 @@ ReplyFails ==
   /\ back' = FailurePaysBack
   /\ UNCHANGED <<wallet, cards, doubled, waiting, bet, extra>>
 
-(* handleBlackjackButton() looks at games and at game.finished first. *)
+(* handleBlackjackButton() looks at games, at the hand's mark and at game.finished first. *)
 Click == hand = "open" /\ (OneClickAtATime => waiting = <<>>)
 
 (* gambling/blackjack.ts, hit(). At 21 or more the hand ends in the same step. *)

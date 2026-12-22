@@ -59,3 +59,20 @@ result was 80.
 - `npm run check` exits 0, with the replay's test as a plain test.
 - `node vendor/house-style/bin/check-models.mjs run verify-wagers` gives the recorded result for every config.
 - **Owner:** after the deploy, play one hand and press Double once. It plays as before.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 34)". `handleBlackjackButton` marks the hand in a `Set<Game>` before it plays a
+click and clears the mark in a `finally`; the click itself is `playClick`. A click on a marked hand gets a private "Your
+last click is still being played." and changes nothing.
+
+In `verify-wagers`, `OneClickAtATime` is `TRUE` in the three `Hand.today` configs, `Hand.today-double.cfg` holds, and
+`Hand.both-run.cfg` still breaks `DoubleTakesOneBet`. The replay of two clicks on Double is a plain test.
+
+**Added beside the brief:** a second test, that the hand takes the next click after a Double the player can't pay for. It
+fails when the mark is not cleared.
+
+**Checks.** `check:fast`, `wagers.replay.test.ts` and `check-models.mjs run verify-wagers` pass. The full `npm run check`
+runs after brief 35. Not run in Discord.
+
+**Owner:** deploy from vps-deploy (`node cli.ts just-a-bot server`), then play one hand and press Double once.
