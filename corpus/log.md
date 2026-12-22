@@ -1468,3 +1468,7 @@ typedoc, its script, settings, ignore line and sidebar link are removed; the loc
 ## [2026-12-21] done | Task 30: house-style 1.10.0, the vendored check and fast check
 
 `vendor/house-style/` moves to 1.10.0; `npm run check` and `check:fast` call the vendored `check.mjs` and `check-fast.mjs`, and the repo's own `scripts/check.mjs` and `scripts/check-fast.mjs` are gone. The check still runs 5 + 131 tests. Nothing deploys. See [briefs/done/30-house-style-1-10-0-the-vendored-check-and-fast-check.md](briefs/done/30-house-style-1-10-0-the-vendored-check-and-fast-check.md).
+
+## [2026-12-22] todo | Task 31 filed: a checked model of the coins in a bet, and charts of the main flows
+
+My-personal-skills read this repo for code whose steps can happen in more than one order. What qualifies: bets. The reading left five suspicions, none run yet. The brief also asks for `docs/user-flows.md` and takes house-style 1.11.0. See [the brief](briefs/todo/31-a-checked-model-of-the-coins-in-a-bet.md).
