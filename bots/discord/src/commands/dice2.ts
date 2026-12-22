@@ -19,6 +19,7 @@ interface Duel {
 }
 
 const duels = new Map<string, Duel>();
+const duelsBeingPlayed = new Set<Duel>();
 
 function lobbyButtons(): ActionRowBuilder<ButtonBuilder>[] {
   return [
@@ -35,6 +36,20 @@ export async function handleDice2Button(interaction: ButtonInteraction): Promise
     await interaction.reply({ content: "This duel has expired.", ephemeral: true });
     return;
   }
+  if (duelsBeingPlayed.has(duel)) {
+    await interaction.reply({ content: "The last click is still being played.", ephemeral: true });
+    return;
+  }
+
+  duelsBeingPlayed.add(duel);
+  try {
+    await playClick(interaction, duel);
+  } finally {
+    duelsBeingPlayed.delete(duel);
+  }
+}
+
+async function playClick(interaction: ButtonInteraction, duel: Duel): Promise<void> {
   if (interaction.user.id !== duel.opponentId) {
     await interaction.reply({ content: "This invite is for someone else.", ephemeral: true });
     return;

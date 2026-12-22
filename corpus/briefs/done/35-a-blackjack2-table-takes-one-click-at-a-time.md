@@ -63,3 +63,19 @@ three replays gave the right number.
 - `npm run check` exits 0, with the replay's tests as plain tests.
 - `node vendor/house-style/bin/check-models.mjs run verify-wagers` gives the recorded result for every config.
 - **Owner:** after the deploy, play one `/blackjack2` and one `/dice2` with a second account.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 35)". `handleBlackjack2Button` and `handleDice2Button` mark the table or the duel
+in a `Set` of their own before the first `await` and clear the mark in a `finally`; the click itself is `playClick`. A
+click on a marked one gets a private "The last click is still being played." and changes nothing, whoever sends it.
+
+In `verify-wagers`, `Clicks` is `"one at a time"` in the three `Challenge.today` configs, which now hold. Three
+`Challenge.both-run` configs, one for each rule, still break it. The three `/blackjack2` replays are plain tests, and a
+new one covers two clicks on Accept & roll in `/dice2`: it failed before the change (the opponent had 80, not 90).
+
+**Checks.** `npm run check` exits 0 with 5 + 140 tests, and `check-models.mjs run verify-wagers` gives every recorded
+result. Not run in Discord.
+
+**Owner:** deploy from vps-deploy (`node cli.ts just-a-bot server`), then play one `/blackjack2` and one `/dice2` with a
+second account.

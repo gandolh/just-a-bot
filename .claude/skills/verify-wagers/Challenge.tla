@@ -10,9 +10,9 @@ EXTENDS Naturals, Sequences
 CONSTANTS
   Coins,          \* what the opponent has, counted in bets; the challenger has one less, the bet is on the table
   Clicks,         \* what a click does while another one waits for the wallet:
-                  \*   "both run"        the code today
+                  \*   "both run"        nothing refuses it
                   \*   "started first"   Accept sets table.started before it takes the bet
-                  \*   "one at a time"   the second click is refused, whichever button it is
+                  \*   "one at a time"   the second click is refused, whichever button it is (the code today)
   MostWaiting,    \* how many clicks wait for the wallet at the same time, at most
   Restarts,       \* TRUE: the bot can restart at any moment
   RestartPaysBack \* TRUE: the bets of an open table come back at the next start. FALSE: the code today

@@ -8,7 +8,14 @@ import type { ButtonInteraction, ChatInputCommandInteraction } from "discord.js"
 
 const SRC = join(import.meta.dirname, "..");
 const NODE_MODULES = join(SRC, "../../../node_modules");
-const BOT_CODE = ["gambling/wallet.ts", "gambling/blackjack.ts", "commands/blackjack.ts", "commands/blackjack2.ts"];
+const BOT_CODE = [
+  "gambling/wallet.ts",
+  "gambling/blackjack.ts",
+  "gambling/dice.ts",
+  "commands/blackjack.ts",
+  "commands/blackjack2.ts",
+  "commands/dice2.ts",
+];
 const BET = 10;
 const CHALLENGER = "ana";
 const OPPONENT = "bob";
@@ -48,14 +55,17 @@ async function startBot(walletsJson = EVERYONE_HAS_100) {
   const { blackjack2, handleBlackjack2Button } = (await load(
     "commands/blackjack2.ts",
   )) as typeof import("../commands/blackjack2.ts");
+  const { dice2, handleDice2Button } = (await load("commands/dice2.ts")) as typeof import("../commands/dice2.ts");
   return {
     getBalance,
     addCoins,
     blackjack: () => blackjack.execute(command(messageIsShown)),
     blackjackRefusedByDiscord: () => blackjack.execute(command(replyIsRefused)),
     blackjack2: () => blackjack2.execute(command(messageIsShown)),
+    dice2: () => dice2.execute(command(messageIsShown)),
     click: (button: string) => handleBlackjackButton(click(`bj:${button}`, CHALLENGER)),
     click2: (button: string, userId: string) => handleBlackjack2Button(click(`bj2:${button}`, userId)),
+    clickDice2: (button: string, userId: string) => handleDice2Button(click(`dice2:${button}`, userId)),
     walletsJson: () => readFileSync(join(folder, "data/wallets.json"), "utf8"),
   };
 }
@@ -121,7 +131,7 @@ test("/blackjack: the bet of an open hand comes back after a restart", failsToda
   assert.equal(await restarted.getBalance(CHALLENGER), 100);
 });
 
-test("/blackjack2: two quick clicks on Accept take one ante", failsToday(80, 90), async () => {
+test("/blackjack2: two quick clicks on Accept take one ante", async () => {
   const bot = await startBot();
   await bot.blackjack2();
   await secondWhileFirstWaitsForTheFile(
@@ -131,7 +141,7 @@ test("/blackjack2: two quick clicks on Accept take one ante", failsToday(80, 90)
   assert.equal(await bot.getBalance(OPPONENT), 90);
 });
 
-test("/blackjack2: an accepted table plays on after a click on Decline", failsToday(90, 110), async () => {
+test("/blackjack2: an accepted table plays on after a click on Decline", async () => {
   const bot = await startBot();
   await bot.blackjack2();
   await secondWhileFirstWaitsForTheFile(
@@ -143,7 +153,7 @@ test("/blackjack2: an accepted table plays on after a click on Decline", failsTo
   assert.equal(await bot.getBalance(OPPONENT), 110);
 });
 
-test("/blackjack2: two quick clicks on Double take one more bet", failsToday(70, 80), async () => {
+test("/blackjack2: two quick clicks on Double take one more bet", async () => {
   const bot = await startBot();
   await bot.blackjack2();
   await bot.click2("join", OPPONENT);
@@ -152,6 +162,19 @@ test("/blackjack2: two quick clicks on Double take one more bet", failsToday(70,
     () => bot.click2("double", CHALLENGER),
   );
   assert.equal(await bot.getBalance(CHALLENGER), 80);
+});
+
+test("/dice2: two quick clicks on Accept take one ante", async (context) => {
+  const sixesThenOnes = [0.999999, 0.999999, 0, 0];
+  let rolls = 0;
+  context.mock.method(Math, "random", () => sixesThenOnes[rolls++ % sixesThenOnes.length]);
+  const bot = await startBot();
+  await bot.dice2();
+  await secondWhileFirstWaitsForTheFile(
+    () => bot.clickDice2("roll", OPPONENT),
+    () => bot.clickDice2("roll", OPPONENT),
+  );
+  assert.equal(await bot.getBalance(OPPONENT), 90);
 });
 
 test("the wallet: two commands right after a start both keep their change", failsToday(250, 300), async () => {

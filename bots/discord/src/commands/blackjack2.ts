@@ -41,6 +41,7 @@ interface Table {
 }
 
 const tables = new Map<string, Table>();
+const tablesBeingPlayed = new Set<Table>();
 
 function rows(table: Table): ActionRowBuilder<ButtonBuilder>[] {
   if (!table.started) {
@@ -141,7 +142,20 @@ export async function handleBlackjack2Button(interaction: ButtonInteraction): Pr
     await interaction.reply({ content: "This game has expired.", ephemeral: true });
     return;
   }
+  if (tablesBeingPlayed.has(table)) {
+    await interaction.reply({ content: "The last click is still being played.", ephemeral: true });
+    return;
+  }
 
+  tablesBeingPlayed.add(table);
+  try {
+    await playClick(interaction, table);
+  } finally {
+    tablesBeingPlayed.delete(table);
+  }
+}
+
+async function playClick(interaction: ButtonInteraction, table: Table): Promise<void> {
   const action = interaction.customId.split(":")[1];
 
   if (!table.started) {

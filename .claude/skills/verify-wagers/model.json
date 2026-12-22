@@ -11,9 +11,12 @@
     "Hand.today-refused.cfg": "NoBetIsLeftBehind",
     "Hand.today-restart.cfg": "NoBetIsLeftBehind",
     "Hand.fixed.cfg": "holds",
-    "Challenge.today-accept.cfg": "AcceptTakesOneBet",
-    "Challenge.today-decline.cfg": "NoBetIsLeftBehind",
-    "Challenge.today-double.cfg": "DoubleTakesOneBet",
+    "Challenge.today-accept.cfg": "holds",
+    "Challenge.both-run-accept.cfg": "AcceptTakesOneBet",
+    "Challenge.today-decline.cfg": "holds",
+    "Challenge.both-run-decline.cfg": "NoBetIsLeftBehind",
+    "Challenge.today-double.cfg": "holds",
+    "Challenge.both-run-double.cfg": "DoubleTakesOneBet",
     "Challenge.started-first.cfg": "NoBetIsLeftBehind",
     "Challenge.fixed.cfg": "holds",
     "Wallet.today.cfg": "EveryChangeIsKept",
@@ -24,8 +27,8 @@
       "bots/discord/src/gambling/wallet.ts": "718b673d64d280b9e2539f822e90034ea6b717b1",
       "bots/discord/src/gambling/blackjack.ts": "5634c7adf6e019362309ed9080e4eb11ed7fe9b7",
       "bots/discord/src/commands/blackjack.ts": "cb8e5117f955d744d593cf22f2fb8bd7aac7dad8",
-      "bots/discord/src/commands/blackjack2.ts": "a1158d664dbb2826b11f27c4e49ab5b4cdc990c3"
+      "bots/discord/src/commands/blackjack2.ts": "ba51a5a459c7ddf1de8fb083a6204749ac2c2a95"
     },
-    "model": "2454a614e5deadd3db29a0166969306a5b428dfbcec8da9dd2fc7249dbfa7083"
+    "model": "b6ee0a0deb0346116fab14ca007971d6a76a30a65721412b3ae7052b26be40f7"
   }
 }

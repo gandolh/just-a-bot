@@ -24,9 +24,10 @@ The code of 2026-12-22 broke all of them. Each path was replayed on the real cod
 - **Double, solo (fixed).** A second click passed the check, because `game.doubled` is set after the wallet has
   written. The hand now takes one click at a time.
   [Task 34](../../../corpus/briefs/done/34-a-blackjack-hand-takes-one-click-at-a-time.md).
-- **Accept twice, Accept and Decline, Double twice, at a table.** `table.started` and `tables.delete` come after the
-  write too. [Task 35](../../../corpus/briefs/todo/35-a-blackjack2-table-takes-one-click-at-a-time.md). Setting
-  `table.started` before the bet is taken closes the first and leaves the second open: Decline, then Accept
+- **Accept twice, Accept and Decline, Double twice, at a table (fixed).** `table.started` and `tables.delete` come
+  after the write too. The table now takes one click at a time, and so does a `/dice2` duel.
+  [Task 35](../../../corpus/briefs/done/35-a-blackjack2-table-takes-one-click-at-a-time.md). Setting `table.started`
+  before the bet is taken would have closed the first and left the second open: Decline, then Accept
   (`Challenge.started-first.cfg`).
 - **The wallet after a start.** Two commands read the file, and the second copy takes the place of the first with its
   change. A command that only looks at a balance does it too.

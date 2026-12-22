@@ -51,7 +51,8 @@ just-a-bot/
   with Decline loses the opponent's ante, and the first two commands after a
   start can lose a change. Briefs 34 to 37 hold the fixes. The rule they share
   is that a hand plays one click to its end before the next one starts. A
-  `/blackjack` hand does since brief 34.
+  `/blackjack` hand does since brief 34, a `/blackjack2` table and a `/dice2`
+  duel since brief 35.
   `check:conventions` fails when a covered file changes without its model.
 - **Feature logic avoids `discord.js` imports** where cheap — now a readability
   convention rather than a portability requirement, since Discord is the only
