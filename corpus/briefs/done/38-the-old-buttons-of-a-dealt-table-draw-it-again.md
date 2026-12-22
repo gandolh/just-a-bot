@@ -48,3 +48,22 @@ All settled. None is open.
 - [ ] The replay passes: the second click shows the cards and Hit, Stand and Double, and the wallets don't change.
 - [ ] A click by someone who isn't at the table changes nothing.
 - [ ] `npm run check` exits 0. Deploy step: `server`, the owner's.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 38)". In `playClick` of `/blackjack2`, a click on Accept or Decline by either player
+at a started table draws the table again, before the "Not your turn" check. No coins move. The new replay failed before
+the branch (no message was drawn). Someone who isn't at the table still gets "Not your turn."
+
+**`/dice2` and `/blackjack` have no such state.** A `/dice2` duel is settled and deleted before the edit, so a refused edit
+leaves old buttons that answer "This duel has expired." with nothing held. A `/blackjack` hand keeps the same buttons
+through the game, so a refused edit shows old cards and the next click draws them; a finished hand is paid and deleted
+first.
+
+`verify-wagers` doesn't model the edit of the message, so its page and models are unchanged; only the recorded file
+contents were updated.
+
+**Checks.** `check:fast`, the replay file (13 tests) and `check-models.mjs run verify-wagers` pass; the full
+`npm run check` ran once after brief 33. Not run in Discord.
+
+**Owner:** deploy from vps-deploy (`node cli.ts just-a-bot server`).

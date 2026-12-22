@@ -206,6 +206,13 @@ async function playClick(interaction: ButtonInteraction, table: Table): Promise<
     return;
   }
 
+  // Accept and Decline are still shown when Discord refused the edit that dealt the cards.
+  const isInviteButton = action === "join" || action === "decline";
+  if (isInviteButton && table.seats.some((s) => s.userId === interaction.user.id)) {
+    await interaction.update(view(table));
+    return;
+  }
+
   const seat = table.seats[table.turn];
   if (seat === undefined) throw new Error(`blackjack table has no seat ${table.turn}`);
   if (interaction.user.id !== seat.userId) {

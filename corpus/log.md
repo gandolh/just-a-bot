@@ -1530,4 +1530,10 @@ deployed. See
 
 Filed from task 37's hand-back. When Discord refuses the message that deals a `/blackjack2` table, the old Accept and Decline
 stay and do nothing, and both antes are stuck. A click on them will draw the table again. See
-[the brief](briefs/todo/38-the-old-buttons-of-a-dealt-table-draw-it-again.md).
+[the brief](briefs/done/38-the-old-buttons-of-a-dealt-table-draw-it-again.md).
+
+## [2026-12-22] done | Task 38: the old buttons of a dealt table draw it again
+
+A click on Accept or Decline at a dealt `/blackjack2` table now draws the table with Hit, Stand and Double, so the hand
+goes on when Discord refused the edit that dealt it. Not deployed. See
+[briefs/done/38-the-old-buttons-of-a-dealt-table-draw-it-again.md](briefs/done/38-the-old-buttons-of-a-dealt-table-draw-it-again.md).

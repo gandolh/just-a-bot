@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writ
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { setImmediate as nextEvent } from "node:timers/promises";
-import type { ButtonInteraction, ChatInputCommandInteraction } from "discord.js";
+import type { ActionRowBuilder, ButtonBuilder, ButtonInteraction, ChatInputCommandInteraction } from "discord.js";
 
 const SRC = join(import.meta.dirname, "..");
 const NODE_MODULES = join(SRC, "../../../node_modules");
@@ -67,6 +67,17 @@ async function startBot(walletsJson = EVERYONE_HAS_100) {
     dice2RefusedByDiscord: () => dice2.execute(command(replyIsRefused)),
     click: (button: string) => handleBlackjackButton(click(`bj:${button}`, CHALLENGER)),
     click2: (button: string, userId: string) => handleBlackjack2Button(click(`bj2:${button}`, userId)),
+    click2WithRefusedEdit: (button: string, userId: string) =>
+      handleBlackjack2Button(click(`bj2:${button}`, userId, { update: replyIsRefused })),
+    click2AndRead: async (button: string, userId: string) => {
+      const drawn: Drawn[] = [];
+      const update = (view: Drawn) => Promise.resolve(void drawn.push(view));
+      await handleBlackjack2Button(click(`bj2:${button}`, userId, { update }));
+      return drawn.map(({ content, components }) => ({
+        content,
+        buttons: components.flatMap((row) => row.toJSON().components.map((b) => ("custom_id" in b ? b.custom_id : ""))),
+      }));
+    },
     clickDice2: (button: string, userId: string) => handleDice2Button(click(`dice2:${button}`, userId)),
     walletsJson: () => readFileSync(join(folder, "data/wallets.json"), "utf8"),
   };
@@ -83,13 +94,18 @@ function command(reply: () => Promise<unknown>) {
   } as unknown as ChatInputCommandInteraction;
 }
 
-function click(customId: string, userId: string) {
+interface Drawn {
+  content: string;
+  components: ActionRowBuilder<ButtonBuilder>[];
+}
+
+function click(customId: string, userId: string, answers: { update?: (view: Drawn) => Promise<unknown> } = {}) {
   return {
     customId,
     user: { id: userId },
     message: { id: "the message" },
     reply: () => Promise.resolve(),
-    update: () => Promise.resolve(),
+    update: answers.update ?? (() => Promise.resolve()),
   } as unknown as ButtonInteraction;
 }
 
@@ -170,6 +186,31 @@ test("/blackjack2: the ante comes back when Discord refuses the reply", async ()
   const bot = await startBot();
   await assert.rejects(bot.blackjack2RefusedByDiscord(), /Unknown interaction/);
   assert.equal(await bot.getBalance(CHALLENGER), 100);
+});
+
+test("/blackjack2: an old button draws the dealt table again after Discord refused to", async () => {
+  const bot = await startBot();
+  await bot.blackjack2();
+  await assert.rejects(bot.click2WithRefusedEdit("join", OPPONENT), /Unknown interaction/);
+
+  for (const [button, userId] of [
+    ["join", OPPONENT],
+    ["decline", CHALLENGER],
+  ] as const) {
+    const [table, ...more] = await bot.click2AndRead(button, userId);
+    assert.equal(more.length, 0);
+    assert.match(table?.content ?? "", /\*\*ana\*\*: .*\(20\)\n.*\*\*bob\*\*: .*\(20\)\n\nIt's <@ana>'s turn\./);
+    assert.deepEqual(table?.buttons, ["bj2:hit", "bj2:stand", "bj2:double"]);
+  }
+  assert.deepEqual(JSON.parse(bot.walletsJson()), { [CHALLENGER]: 90, [OPPONENT]: 90 });
+});
+
+test("/blackjack2: an old button does nothing for someone who isn't at the table", async () => {
+  const bot = await startBot();
+  await bot.blackjack2();
+  await bot.click2("join", OPPONENT);
+  assert.deepEqual(await bot.click2AndRead("join", "eve"), []);
+  assert.deepEqual(JSON.parse(bot.walletsJson()), { [CHALLENGER]: 90, [OPPONENT]: 90 });
 });
 
 test("/dice2: the ante comes back when Discord refuses the reply", async () => {

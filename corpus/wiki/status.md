@@ -55,7 +55,8 @@ deployed yet); `npm audit` reports 0; typedoc dropped on the owner's call, 2026-
   is an error again, so no house-style rule is left lowered.
 - **The coins in a bet** (2026-12-22, brief 31, nothing deploys). A checked model, `verify-wagers`, and replays of what it
   found ([architecture.md](architecture.md)). Briefs 34 to 37 are built (not deployed): one click at a time on a hand, a
-  table and a duel, the wallet's first copy stays, and a refused reply gives the bet back. A restart in the middle of a
+  table and a duel, the wallet's first copy stays, and a refused reply gives the bet back. Brief 38 (not deployed)
+  draws a dealt table again from its old Accept and Decline buttons. A restart in the middle of a
   hand waits for the owner ([the todo](../todos/open-bets-after-a-restart.md)).
   House-style is 1.11.0. The five main flows are drawn in [`docs/user-flows.md`](../../docs/user-flows.md).
 - **Knowledge layers.** Root `CLAUDE.md` points at the corpus; `docs/` is the
