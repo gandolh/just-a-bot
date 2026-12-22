@@ -1482,3 +1482,7 @@ before it became a brief. Nothing was built.
   Discord shows mentions in a field's name as raw text.
 - [Task 33](briefs/todo/33-exports-nobody-uses-go.md), Exports nobody uses go: thirteen names that appear in no other
   place.
+
+## [2026-12-22] done | Dependencies: faulty packages moved
+
+From a dependency audit. `parse5` 7.3.0 to 8.1.1 (GHSA-wp8c-jm64-5g84, docs build), with a root override because `cheerio` and others still ask for 7; its `entities` goes from 6.0.1 to 9.0.0, and the override goes once they ask for 8. `semver` 6.3.1 to 6.3.2 (GHSA-rfgr-cjwv-66j6). `npm run check` passes (131 and 5 tests), and the docs build. Build tools only, so no deploy.
