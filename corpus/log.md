@@ -1480,7 +1480,7 @@ before it became a brief. Nothing was built.
 
 - [Task 32](briefs/done/32-the-trade-card-says-who-is-a-and-who-is-b.md), The trade card says who is A and who is B:
   Discord shows mentions in a field's name as raw text.
-- [Task 33](briefs/todo/33-exports-nobody-uses-go.md), Exports nobody uses go: thirteen names that appear in no other
+- [Task 33](briefs/done/33-exports-nobody-uses-go.md), Exports nobody uses go: thirteen names that appear in no other
   place.
 
 ## [2026-12-22] done | Dependencies: faulty packages moved
@@ -1543,3 +1543,9 @@ goes on when Discord refused the edit that dealt it. Not deployed. See
 A trade's column headings show "A · <name>" and "B · <name>" in place of a raw mention, which moved into the column's
 text. Not deployed, and not looked at in Discord. See
 [briefs/done/32-the-trade-card-says-who-is-a-and-who-is-b.md](briefs/done/32-the-trade-card-says-who-is-a-and-who-is-b.md).
+
+## [2026-12-22] done | Task 33: exports nobody uses go
+
+The thirteen unused exports are deleted, with `terrainAt`, `isWalkable` and `entityAt` in the RPG's world, which only one
+of them used. `npm run check` passes (5 + 146 tests). See
+[briefs/done/33-exports-nobody-uses-go.md](briefs/done/33-exports-nobody-uses-go.md).

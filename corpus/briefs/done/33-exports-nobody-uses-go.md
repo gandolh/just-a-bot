@@ -48,3 +48,16 @@ All settled. None is open.
 
 - None of the names is left, except where the file itself uses it.
 - `npm run check` exits 0. Nothing to deploy on its own.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending in "(brief 33)". Each of the thirteen names was searched again, appeared only in its own file
+and was used by nothing there, so the code is deleted. One level down, `terrainAt`, `isWalkable` and `entityAt` in
+`world.ts` were used only by `findOpenCell` and went with it.
+
+**`flushWorld`:** no finding. The shutdown in `index.ts` writes the worlds with `flushAllWorlds`.
+
+**Left:** `void MessageFlags;` at the end of `commands/blackjack.ts` keeps an unused import alive. It is not an export, and
+the file is not one this brief owns.
+
+**Checks.** `npm run check` exits 0 with 5 + 146 tests, after briefs 38, 32 and 33. Nothing to deploy on its own.

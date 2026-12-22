@@ -29,12 +29,6 @@ export function startTrade(world: World, aId: string, bId: string, messageId: st
   return trade;
 }
 
-export function sideOf(trade: Trade, userId: string): "a" | "b" | null {
-  if (trade.aId === userId) return "a";
-  if (trade.bId === userId) return "b";
-  return null;
-}
-
 function offerOf(trade: Trade, side: "a" | "b"): TradeOffer {
   return side === "a" ? trade.aOffer : trade.bOffer;
 }
@@ -47,25 +41,6 @@ export function adjustCoins(trade: Trade, side: "a" | "b", delta: number, world:
   const next = offer.coins + delta;
   if (next < 0 || next > char.coins) return false;
   offer.coins = next;
-  trade.aConfirmed = false;
-  trade.bConfirmed = false;
-  return true;
-}
-
-export function toggleItem(trade: Trade, side: "a" | "b", item: string, world: World): boolean {
-  const userId = side === "a" ? trade.aId : trade.bId;
-  const char = world.chars[userId];
-  if (!char) return false;
-  const offer = offerOf(trade, side);
-  const idx = offer.items.indexOf(item);
-  if (idx >= 0) {
-    offer.items.splice(idx, 1);
-  } else {
-    const alreadyOffered = offer.items.filter((i) => i === item).length;
-    const ownedCount = char.inventory.filter((i) => i === item).length;
-    if (alreadyOffered >= ownedCount) return false;
-    offer.items.push(item);
-  }
   trade.aConfirmed = false;
   trade.bConfirmed = false;
   return true;

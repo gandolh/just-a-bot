@@ -112,10 +112,6 @@ export function getItem(slug: string): ItemDef | undefined {
   return ITEMS[slug];
 }
 
-export function itemLabel(slug: string): string {
-  return ITEMS[slug]?.label ?? slug;
-}
-
 export function shopCatalog(): ItemDef[] {
   return Object.values(ITEMS)
     .filter((i) => i.buy !== undefined)
@@ -124,8 +120,4 @@ export function shopCatalog(): ItemDef[] {
 
 export function isWeapon(slug: string): boolean {
   return ITEMS[slug]?.kind === "weapon";
-}
-
-export function isArmor(slug: string): boolean {
-  return ITEMS[slug]?.kind === "armor";
 }

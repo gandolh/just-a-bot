@@ -31,11 +31,6 @@ async function update(mutate: (state: TimezoneState) => void): Promise<void> {
   await run;
 }
 
-export async function getTimezone(userId: string): Promise<string | undefined> {
-  const s = await read();
-  return s[userId];
-}
-
 export async function setTimezone(userId: string, tz: string): Promise<void> {
   await update((s) => {
     s[userId] = tz;

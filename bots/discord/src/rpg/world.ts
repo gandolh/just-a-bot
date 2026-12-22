@@ -8,8 +8,6 @@ const log = logger.scoped("rpg");
 const here = fileURLToPath(new URL(".", import.meta.url));
 const dataDir = resolve(here, "../../data/rpg");
 
-export type Terrain = "." | "#" | "~" | "f" | "^" | "=";
-
 export interface Equipment {
   weapon: string | null;
   armor: string | null;
@@ -132,9 +130,6 @@ export interface World {
   crierChannelId: string | null;
   crierQueue: string[];
 }
-
-export const MS_PER_TICK = 1000;
-export const TICKS_PER_SECOND = 1;
 
 export const MOB_KINDS: Record<string, MobKind> = {
   slime: {
@@ -304,10 +299,6 @@ export async function flushAllWorlds(): Promise<void> {
   }
 }
 
-export async function flushWorld(guildId: string): Promise<void> {
-  await flush(guildId);
-}
-
 export async function loadWorld(guildId: string): Promise<World | null> {
   const cached = cache.get(guildId);
   if (cached) return cached;
@@ -454,32 +445,6 @@ export function crier(world: World, line: string): void {
   }
 }
 
-export function terrainAt(world: World, row: number, col: number): string {
-  if (row < 0 || row >= world.height || col < 0 || col >= world.width) return "#";
-  return world.grid[row]?.[col] ?? "#";
-}
-
-export function isWalkable(token: string): boolean {
-  return token !== "#" && token !== "^" && token !== "~";
-}
-
-export function entityAt(world: World, row: number, col: number): Character | Mob | null {
-  for (const c of Object.values(world.chars)) {
-    if (c.hp > 0 && !c.away && c.pos && c.pos[0] === row && c.pos[1] === col) return c;
-  }
-  for (const m of Object.values(world.mobs)) {
-    if (m.pos[0] === row && m.pos[1] === col) return m;
-  }
-  return null;
-}
-
-export function lootAt(world: World, row: number, col: number): Loot | null {
-  for (const l of Object.values(world.loot)) {
-    if (l.pos[0] === row && l.pos[1] === col) return l;
-  }
-  return null;
-}
-
 export function cheby(a: [number, number], b: [number, number]): number {
   return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
 }
@@ -499,22 +464,6 @@ export function pruneDuelsAndTrades(world: World, now = Date.now()): void {
 
 export function nextId(world: World, prefix: string): string {
   return `${prefix}-${world.nextId++}`;
-}
-
-export function findOpenCell(world: World, near: [number, number], maxRadius = 6): [number, number] | null {
-  for (let radius = 0; radius <= maxRadius; radius++) {
-    for (let dr = -radius; dr <= radius; dr++) {
-      for (let dc = -radius; dc <= radius; dc++) {
-        if (Math.max(Math.abs(dr), Math.abs(dc)) !== radius && radius !== 0) continue;
-        const r = near[0] + dr;
-        const c = near[1] + dc;
-        if (!isWalkable(terrainAt(world, r, c))) continue;
-        if (entityAt(world, r, c)) continue;
-        return [r, c];
-      }
-    }
-  }
-  return null;
 }
 
 export function levelFor(xp: number): number {
@@ -546,9 +495,4 @@ export function effectiveStats(char: Character): EffectiveStats {
     bonusAtk,
     bonusDef,
   };
-}
-
-export function statsFor(char: Character): { atk: number; def: number; maxHp: number } {
-  const e = effectiveStats(char);
-  return { atk: e.atk, def: e.def, maxHp: e.maxHp };
 }
