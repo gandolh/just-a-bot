@@ -49,3 +49,13 @@ All settled. None is open.
 - [ ] After two broken POSTs the error is today's, and there were two calls.
 - [ ] A 503 is sent once. Two questions have two keys.
 - [ ] `npm run check` exits 0. Deploy step: `server`, the owner's, after Wicket's task 35 is live.
+
+## Outcome (2026-12-22)
+
+Built as written; the commit's subject ends in `(brief 39)`. `submit` sends a `randomUUID()` as `Idempotency-Key` and
+posts once more when the POST gets no answer, each POST with its own 15 seconds, so a failure can take 30 seconds to
+show. `/ask` has deferred its reply by then, and its 14-minute deadline counts from the question. A 202 whose body
+breaks off counts as no answer too; until now that error left `submit` as a raw error and the reply was never edited.
+Not deployed, and not run against a live Wicket.
+
+Owner step, once Wicket's task 35 is live: `node cli.ts just-a-bot server` from vps-deploy.

@@ -1553,4 +1553,10 @@ of them used. `npm run check` passes (5 + 146 tests). See
 ## [2026-12-22] filed | Task 39: a lost answer from Wicket is asked for again
 
 Wicket's task 35 lets a call be sent twice and still get one ticket. The bot doesn't send the header yet:
-[Task 39](briefs/todo/39-a-lost-answer-from-wicket-is-asked-for-again.md).
+[Task 39](briefs/done/39-a-lost-answer-from-wicket-is-asked-for-again.md).
+
+## [2026-12-22] done | Task 39: a lost answer from Wicket is asked for again
+
+`/ask` sends each question under an `Idempotency-Key` and posts once more when no answer comes, so a ticket Wicket
+already gave is picked up. Not deployed. See
+[briefs/done/39-a-lost-answer-from-wicket-is-asked-for-again.md](briefs/done/39-a-lost-answer-from-wicket-is-asked-for-again.md).

@@ -95,6 +95,8 @@ done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 `npm ci --omit=dev` (`node_modules` 197 MB to 65 MB). Open since
 2026-12-22: 32, the trade card's headings, 33, exports nobody uses. From brief 31, 34 and 35, one click at a time on a `/blackjack` hand, a `/blackjack2` table and a
 `/dice2` duel, 36, the wallet right after a start, and 37, a bet whose reply Discord refuses, were built on 2026-12-22, not deployed.
+39, built on 2026-12-22, not deployed: a `/ask` POST that gets no answer is sent once more under the same
+`Idempotency-Key`, so it gets its first ticket back once Wicket's brief 35 is live.
 
 ## Next (owner)
 

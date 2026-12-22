@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
   content: string;
@@ -39,17 +41,31 @@ export function wicketClient({
   const base = url.replace(/\/+$/, "");
   const headers = { authorization: `Bearer ${token}` };
 
-  async function call(method: string, path: string, timeoutMs: number, body?: unknown): Promise<Response> {
+  function noAnswer(err: unknown): never {
+    const timedOut = err instanceof Error && err.name === "TimeoutError";
+    throw new WicketError(timedOut ? "Wicket did not answer in time." : "Could not reach Wicket.", { cause: err });
+  }
+
+  async function call(
+    method: string,
+    path: string,
+    timeoutMs: number,
+    body?: unknown,
+    extraHeaders?: Record<string, string>,
+  ): Promise<Response> {
     try {
       return await fetch(`${base}${path}`, {
         method,
-        headers: body === undefined ? headers : { ...headers, "content-type": "application/json" },
+        headers: {
+          ...headers,
+          ...(body !== undefined && { "content-type": "application/json" }),
+          ...extraHeaders,
+        },
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (err) {
-      const timedOut = err instanceof Error && err.name === "TimeoutError";
-      throw new WicketError(timedOut ? "Wicket did not answer in time." : "Could not reach Wicket.", { cause: err });
+      return noAnswer(err);
     }
   }
 
@@ -63,9 +79,16 @@ export function wicketClient({
 
   return {
     async submit(messages) {
-      const res = await call("POST", "/v1/jobs", REQUEST_SLACK_MS, { messages });
-      if (res.status !== 202) throw await refused(res);
-      return (await res.json()) as WicketJob;
+      // Wicket gives a repeated key its first ticket, so a POST whose answer was lost can safely be sent again.
+      const key = { "idempotency-key": randomUUID() };
+      const post = async () => {
+        const res = await call("POST", "/v1/jobs", REQUEST_SLACK_MS, { messages }, key);
+        // A 202 has no ticket until its body is here, so a body that breaks off is no answer either.
+        return { res, ticket: res.status === 202 ? await res.text().catch(noAnswer) : undefined };
+      };
+      const { res, ticket } = await post().catch(post);
+      if (ticket === undefined) throw await refused(res);
+      return JSON.parse(ticket) as WicketJob;
     },
 
     async get(id, waitSeconds) {

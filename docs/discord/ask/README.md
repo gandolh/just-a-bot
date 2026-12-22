@@ -31,7 +31,10 @@ the channel. That covers:
   limit);
 - the question cancelled in Wicket (the owner cleared the queue or force
   closed it);
-- Wicket refusing it (the queue is full at 200 waiting) or not answering;
+- Wicket refusing it (the queue is full at 200 waiting) or not answering.
+  A first POST with no answer (a broken connection, or 15 seconds) is sent
+  once more with the same `Idempotency-Key`, so a ticket Wicket already gave
+  is picked up, and the failure can take 30 seconds to show;
 - Wicket forgetting it (a restart);
 - a question still waiting after 14 minutes. Discord stops accepting edits
   to an interaction after 15, so the bot withdraws the job from Wicket first
