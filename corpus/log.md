@@ -1560,3 +1560,9 @@ Wicket's task 35 lets a call be sent twice and still get one ticket. The bot doe
 `/ask` sends each question under an `Idempotency-Key` and posts once more when no answer comes, so a ticket Wicket
 already gave is picked up. Not deployed. See
 [briefs/done/39-a-lost-answer-from-wicket-is-asked-for-again.md](briefs/done/39-a-lost-answer-from-wicket-is-asked-for-again.md).
+
+## [2026-12-23] todo | Tasks 40 and 41, from the owner's answers
+
+[Task 40](briefs/todo/40-ask-keeps-waiting-when-one-answer-breaks-off.md): one lost answer from Wicket no longer ends a
+question that waits. [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): a restart in the middle of a hand keeps the bet, and
+the tests, the model and the manual say so.
