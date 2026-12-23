@@ -1586,3 +1586,13 @@ Nothing was built.
 - [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): `Challenge.fixed.cfg` has the same restart lines as
   `Hand.fixed.cfg`, and both need restarts off, or `NoBetIsLeftBehind` fails.
 
+## [2026-12-23] todo | Tasks 45 to 46 filed: the third improvements sweep
+
+Both are the owner's answers of 2026-12-23 to the sweep's questions: 47% for the slots, and yes to the line for Connect
+Four. The code they name was read again before filing. Nothing was built.
+
+- [Task 45](briefs/todo/45-the-slot-machine-pays-back-about-47-percent.md), The slot machine pays back about 47%: the
+  slots table was raised, so the machine pays back about 47% of what is bet, up from 28%.
+- [Task 46](briefs/blocked/46-a-challenge-to-connect-four-tells-the-other-player.md), waits for its drawing, A
+  challenge to Connect Four tells the other player: a challenge to Connect Four now notifies the other player with one
+  line above the board.
