@@ -1566,3 +1566,23 @@ already gave is picked up. Not deployed. See
 [Task 40](briefs/todo/40-ask-keeps-waiting-when-one-answer-breaks-off.md): one lost answer from Wicket no longer ends a
 question that waits. [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): a restart in the middle of a hand keeps the bet, and
 the tests, the model and the manual say so.
+
+## [2026-12-23] todo | Tasks 42 to 44 filed: the third improvements sweep
+
+This repo was read and run on made-up data, and each finding was checked again in the code before it became a brief.
+Nothing was built.
+
+- [Task 42](briefs/todo/42-the-trade-card-offers-items-from-the-start.md), The trade card offers items from the start:
+  the first trade card has the item menus, a failed trade redraws the card, and items show by name.
+- [Task 43](briefs/todo/43-names-and-letters-instead-of-codes.md), Names and letters instead of codes in trivia,
+  Connect Four and quotes: no raw user ids or stars in embed footers, and trivia shows accented letters.
+- [Task 44](briefs/todo/44-the-card-draws-every-letter-and-every-line.md), The card draws every letter and every line:
+  /img card draws Romanian letters in its own typeface and grows with its text.
+
+## [2026-12-23] todo | Tasks 40 and 41 corrected by the same sweep
+
+- [Task 40](briefs/todo/40-ask-keeps-waiting-when-one-answer-breaks-off.md): its line range was past the end of the file,
+  and its last rule would have deleted an answer whose second part failed to send. A shown answer now stays.
+- [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): `Challenge.fixed.cfg` has the same restart lines as
+  `Hand.fixed.cfg`, and both need restarts off, or `NoBetIsLeftBehind` fails.
+

@@ -17,7 +17,12 @@ All settled. None is open.
 - **`NoBetIsLeftBehind` is no rule for a restart.** The replay test "the bet of an open hand comes back after a restart"
   (`bots/discord/src/gambling/wagers.replay.test.ts:144`) goes, and so does `Hand.today-restart.cfg` in the skill
   `verify-wagers`. Look for the same in `/blackjack2` and `/dice2`.
-- **`Hand.fixed.cfg` loses the restart that pays back** (`RestartPaysBack`), so the model describes what the bot does.
+- **`Hand.fixed.cfg` and `Challenge.fixed.cfg` both lose the restart that pays back** (corrected 2026-12-23 by the third
+  improvements sweep: the second file has the same two lines). Each gets `RestartPaysBack = FALSE` and `Restarts = FALSE`.
+  With restarts on and nothing paid back, `NoBetIsLeftBehind` fails at the first restart (`Hand.tla:111-117` and `:144`,
+  `Challenge.tla:148-153` and `:183-184`), so a restart is left out of what the fixed runs promise. The rule stays for a
+  reply that Discord refuses (`Hand.refused-keeps.cfg`). The skill's `SKILL.md` says in one line that restarts are outside
+  the fixed runs since this task.
 - **The manual says it,** in `docs/user-flows.md` and in the gambling manual: a restart ends the hand and the bet is gone. The
   ante of an invite that nobody answers stays taken until Decline, and a restart loses it too.
 - **The question is closed:** the todo goes to the place this corpus uses for answered ones, with the answer and its date, and

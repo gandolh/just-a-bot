@@ -12,7 +12,7 @@ the question is dropped and the Discord reply stays on the ticket line". The cod
 
 ## Context
 
-`/ask` hands its question in, then asks Wicket for the ticket again and again, 14 minutes at most (`ask/answer.ts:63-88`). One
+`/ask` hands its question in, then asks Wicket for the ticket again and again, 14 minutes at most (`ask/answer.ts:48-82`). One
 lost answer on the way ends it, in two ways:
 
 - **The answer's body breaks off.** `get` reads it with `res.json()` (`wicket/client.ts:103`), whose error isn't a
@@ -34,6 +34,10 @@ All settled. None is open.
 - **After the fifth failure:** cancel the question, which may fail too, and show today's message.
 - **Whatever else goes wrong, the reply is never left behind.** An error that isn't a `WicketError` also ends in
   `failPrivately` with "Something went wrong on my side. Ask again." and is logged.
+- **An answer that has begun to show stays** (added 2026-12-23 by the third improvements sweep). `failPrivately` deletes
+  the reply (`ask/reply.ts:35-42`), and the loop sends the first part with `editReply` and the others with `followUp`
+  inside the same `try` (`ask/answer.ts:53-54`). So once the first part is shown, a later error is logged and the parts
+  already sent are left alone: nothing is deleted and no "Something went wrong" follows.
 
 ## Files you OWN
 
@@ -46,7 +50,8 @@ All settled. None is open.
 ## What to do
 
 1. Tests first, with a stand-in clock and sleep: a body that breaks off once, four failures and then an answer, five failures,
-   a failure close to the deadline, a 404, a 400, a 502.
+   a failure close to the deadline, a 404, a 400, a 502, and an answer in two parts whose second part
+   Discord refuses.
 2. The two changes.
 3. The sentence in the bot's manual or wiki that says what `/ask` does when Wicket goes away.
 
@@ -54,4 +59,5 @@ All settled. None is open.
 
 - One broken answer in the middle changes nothing for the person: the answer arrives in the same reply.
 - After every way to fail, the reply says so and no longer shows the ticket line.
+- An answer whose first part arrived is still there after its second part failed.
 - `npm run check` exits 0. Deploy step: `server`, the owner's.
