@@ -1593,6 +1593,14 @@ Four. The code they name was read again before filing. Nothing was built.
 
 - [Task 45](briefs/todo/45-the-slot-machine-pays-back-about-47-percent.md), The slot machine pays back about 47%: the
   slots table was raised, so the machine pays back about 47% of what is bet, up from 28%.
-- [Task 46](briefs/blocked/46-a-challenge-to-connect-four-tells-the-other-player.md), waits for its drawing, A
+- [Task 46](briefs/todo/46-a-challenge-to-connect-four-tells-the-other-player.md), waits for its drawing, A
   challenge to Connect Four tells the other player: a challenge to Connect Four now notifies the other player with one
   line above the board.
+
+## [2026-12-23] unblocked | Task 46: the drawing is approved
+
+The owner saw the challenge message today and as proposed on the design board and approved it as drawn, with the line
+"@Mara, @Tudor challenges you to Connect Four. You have 90 seconds for each move." The pictures and their README are in
+`design/46-a-challenge-to-connect-four-tells-the-other-player/`.
+[Task 46](briefs/todo/46-a-challenge-to-connect-four-tells-the-other-player.md) moved from `blocked/` to `todo/` and
+names the drawing.

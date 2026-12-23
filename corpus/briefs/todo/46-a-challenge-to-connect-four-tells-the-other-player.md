@@ -1,8 +1,9 @@
 # Task 46: A challenge to Connect Four tells the other player
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/46-a-challenge-to-connect-four-tells-the-other-player/, approved 2026-12-23. Where a number here and
+the drawing differ, the drawing wins.
 
-**Depends on:** build [task 43](../todo/43-names-and-letters-instead-of-codes.md) first: both change the Connect Four view
+**Depends on:** build [task 43](43-names-and-letters-instead-of-codes.md) first: both change the Connect Four view
 and its command.
 
 **Builder:** Sonnet: one line of text, one option and a test.
