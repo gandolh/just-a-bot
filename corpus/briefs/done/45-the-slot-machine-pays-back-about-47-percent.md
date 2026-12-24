@@ -76,3 +76,14 @@ All settled. None is open.
   1".
 - The docs' table shows the seven new numbers, and the README's example adds up.
 - The repo's check exits 0. Deploy step: the bot's server, the owner's.
+
+## Outcome
+
+Built on 2026-12-24, in the commit ending "(brief 45)". Not deployed.
+
+- The seven numbers in `BASE_MULT` are 3, 5, 7, 9, 14, 20 and 40. `slots.test.ts` counts all 16,807 lines: it passed
+  on the old table at 4,779/16,807, failed there once it expected 162/343, and passes on the new one. Raising any one
+  of the seven by 1 makes it fail.
+- Three 💎 at the start of the first row report 40 at a line stake of 1. The README's spin, run through `evaluate`
+  with a bet of 50, pays 166, so the net is +116 and the balance 1,116.
+- Not tried in Discord.

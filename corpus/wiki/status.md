@@ -6,8 +6,8 @@ updated: 2026-12-24
 # Status — 2026-11-11
 
 Production runs the 2026-10-07 container. `npm run check` is the gate since
-brief 18 (2026-11-11): typecheck, lint, format, conventions, and the 119 tests
-through `npm run test:clean`, in a copy without the `.env` (never `npm test`
+brief 18 (2026-11-11): typecheck, lint, format, conventions, and the tests
+through `npm run test:clean` (183 of the bot and 5 of `shared` on 2026-12-24), in a copy without the `.env` (never `npm test`
 in the checkout). Brief numbering restarted at 01 on 2026-11-02 (see
 [`../log.md`](../log.md), "Briefs reset").
 
@@ -105,6 +105,7 @@ and items show their names.
 signs come out right.
 46, built on 2026-12-24, not deployed: a `/c42` challenge notifies the other player with a line above the board.
 44, built on 2026-12-24, not deployed: `/img card` draws Romanian letters in its own typeface and grows with its text.
+45, built on 2026-12-24, not deployed: `/slots` pays back 47.2% of the bet, up from 28.4%.
 
 ## Next (owner)
 

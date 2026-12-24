@@ -1591,7 +1591,7 @@ Nothing was built.
 Both are the owner's answers of 2026-12-23 to the sweep's questions: 47% for the slots, and yes to the line for Connect
 Four. The code they name was read again before filing. Nothing was built.
 
-- [Task 45](briefs/todo/45-the-slot-machine-pays-back-about-47-percent.md), The slot machine pays back about 47%: the
+- [Task 45](briefs/done/45-the-slot-machine-pays-back-about-47-percent.md), The slot machine pays back about 47%: the
   slots table was raised, so the machine pays back about 47% of what is bet, up from 28%.
 - [Task 46](briefs/done/46-a-challenge-to-connect-four-tells-the-other-player.md), waits for its drawing, A
   challenge to Connect Four tells the other player: a challenge to Connect Four now notifies the other player with one
@@ -1647,3 +1647,8 @@ grows with its text and breaks a word that is too long. Not deployed.
 Five things seen by the builder of tasks 43, 46 and 44 and by the check after them, none changed: the challenge line
 was never seen in Discord, and the docs build can lose the text at the end of a raw HTML block.
 [Todo](todos/what-the-names-challenge-and-card-tasks-left.md).
+
+## [2026-12-24] done | Task 45: The slot machine pays back 47%
+
+[Task 45](briefs/done/45-the-slot-machine-pays-back-about-47-percent.md): `/slots` pays back 162/343 of the bet, up
+from 28.4%, and a test counts every way a line can fall. Not deployed.

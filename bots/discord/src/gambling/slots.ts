@@ -3,13 +3,13 @@ export const REELS = ["🍒", "🍋", "🍊", "🍇", "🔔", "⭐", "💎"] as 
 export type Sym = (typeof REELS)[number];
 
 const BASE_MULT: Record<Sym, number> = {
-  "🍒": 2,
-  "🍋": 3,
-  "🍊": 4,
-  "🍇": 5,
-  "🔔": 8,
-  "⭐": 12,
-  "💎": 25,
+  "🍒": 3,
+  "🍋": 5,
+  "🍊": 7,
+  "🍇": 9,
+  "🔔": 14,
+  "⭐": 20,
+  "💎": 40,
 };
 
 const LENGTH_MULT: Record<3 | 4 | 5, number> = {

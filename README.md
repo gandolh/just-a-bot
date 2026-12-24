@@ -67,8 +67,8 @@ Added **1,000** coins. New balance: **1,000**.
 💎 🔔 🍇 🍇 🍒
 Wager: **50** (12 lines)
 **Winning lines (1):**
-• Row 4: 💎💎💎 (3×) ×25 → **104**
-Net: **+54** • Balance: **1,054**
+• Row 4: 💎💎💎 (3×) ×40 → **166**
+Net: **+116** • Balance: **1,116**
 ```
 
 `/img card title:Game night on Friday body:Mafia lobby opens at 8 pm...` posts this PNG, drawn in the bot's own process with satori and resvg:

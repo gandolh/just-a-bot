@@ -36,13 +36,13 @@ all winning lines.
 
 | Symbol | Base mult |
 | :----: | :-------: |
-|  🍒   |   2       |
-|  🍋   |   3       |
-|  🍊   |   4       |
-|  🍇   |   5       |
-|  🔔   |   8       |
-|  ⭐   |  12       |
-|  💎   |  25       |
+|  🍒   |    3      |
+|  🍋   |    5      |
+|  🍊   |    7      |
+|  🍇   |    9      |
+|  🔔   |   14      |
+|  ⭐   |    20     |
+|  💎   |    40     |
 
 | Match length | Length mult |
 | :----------: | :---------: |
@@ -106,7 +106,9 @@ Source: [`bots/discord/src/gambling/wallet.ts`](../../../bots/discord/src/gambli
 - **Integer floors on slot payouts.** Bets that don't divide evenly by 12
   drop the remainder. Could pay in basis points internally if precision
   matters, but for a casino sim it doesn't.
-- **House edge isn't tuned.** Slot symbol multipliers were picked by feel.
-  With 7 symbols and the current table, expected return per line for 3-in-
-  a-row is generous; 5-in-a-row is rare enough to keep RTP under 100%. If
-  the bot starts looking like a money printer, tune `BASE_MULT`.
+- **It pays back 162/343 of the bet, 47.2%.** On each line the first cells
+  are exactly three alike 6 times in 343, exactly four alike 6 times in 2,401
+  and all five alike once in 2,401. That comes to 81/2,401 of the line's stake
+  for each point of a symbol's number, and the seven numbers average 14.
+  Rounding the win down takes a little more from small bets. `slots.test.ts`
+  counts all 16,807 lines and fails when the table stops paying that.
