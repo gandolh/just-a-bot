@@ -109,6 +109,8 @@ signs come out right.
 47, built on 2026-12-24, not deployed: the docs build takes `domutils` 4.1.2 through `vendor/domutils-compat/`, with
 every built file the same ([decisions-removals.md](decisions-removals.md)).
 48, built on 2026-12-25, not deployed: a refused trade and a refused pick say the item's name, not its code.
+49, built on 2026-12-25, not deployed: the `/img` upload's comment and manual say what was measured. The library's own
+upload works against a local stand-in; trying it in Discord is open.
 
 ## Next (owner)
 

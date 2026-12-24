@@ -1673,7 +1673,7 @@ code before it became a brief. Nothing was built.
 
 - [Task 48](briefs/done/48-a-refused-trade-names-the-item-as-the-card-does.md), A refused trade names the item as the
   card does: two trade messages say an item's name in place of its code.
-- [Task 49](briefs/todo/49-the-upload-says-why-it-goes-around-the-library.md), The upload says why it goes around the
+- [Task 49](briefs/done/49-the-upload-says-why-it-goes-around-the-library.md), The upload says why it goes around the
   library: the reason for our own image upload is checked on Node 26 and written down.
 - [Task 50](briefs/blocked/50-a-card-draws-its-emoji.md), waits for its drawing, A card draws its emoji: an emoji in
   the text of /img is drawn in place of an empty box.
@@ -1686,3 +1686,9 @@ code before it became a brief. Nothing was built.
 
 [Task 48](briefs/done/48-a-refused-trade-names-the-item-as-the-card-does.md): a refused trade and a refused pick say
 "Wolf Pelt" where they said `wolf-pelt`. Not deployed.
+
+## [2026-12-25] done | Task 49: The upload says why it goes around the library
+
+[Task 49](briefs/done/49-the-upload-says-why-it-goes-around-the-library.md): against a local stand-in, the library's
+upload was answered on Node 24 and on Node 26, so the hang behind our own upload wasn't seen again. Our own upload
+stays; its comment and the `/img` manual say what was measured. Not deployed.

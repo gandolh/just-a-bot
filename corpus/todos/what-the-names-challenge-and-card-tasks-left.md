@@ -4,7 +4,7 @@ created: 2026-12-24
 status: promoted
 ---
 
-Promoted on 2026-12-24 to [task 49](../briefs/todo/49-the-upload-says-why-it-goes-around-the-library.md), [task
+Promoted on 2026-12-24 to [task 49](../briefs/done/49-the-upload-says-why-it-goes-around-the-library.md), [task
 50](../briefs/blocked/50-a-card-draws-its-emoji.md) (waits for its drawing) and [task
 51](../briefs/todo/51-the-raw-html-parser-moves-to-9-2-2.md).
 

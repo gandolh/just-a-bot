@@ -57,12 +57,18 @@ editReplyWithImage(interaction, buf, 'meme.png')
   ↓  PATCH the deferred reply with global fetch, one retry
 ```
 
-The upload skips discord.js: `@discordjs/rest` 2.6.1 hangs on multipart file
-uploads under Node 24, so `img/upload.ts` sends the same edit that
+The upload skips discord.js: `@discordjs/rest` 2.6.1 hung on multipart file
+uploads to Discord under Node 24, so `img/upload.ts` sends the same edit that
 `interaction.editReply({ files })` would, as a plain multipart `PATCH` to the
 interaction webhook, authorized by the interaction token. If the render or
 both upload attempts fail, the reply is edited to an apology instead of
 staying on "thinking…".
+
+The hang wasn't seen again on 2026-12-25, against a local stand-in server: one
+100 kB upload through the library was answered in under 100 ms, both by 2.6.1
+on Node 24.22.1 and by 2.6.3 on Node 26.15.0. Since the old pair didn't hang
+there either, this doesn't show that the fault is gone. Our own upload stays
+until someone tries the library's in Discord.
 
 ## Source layout
 

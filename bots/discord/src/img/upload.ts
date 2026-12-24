@@ -4,10 +4,14 @@ import type { ChatInputCommandInteraction } from "discord.js";
  * Upload a PNG to an interaction's deferred reply using Node's built-in fetch,
  * bypassing @discordjs/rest.
  *
- * @discordjs/rest@2.6.1 hangs indefinitely on multipart file uploads under
- * Node 24 (a bug in its own upload dispatch, independent of undici version),
- * while a plain multipart POST/PATCH via global fetch completes in ~300ms. This
- * targets the interaction webhook's @original message — the same edit that
+ * @discordjs/rest 2.6.1 hung on multipart file uploads to Discord under Node 24,
+ * while the same upload via global fetch took ~300ms. Measured on 2026-12-25
+ * against a local stand-in server, the hang wasn't seen again: one 100 kB upload
+ * was answered in under 100ms by 2.6.1 on Node 24.22.1 and by 2.6.3 on Node
+ * 26.15.0. The old pair didn't hang there either, so this doesn't show that the
+ * fault is gone, and nobody has tried the library's upload in Discord since.
+ *
+ * This targets the interaction webhook's @original message — the same edit that
  * `interaction.editReply({ files })` performs — authorized by the interaction
  * token (no bot token needed).
  *

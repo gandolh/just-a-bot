@@ -60,3 +60,32 @@ All settled. None is open.
 - `git diff` shows no line of code changed in `bots/discord/src/img/upload.ts`, only its comment.
 - The tests in `bots/discord/src/img/render.test.ts` pass unchanged.
 - `npm run check` exits 0.
+
+## Outcome
+
+Built on 2026-12-25, in the commit ending "(brief 49)". Not deployed.
+
+One script, run twice: a stand-in server on this machine that reads the multipart body and answers, a 100 kB picture,
+first a plain `fetch` to see that the stand-in works, then one upload through `REST` with 10 seconds to end. The first
+run is the control.
+
+```
+node v24.22.1, @discordjs/rest 2.6.1, undici 6.24.1 (node's own 7.30.1)
+  stand-in: PATCH /api/v10/webhooks/100000000000000001/stand-in/messages/@original, parts payload_json + files[0], card.png 102400 bytes, same picture: true
+plain fetch: answered {"id":"1"}, 74 ms
+  stand-in: PATCH /api/v10/webhooks/100000000000000001/stand-in/messages/@original, parts files[0] + payload_json, card.png 102400 bytes, same picture: true
+REST upload: answered {"id":"1"}, 26 ms
+
+node v26.15.0, @discordjs/rest 2.6.3, undici 6.29.2 (node's own 8.14.1)
+  stand-in: PATCH /api/v10/webhooks/100000000000000001/stand-in/messages/@original, parts payload_json + files[0], card.png 102400 bytes, same picture: true
+plain fetch: answered {"id":"1"}, 41 ms
+  stand-in: PATCH /api/v10/webhooks/100000000000000001/stand-in/messages/@original, parts files[0] + payload_json, card.png 102400 bytes, same picture: true
+REST upload: answered {"id":"1"}, 13 ms
+```
+
+- **The library's upload works on Node 26 against the stand-in.** Somebody who can try it in Discord may take our own
+  upload out.
+- The control didn't hang either, so the script doesn't show the old fault. The comment and the manual say that the
+  hang wasn't seen again, not that it is gone. The stand-in speaks plain HTTP on this machine, Discord doesn't.
+- In `bots/discord/src/img/upload.ts` only the comment changed.
+- Not tried in Discord.
