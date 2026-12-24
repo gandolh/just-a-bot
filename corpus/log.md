@@ -1574,7 +1574,7 @@ Nothing was built.
 
 - [Task 42](briefs/done/42-the-trade-card-offers-items-from-the-start.md), The trade card offers items from the start:
   the first trade card has the item menus, a failed trade redraws the card, and items show by name.
-- [Task 43](briefs/todo/43-names-and-letters-instead-of-codes.md), Names and letters instead of codes in trivia,
+- [Task 43](briefs/done/43-names-and-letters-instead-of-codes.md), Names and letters instead of codes in trivia,
   Connect Four and quotes: no raw user ids or stars in embed footers, and trivia shows accented letters.
 - [Task 44](briefs/todo/44-the-card-draws-every-letter-and-every-line.md), The card draws every letter and every line:
   /img card draws Romanian letters in its own typeface and grows with its text.
@@ -1626,3 +1626,8 @@ failed trade clears the check marks on the card, and items show their names. Not
 
 Three things the builder of tasks 40 to 42 saw and did not change, and what those tasks did not try.
 [Todo](todos/what-the-ask-and-trade-tasks-left.md).
+
+## [2026-12-24] done | Task 43: Names and letters instead of codes
+
+[Task 43](briefs/done/43-names-and-letters-instead-of-codes.md): the footers of Connect Four, trivia and quotes show
+names instead of user ids and stars, and trivia shows accented letters and signs as themselves. Not deployed.

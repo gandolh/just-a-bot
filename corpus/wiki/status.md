@@ -101,6 +101,8 @@ done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 no failure leaves the ticket line in the reply.
 42, built on 2026-12-24, not deployed: the first trade card has its item menus, a failed trade clears its check marks,
 and items show their names.
+43, built on 2026-12-24, not deployed: footers show names instead of user ids, and trivia's accented letters and
+signs come out right.
 
 ## Next (owner)
 

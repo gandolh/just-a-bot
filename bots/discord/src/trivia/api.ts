@@ -1,4 +1,3 @@
-import { decodeHtml } from "./decode.ts";
 import { fallbackQuestions } from "./fallback.ts";
 
 export interface TriviaQuestion {
@@ -81,7 +80,7 @@ interface OpenTDBResponse {
 
 export async function fetchQuestion(category?: string, difficulty?: string): Promise<TriviaQuestion> {
   try {
-    const params = new URLSearchParams({ amount: "1", type: "multiple" });
+    const params = new URLSearchParams({ amount: "1", type: "multiple", encode: "url3986" });
     if (category && CATEGORIES[category]) params.set("category", String(CATEGORIES[category].id));
     if (difficulty) params.set("difficulty", difficulty);
 
@@ -95,16 +94,16 @@ export async function fetchQuestion(category?: string, difficulty?: string): Pro
 
     const r = data.results[0];
     if (r === undefined) return fromFallback(category, difficulty);
-    const correct = decodeHtml(r.correct_answer);
-    const incorrect = r.incorrect_answers.map(decodeHtml);
+    const correct = decodeURIComponent(r.correct_answer);
+    const incorrect = r.incorrect_answers.map((answer) => decodeURIComponent(answer));
     const all = shuffle([correct, ...incorrect]);
     const correctIdx = all.indexOf(correct);
 
     return {
-      question: decodeHtml(r.question),
+      question: decodeURIComponent(r.question),
       options: all,
       correctIdx,
-      category: decodeHtml(r.category),
+      category: decodeURIComponent(r.category),
       difficulty: r.difficulty as "easy" | "medium" | "hard",
     };
   } catch {

@@ -17,6 +17,7 @@ export interface Quote {
   messageId: string;
   attachments: string[];
   savedBy: string;
+  savedByTag?: string;
   savedAt: string;
 }
 

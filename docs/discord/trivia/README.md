@@ -19,15 +19,16 @@ OpenTDB's category IDs (hard-coded at startup to avoid a network call on boot).
 1. `/trivia` defers the reply while fetching from OpenTDB.
 2. The bot GETs `https://opentdb.com/api.php?amount=1&type=multiple&…`. On any
    network error, no answer within 5 seconds, or a non-zero `response_code`, it
-   silently falls back to a bundled set of 50 hand-written questions.
-3. HTML entities in the question and answers are decoded with a small helper
-   (no extra dependencies).
+   silently falls back to a bundled set of 49 hand-written questions.
+3. The bot asks for `encode=url3986` and reads the question, the answers and the
+   category with `decodeURIComponent`, so every letter arrives as itself. A text
+   that can't be decoded counts as a failed request and gives a bundled question.
 4. The four answers (correct + 3 incorrect) are shuffled; `correctIdx` records
    where the correct answer landed.
 5. The embed is posted with buttons `trv:<sessionId>:0` … `trv:<sessionId>:3`.
    A 20-second `setTimeout` is scheduled to expire the session.
 6. **Correct answer clicked**: the session is closed immediately, buttons are
-   disabled (correct = green, others = grey), footer shows the winner.
+   disabled (correct = green, others = grey), footer shows the winner's display name.
 7. **Wrong answer clicked**: ephemeral reply "Not quite. Try again." — buttons
    stay active so others can still answer.
 8. **Timer fires with no winner**: the bot edits the original message to disable
@@ -41,8 +42,7 @@ All state is in-memory. No disk persistence in v1.
 | ------- | -------- |
 | Session type + store | [`bots/discord/src/trivia/session.ts`](../../../bots/discord/src/trivia/session.ts) |
 | OpenTDB fetch + fallback dispatch | [`bots/discord/src/trivia/api.ts`](../../../bots/discord/src/trivia/api.ts) |
-| Bundled fallback questions (50) | [`bots/discord/src/trivia/fallback.ts`](../../../bots/discord/src/trivia/fallback.ts) |
-| HTML entity decoder | [`bots/discord/src/trivia/decode.ts`](../../../bots/discord/src/trivia/decode.ts) |
+| Bundled fallback questions (49) | [`bots/discord/src/trivia/fallback.ts`](../../../bots/discord/src/trivia/fallback.ts) |
 | Embed + button builders | [`bots/discord/src/trivia/render.ts`](../../../bots/discord/src/trivia/render.ts) |
 | Slash command + button handler | [`bots/discord/src/commands/trivia.ts`](../../../bots/discord/src/commands/trivia.ts) |
 

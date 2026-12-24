@@ -65,3 +65,11 @@ All settled. None is open.
 - No footer holds `<@` or `**`.
 - "Pokémon", "½" and "&" come out right in the question, the four answers and the category.
 - `npm run check` exits 0. Deploy step: `server`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written; the commit's subject ends in `(brief 43)`. The footers carry display names, a new quote stores
+`savedByTag`, trivia asks with `encode=url3986` and `trivia/decode.ts` is gone. Tic-tac-toe has no footer and still
+writes mentions in the message text, where Discord shows them as names. Not deployed, and not tried in Discord.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.

@@ -37,7 +37,7 @@ Each quote gets an 8-character UUID fragment as its ID (e.g. `a1b2c3d4`).
 - `/quote by` — filters to one author, then picks randomly.
 - `/quote search` — scans from newest to oldest, returns the first match containing the query string (case-insensitive).
 
-Quotes are rendered as embeds: description = message content, footer = author tag + saver mention + ID, timestamp = when saved. If any attachment is an image, it is set as the embed image.
+Quotes are rendered as embeds: description = message content, footer = author tag + saver tag + ID (a quote saved before the saver's tag was stored leaves the saver out), timestamp = when saved. If any attachment is an image, it is set as the embed image.
 
 ### Pagination
 

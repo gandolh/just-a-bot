@@ -3,17 +3,20 @@ import {
   type ChatInputCommandInteraction,
   type Message,
   SlashCommandBuilder,
+  type User,
 } from "discord.js";
 import { dropDisc, newC4Game } from "../connect-four/game.ts";
 import { chooseMove } from "../connect-four/ai.ts";
-import { type Match, buildColumnButtons, buildEmbed, currentPlayerId, sideLabel } from "../connect-four/view.ts";
+import { type Match, buildColumnButtons, buildEmbed, currentPlayerId, sideName } from "../connect-four/view.ts";
 import type { Command } from "./types.ts";
 
 const TIMEOUT_MS = 90_000;
 
 const matches = new Map<string, Match>();
 
-const BOT_ID = "bot";
+const BOT = { id: "bot", displayName: "Bot" };
+
+type Player = Pick<User, "id" | "displayName">;
 
 function finalize(messageId: string, match: Match): void {
   clearTimeout(match.timeoutHandle);
@@ -32,8 +35,8 @@ async function forfeitOnTimeout(messageId: string, message: Message): Promise<vo
   active.game.finished = true;
 
   const timedOutDisc = active.game.turn;
-  const timedOut = sideLabel(active, timedOutDisc);
-  const winner = sideLabel(active, timedOutDisc === "R" ? "Y" : "R");
+  const timedOut = sideName(active, timedOutDisc);
+  const winner = sideName(active, timedOutDisc === "R" ? "Y" : "R");
   const statusMsg = `⏱️ ${timedOut} ran out of time. ${winner} wins!`;
 
   try {
@@ -80,15 +83,17 @@ export async function handleConnectFourButton(interaction: ButtonInteraction): P
 
 async function startMatch(
   interaction: ChatInputCommandInteraction,
-  redUserId: string,
-  yellowUserId: string,
+  red: Player,
+  yellow: Player,
   vsBot: boolean,
 ): Promise<void> {
   const game = newC4Game();
   const match: Match = {
     game,
-    redUserId,
-    yellowUserId,
+    redUserId: red.id,
+    yellowUserId: yellow.id,
+    redName: red.displayName,
+    yellowName: yellow.displayName,
     vsBot,
   };
 
@@ -110,7 +115,7 @@ export const connectFour: Command = {
   data: new SlashCommandBuilder().setName("c4").setDescription("Play Connect Four against the bot"),
 
   async execute(interaction: ChatInputCommandInteraction) {
-    await startMatch(interaction, interaction.user.id, BOT_ID, true);
+    await startMatch(interaction, interaction.user, BOT, true);
   },
 };
 
@@ -132,6 +137,6 @@ export const connectFour2: Command = {
       return;
     }
 
-    await startMatch(interaction, interaction.user.id, opponent.id, false);
+    await startMatch(interaction, interaction.user, opponent, false);
   },
 };

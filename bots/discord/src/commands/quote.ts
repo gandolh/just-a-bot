@@ -14,7 +14,7 @@ import {
   SlashCommandBuilder,
 } from "discord.js";
 import type { Command, ContextMenuCommand, GuildCommandInteraction } from "./types.ts";
-import { appendQuote, getQuote, loadBook, removeQuote } from "../quotes/store.ts";
+import { type Quote, appendQuote, getQuote, loadBook, removeQuote } from "../quotes/store.ts";
 
 const MESSAGE_LINK_RE = /https?:\/\/(?:www\.)?discord(?:app)?\.com\/channels\/(\d+)\/(\d+)\/(\d+)/;
 
@@ -93,6 +93,7 @@ export const saveQuoteMenu: ContextMenuCommand = {
       messageId: msg.id,
       attachments: [...msg.attachments.values()].map((a) => a.url),
       savedBy: interaction.user.id,
+      savedByTag: interaction.user.tag,
     });
     await interaction.reply({
       content: `Quote saved. ID: \`${q.id}\``,
@@ -150,6 +151,7 @@ async function handleAdd(interaction: ChatInputCommandInteraction): Promise<void
     messageId: msg.id,
     attachments: [...msg.attachments.values()].map((a) => a.url),
     savedBy: interaction.user.id,
+    savedByTag: interaction.user.tag,
   });
 
   await interaction.editReply(`Quote saved. ID: \`${q.id}\``);
@@ -275,18 +277,12 @@ export async function handleQuoteListButton(interaction: ButtonInteraction): Pro
   await handleList(interaction, page);
 }
 
-function buildQuoteEmbed(q: {
-  content: string;
-  authorTag: string;
-  savedBy: string;
-  savedAt: string;
-  attachments: string[];
-  id: string;
-}): EmbedBuilder {
+function buildQuoteEmbed(q: Quote): EmbedBuilder {
+  const savedBy = q.savedByTag ? ` · saved by ${q.savedByTag}` : "";
   const embed = new EmbedBuilder()
     .setColor(0x5865f2)
     .setDescription(q.content || "*(no text)*")
-    .setFooter({ text: `— ${q.authorTag} · saved by <@${q.savedBy}> · ID: ${q.id}` })
+    .setFooter({ text: `— ${q.authorTag}${savedBy} · ID: ${q.id}` })
     .setTimestamp(new Date(q.savedAt));
 
   const imageUrl = q.attachments.find((a) => /\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(a));

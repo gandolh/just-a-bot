@@ -9,6 +9,8 @@ export interface Match {
   game: C4Game;
   redUserId: string;
   yellowUserId: string;
+  redName: string;
+  yellowName: string;
   vsBot: boolean;
   timeoutHandle?: ReturnType<typeof setTimeout> | undefined;
 }
@@ -21,6 +23,12 @@ export function sideLabel(match: Match, disc: "R" | "Y"): string {
   const id = disc === "R" ? match.redUserId : match.yellowUserId;
   if (match.vsBot && disc === "Y") return "🤖 Bot";
   return userTag(id);
+}
+
+/** For the footer, where Discord shows a mention as text. */
+export function sideName(match: Match, disc: "R" | "Y"): string {
+  if (match.vsBot && disc === "Y") return "🤖 Bot";
+  return disc === "R" ? match.redName : match.yellowName;
 }
 
 export function currentPlayerId(match: Match): string {
@@ -50,10 +58,10 @@ export function buildEmbed(match: Match, statusOverride?: string): EmbedBuilder 
     status = "🤝 Draw!";
   } else if (game.winner) {
     const disc = game.winner === "R" ? DISC_R : DISC_Y;
-    status = `🏆 ${sideLabel(match, game.winner)} ${disc} wins!`;
+    status = `🏆 ${sideName(match, game.winner)} ${disc} wins!`;
   } else {
     const disc = game.turn === "R" ? DISC_R : DISC_Y;
-    status = `${disc} ${sideLabel(match, game.turn)}'s turn`;
+    status = `${disc} ${sideName(match, game.turn)}'s turn`;
   }
 
   return new EmbedBuilder()
