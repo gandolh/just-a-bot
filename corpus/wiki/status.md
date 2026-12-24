@@ -1,6 +1,6 @@
 ---
 summary: Dated snapshot (2026-11-11) of just-a-bot, per area — the Discord-only bot, deployed as a container with its state outside the mirror (2026-10-07); the 2026-09-26 audit fixes (2026-10-02); the Jukebox built (2026-10-09, atrium's own login 2026-10-13) but not heard in Discord or deployed; the docs site on Docusaurus (2026-10-19, not deployed); the eleven briefs of the 2026-10-20 sweep built on 2026-11-02, not deployed; briefs 12-17 built on 2026-11-04 and 2026-11-05 (13-17 not deployed); brief 18, the house style and npm run check, built 2026-11-11 (its flaky RPG test fixed the same day); the image's dev tools as a todo; the local .env's WICKET_URL is not a URL; what is left for the owner.
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Status — 2026-11-11
@@ -97,6 +97,8 @@ done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 `/dice2` duel, 36, the wallet right after a start, and 37, a bet whose reply Discord refuses, were built on 2026-12-22, not deployed.
 39, built on 2026-12-22, not deployed: a `/ask` POST that gets no answer is sent once more under the same
 `Idempotency-Key`, so it gets its first ticket back once Wicket's brief 35 is live.
+40, built on 2026-12-24, not deployed: a waiting `/ask` asks again after a lost answer, five losses in a row end it, and
+no failure leaves the ticket line in the reply.
 
 ## Next (owner)
 

@@ -1563,7 +1563,7 @@ already gave is picked up. Not deployed. See
 
 ## [2026-12-23] todo | Tasks 40 and 41, from the owner's answers
 
-[Task 40](briefs/todo/40-ask-keeps-waiting-when-one-answer-breaks-off.md): one lost answer from Wicket no longer ends a
+[Task 40](briefs/done/40-ask-keeps-waiting-when-one-answer-breaks-off.md): one lost answer from Wicket no longer ends a
 question that waits. [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): a restart in the middle of a hand keeps the bet, and
 the tests, the model and the manual say so.
 
@@ -1581,7 +1581,7 @@ Nothing was built.
 
 ## [2026-12-23] todo | Tasks 40 and 41 corrected by the same sweep
 
-- [Task 40](briefs/todo/40-ask-keeps-waiting-when-one-answer-breaks-off.md): its line range was past the end of the file,
+- [Task 40](briefs/done/40-ask-keeps-waiting-when-one-answer-breaks-off.md): its line range was past the end of the file,
   and its last rule would have deleted an answer whose second part failed to send. A shown answer now stays.
 - [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): `Challenge.fixed.cfg` has the same restart lines as
   `Hand.fixed.cfg`, and both need restarts off, or `NoBetIsLeftBehind` fails.
@@ -1604,3 +1604,8 @@ The owner saw the challenge message today and as proposed on the design board an
 `design/46-a-challenge-to-connect-four-tells-the-other-player/`.
 [Task 46](briefs/todo/46-a-challenge-to-connect-four-tells-the-other-player.md) moved from `blocked/` to `todo/` and
 names the drawing.
+
+## [2026-12-24] done | Task 40: /ask keeps waiting when one answer from Wicket breaks off
+
+[Task 40](briefs/done/40-ask-keeps-waiting-when-one-answer-breaks-off.md): one lost answer no longer ends a question
+that waits, and every way to fail takes the ticket line out of the reply. Not deployed.

@@ -19,6 +19,9 @@ export interface WicketJob {
 
 export class WicketError extends Error {}
 
+/** Nothing came back from Wicket itself, so asking again may work. */
+export class WicketNoAnswer extends WicketError {}
+
 export interface WicketClient {
   submit(messages: ChatMessage[]): Promise<WicketJob>;
   get(id: string, waitSeconds: number): Promise<WicketJob | undefined>;
@@ -43,7 +46,7 @@ export function wicketClient({
 
   function noAnswer(err: unknown): never {
     const timedOut = err instanceof Error && err.name === "TimeoutError";
-    throw new WicketError(timedOut ? "Wicket did not answer in time." : "Could not reach Wicket.", { cause: err });
+    throw new WicketNoAnswer(timedOut ? "Wicket did not answer in time." : "Could not reach Wicket.", { cause: err });
   }
 
   async function call(
@@ -99,8 +102,13 @@ export function wicketClient({
         wait * 1000 + REQUEST_SLACK_MS,
       );
       if (res.status === 404) return undefined;
+      // These come from the proxy, or from Wicket while it starts, so they are no answer to the question.
+      if ([502, 503, 504].includes(res.status)) {
+        const { message, cause } = await refused(res);
+        throw new WicketNoAnswer(message, { cause });
+      }
       if (!res.ok) throw await refused(res);
-      return (await res.json()) as WicketJob;
+      return JSON.parse(await res.text().catch(noAnswer)) as WicketJob;
     },
 
     async cancel(id) {

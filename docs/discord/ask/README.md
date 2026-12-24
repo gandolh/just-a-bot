@@ -34,11 +34,22 @@ the channel. That covers:
 - Wicket refusing it (the queue is full at 200 waiting) or not answering.
   A first POST with no answer (a broken connection, or 15 seconds) is sent
   once more with the same `Idempotency-Key`, so a ticket Wicket already gave
-  is picked up, and the failure can take 30 seconds to show;
+  is picked up, and the failure can take 30 seconds to show. Once the
+  question has its ticket, a lost answer is asked for again: see below;
 - Wicket forgetting it (a restart);
 - a question still waiting after 14 minutes. Discord stops accepting edits
   to an interaction after 15, so the bot withdraws the job from Wicket first
   and then tells the member.
+
+While the question waits, one lost answer from Wicket changes nothing the
+member sees. A broken connection, 25 to 40 seconds of silence, a body that
+breaks off and a 502, 503 or 504 all count as lost. The bot asks again after
+1, 2, 4 and 8 seconds, and the fifth loss in a row ends the question. Any
+answer starts the count again, and the 14 minutes still apply. Any other
+refusal ends it at once. An error the bot did not expect also removes the
+ticket line, with "Something went wrong on my side. Ask again." Once the
+first part of an answer is in the channel it stays there, even if a later
+part cannot be sent.
 
 Each member may have one question in flight and must wait 30 seconds
 between questions (in memory, so a restart resets it). Both refusals answer
@@ -75,5 +86,8 @@ A failure no longer shows in the channel, so look in the bot's log. Each
 one is a `[WARN] [ask] /ask <outcome>: <reason>` line, where the outcome is
 `failed`, `cancelled`, `expired` or `lost`. An
 `[ERROR] [ask] Could not delete the deferred /ask reply` line means the
-public placeholder may still be in the channel. What Wicket did with a
+public placeholder may still be in the channel. `[ERROR] [ask] /ask broke`
+carries an error that did not come from Wicket, and
+`[ERROR] [ask] Could not send the rest of an /ask answer` means the member
+got only the first part. What Wicket did with a
 question (its ticket, wait and run time) is on Wicket's page at `/wicket`.

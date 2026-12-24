@@ -61,3 +61,13 @@ All settled. None is open.
 - After every way to fail, the reply says so and no longer shows the ticket line.
 - An answer whose first part arrived is still there after its second part failed.
 - `npm run check` exits 0. Deploy step: `server`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written; the commit's subject ends in `(brief 40)`. `get` throws `WicketNoAnswer`, a `WicketError`, for a
+broken connection, a time-out, a body that breaks off and a 502, 503 or 504. The wait loop asks again after 1, 2, 4 and
+8 seconds, never past the deadline. An unexpected error from the hand-in or the wait is logged and takes the ticket line
+away too. A second or third part that Discord refuses is logged and the first stays. The sentence for the manual is in
+`docs/discord/ask/README.md`. Not deployed, and not run against a live Wicket or Discord.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.

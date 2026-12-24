@@ -1,6 +1,6 @@
 import { test, type TestContext } from "node:test";
 import assert from "node:assert/strict";
-import { wicketClient, WicketError, type WicketJob } from "./client.ts";
+import { wicketClient, WicketError, WicketNoAnswer, type WicketJob } from "./client.ts";
 
 const job: WicketJob = { id: "j1", ticket: 14, nowServing: 11, position: 3, status: "queued" };
 
@@ -202,4 +202,30 @@ test("two POSTs that both run out of time fail after 30 seconds", async (t) => {
   assert.ok(failure instanceof WicketError);
   assert.equal(failure.message, "Wicket did not answer in time.");
   assert.equal(calls.length, 2);
+});
+
+test("get: a body that breaks off is no answer", async () => {
+  const body = new ReadableStream({
+    start(controller) {
+      controller.error(new TypeError("terminated"));
+    },
+  });
+  const { fetch } = fakeFetch(() => new Response(body, { status: 200 }));
+  await assert.rejects(wicketClient({ url: "https://w", token: "t", fetch }).get("j1", 0), WicketNoAnswer);
+});
+
+test("get: a 502, 503 or 504 is no answer, any other status is a refusal", async () => {
+  const failureOf = async (status: number) => {
+    const { fetch } = fakeFetch(() => json(status, { message: "no" }));
+    const err: unknown = await wicketClient({ url: "https://w", token: "t", fetch })
+      .get("j1", 0)
+      .then(
+        () => assert.fail("answered"),
+        (e: unknown) => e,
+      );
+    assert.ok(err instanceof WicketError);
+    return err instanceof WicketNoAnswer;
+  };
+  for (const status of [502, 503, 504]) assert.equal(await failureOf(status), true, `${status}`);
+  for (const status of [400, 500]) assert.equal(await failureOf(status), false, `${status}`);
 });
