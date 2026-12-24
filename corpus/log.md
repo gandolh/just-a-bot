@@ -1641,3 +1641,9 @@ that names both players and notifies the challenged one. Not deployed.
 
 [Task 44](briefs/done/44-the-card-draws-every-letter-and-every-line.md): `/img card` draws Romanian letters in Inter,
 grows with its text and breaks a word that is too long. Not deployed.
+
+## [2026-12-24] todo | What the names, challenge and card tasks left
+
+Five things seen by the builder of tasks 43, 46 and 44 and by the check after them, none changed: the challenge line
+was never seen in Discord, and the docs build can lose the text at the end of a raw HTML block.
+[Todo](todos/what-the-names-challenge-and-card-tasks-left.md).
