@@ -1652,3 +1652,9 @@ was never seen in Discord, and the docs build can lose the text at the end of a 
 
 [Task 45](briefs/done/45-the-slot-machine-pays-back-about-47-percent.md): `/slots` pays back 162/343 of the bet, up
 from 28.4%, and a test counts every way a line can fall. Not deployed.
+
+## [2026-12-24] todo | Task 47 filed: the docs build takes `domutils` 4.1 through a small layer of our own
+
+Six advisories name `domutils` up to 4.0.2 and no package above it takes the fix. The owner chose to replace it. A
+29-line layer over the fixed 4.1.2, tried in copies of two docs builds, leaves both audits clean and every built file
+the same. [Task 47](briefs/todo/47-the-docs-build-takes-domutils-through-a-layer-of-our-own.md).
