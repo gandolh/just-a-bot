@@ -41,9 +41,9 @@ const data = new SlashCommandBuilder()
 async function render(
   reqId: string,
   node: Record<string, unknown>,
-  dims: { width: number; height: number },
+  dims: { width: number; height?: number },
 ): Promise<Buffer> {
-  log.debug(`[${reqId}] rendering ${dims.width}x${dims.height}…`);
+  log.debug(`[${reqId}] rendering ${dims.width}x${dims.height ?? "auto"}…`);
   const t0 = performance.now();
   const buf = await renderToPng(node, dims);
   log.info(`[${reqId}] rendered`, { ms: Math.round(performance.now() - t0), bytes: buf.length });
@@ -93,7 +93,7 @@ export const img: Command = {
       } else if (sub === "card") {
         const title = interaction.options.getString("title", true);
         const body = interaction.options.getString("body", true);
-        const buf = await render(reqId, cardTemplate({ title, body }), { width: 600, height: 340 });
+        const buf = await render(reqId, cardTemplate({ title, body }), { width: 600 });
         await sendImage(reqId, interaction, buf, "card.png");
       }
       log.info(`[${reqId}] done`, { ms: Math.round(performance.now() - t0) });

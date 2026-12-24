@@ -4,11 +4,11 @@ import { fonts } from "./fonts.ts";
 
 export async function renderToPng(
   node: Record<string, unknown>,
-  opts: { width: number; height: number },
+  opts: { width: number; height?: number },
 ): Promise<Buffer> {
+  // Without a height, satori makes the picture as tall as the tree it draws.
   const svg = await satori(node as unknown as Parameters<typeof satori>[0], {
-    width: opts.width,
-    height: opts.height,
+    ...opts,
     fonts,
   });
   const resvg = new Resvg(svg, { fitTo: { mode: "width", value: opts.width } });

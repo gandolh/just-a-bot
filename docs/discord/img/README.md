@@ -15,7 +15,7 @@ internal rendering API that other features can call (see
 | Command | Effect |
 | --- | --- |
 | `/img meme top:<text> bottom:<text> [template:<name>]` | Top/bottom meme caption over a solid-color background. Templates: `classic` (black), `bonk` (brown), `disaster-girl` (dark red). |
-| `/img card title:<text> body:<text>` | Announcement/quote card with a dark gradient background. |
+| `/img card title:<text> body:<text>` | Announcement/quote card with a dark gradient background. 600 wide and at least 340 tall: a long text makes it taller, and a word too long for a line breaks. |
 
 Replies with a PNG file attachment. The interaction is deferred first so
 render time (~100 ms) doesn't hit Discord's 3-second ACK deadline.
@@ -90,6 +90,8 @@ const buf = await renderToPng(myTemplate(props), { width: 600, height: 340 });
 await editReplyWithImage(interaction, buf, 'output.png');
 ```
 
+Without a `height` the picture is as tall as the tree it draws. `/img card` leaves it out.
+
 `renderToPng` accepts any plain `{ type, props }` object tree that Satori
 understands and returns a `Buffer` containing a PNG.
 
@@ -107,8 +109,20 @@ every render call.
 **Inter** is used for body text and card headings.
 **Anton** is an Impact-style condensed display font used for meme captions.
 
-License texts: [Inter](https://github.com/rsms/inter/blob/master/LICENSE.txt),
-[Anton](https://fonts.google.com/specimen/Anton#license).
+The two Inter files are cut from the static `extras/ttf` files of the
+[Inter 4.1 release](https://github.com/rsms/inter/releases/tag/v4.1) (font version 4.001) with fontTools'
+subsetter, to these ranges:
+
+```sh
+python3 -m fontTools.subset Inter-Regular.ttf --output-file=out.ttf \
+  --unicodes="U+0020-024F,U+02B0-036F,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-2199,U+2212,U+FEFF"
+```
+
+That covers the Latin alphabets of Europe, Romanian among them. No font here has emoji: one in a title or body is
+drawn as an empty box. `Anton-Regular.ttf` comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/anton).
+
+License texts, beside the files: [Inter](../../../bots/discord/src/img/fonts/LICENSE-Inter.txt),
+[Anton](../../../bots/discord/src/img/fonts/OFL-Anton.txt).
 
 ## Cross-feature hooks
 

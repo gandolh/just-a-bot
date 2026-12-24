@@ -104,6 +104,7 @@ and items show their names.
 43, built on 2026-12-24, not deployed: footers show names instead of user ids, and trivia's accented letters and
 signs come out right.
 46, built on 2026-12-24, not deployed: a `/c42` challenge notifies the other player with a line above the board.
+44, built on 2026-12-24, not deployed: `/img card` draws Romanian letters in its own typeface and grows with its text.
 
 ## Next (owner)
 

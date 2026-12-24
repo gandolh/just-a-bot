@@ -1576,7 +1576,7 @@ Nothing was built.
   the first trade card has the item menus, a failed trade redraws the card, and items show by name.
 - [Task 43](briefs/done/43-names-and-letters-instead-of-codes.md), Names and letters instead of codes in trivia,
   Connect Four and quotes: no raw user ids or stars in embed footers, and trivia shows accented letters.
-- [Task 44](briefs/todo/44-the-card-draws-every-letter-and-every-line.md), The card draws every letter and every line:
+- [Task 44](briefs/done/44-the-card-draws-every-letter-and-every-line.md), The card draws every letter and every line:
   /img card draws Romanian letters in its own typeface and grows with its text.
 
 ## [2026-12-23] todo | Tasks 40 and 41 corrected by the same sweep
@@ -1636,3 +1636,8 @@ names instead of user ids and stars, and trivia shows accented letters and signs
 
 [Task 46](briefs/done/46-a-challenge-to-connect-four-tells-the-other-player.md): `/c42` puts one line above the board
 that names both players and notifies the challenged one. Not deployed.
+
+## [2026-12-24] done | Task 44: The card draws every letter and every line
+
+[Task 44](briefs/done/44-the-card-draws-every-letter-and-every-line.md): `/img card` draws Romanian letters in Inter,
+grows with its text and breaks a word that is too long. Not deployed.

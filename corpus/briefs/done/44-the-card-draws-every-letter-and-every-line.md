@@ -66,3 +66,13 @@ All settled. None is open.
 - The longest title and body the command accepts are drawn in full.
 - The card in the README still matches what the command draws for its text.
 - `npm run check` exits 0. Deploy step: `server`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written; the commit's subject ends in `(brief 44)`. The Inter files are cut from the static files of the 4.1
+release (font version 4.001) and hold 809 characters each, with every character of the old files except U+0000, which
+draws nothing. The longest card is 600 by 640, one with a 120-letter title and a 300-letter body without spaces 600 by
+628. A short card differs from the old one by a pixel in places, so the README's picture stays. The two license texts
+lie beside the fonts. An emoji is still drawn as an empty box. Not deployed, and not posted to Discord.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.
