@@ -14,7 +14,7 @@ The question whether the bets of open hands come back after a restart was answer
 and restarts are rare. A restart ends the hand, and the ante of an invite nobody answers is lost with it.
 
 The `/dnd` and `/post` question was answered on 2026-10-06:
-both are deleted ([decisions.md](decisions.md)).
+both are deleted ([decisions-removals.md](decisions-removals.md)).
 
 The `/dicetable` question was answered on 2026-08-27 (delete it — see
 [decisions-removals.md](decisions-removals.md)) and removed from this page, per the

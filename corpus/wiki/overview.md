@@ -10,7 +10,7 @@ gambling, AI chat, image generation, reminders and an RPG world. It also plays
 music in voice: the Jukebox, a speaker that atrium steers (see
 [jukebox.md](jukebox.md)). A D&D layer
 and an Instagram `/post` command were hidden for months and deleted on
-2026-10-06 — see [decisions.md](decisions.md).
+2026-10-06 — see [decisions-removals.md](decisions-removals.md).
 
 It *was* a multi-bot monorepo — Slack, WhatsApp and a dice-table voice Activity
 lived here until 2026-08-27, when they were removed to make this a Discord-only
