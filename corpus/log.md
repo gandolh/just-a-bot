@@ -1675,7 +1675,7 @@ code before it became a brief. Nothing was built.
   card does: two trade messages say an item's name in place of its code.
 - [Task 49](briefs/done/49-the-upload-says-why-it-goes-around-the-library.md), The upload says why it goes around the
   library: the reason for our own image upload is checked on Node 26 and written down.
-- [Task 50](briefs/blocked/50-a-card-draws-its-emoji.md), waits for its drawing, A card draws its emoji: an emoji in
+- [Task 50](briefs/todo/50-a-card-draws-its-emoji.md), waits for its drawing, A card draws its emoji: an emoji in
   the text of /img is drawn in place of an empty box.
 - [Task 51](briefs/done/51-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
@@ -1703,3 +1703,8 @@ that ends in text keeps the text in the docs build. The pages read the same. Not
 [Task 52](briefs/done/52-the-decisions-page-has-room-again.md): "Discord-only" moved word for word from
 [decisions.md](wiki/decisions.md) to [decisions-removals.md](wiki/decisions-removals.md), which leaves 32 free lines.
 The setup page no longer counts the tests, and one `/ask` test says what it tests. Nothing in the bot changed.
+
+## [2026-12-25] unblocked | Task 50: the owner's yes to the drawing
+
+[Task 50](briefs/todo/50-a-card-draws-its-emoji.md) is free to build. The pictures and their README are in
+`design/50-a-card-draws-its-emoji/`. Moved from `blocked/` to `todo/`.

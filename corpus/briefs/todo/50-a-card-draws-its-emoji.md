@@ -1,6 +1,7 @@
 # Task 50: A card draws its emoji
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/50-a-card-draws-its-emoji/, approved 2026-12-25. Where a number here and the drawing differ, the
+drawing wins.
 
 **Depends on:** none.
 
@@ -69,6 +70,8 @@ and families into
 
 ## Acceptance
 
+- The built page or window is captured beside the pictures in `design/50-a-card-draws-its-emoji/`, and the outcome
+  names every difference.
 - The three pictures look like the drawing.
 - A card and a meme without emoji are the same picture, byte for byte, before and after.
 - A production install (`npm ci --omit=dev` in a scratch copy) has the pictures, and a card drawn from it shows the

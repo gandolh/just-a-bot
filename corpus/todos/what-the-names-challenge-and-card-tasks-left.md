@@ -5,7 +5,7 @@ status: promoted
 ---
 
 Promoted on 2026-12-24 to [task 49](../briefs/done/49-the-upload-says-why-it-goes-around-the-library.md), [task
-50](../briefs/blocked/50-a-card-draws-its-emoji.md) (waits for its drawing) and [task
+50](../briefs/todo/50-a-card-draws-its-emoji.md) (drawing approved) and [task
 51](../briefs/done/51-the-raw-html-parser-moves-to-9-2-2.md).
 
 Seen by the builder of tasks 43, 46 and 44, and by the check after them. None of it was changed.
