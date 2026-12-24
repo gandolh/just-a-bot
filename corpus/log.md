@@ -1664,3 +1664,20 @@ the same. [Task 47](briefs/done/47-the-docs-build-takes-domutils-through-a-layer
 [Task 47](briefs/done/47-the-docs-build-takes-domutils-through-a-layer-of-our-own.md): `npm audit` goes from 33 high to
 0 and the built docs are the same byte for byte. The reason, the two steps and the day the layer goes are in
 [decisions-removals.md](wiki/decisions-removals.md). Not deployed: the next deploy carries the new lockfile.
+
+## [2026-12-24] todo | Tasks 48 to 52 filed: the open todos become briefs
+
+The owner had the Backlog's open todos read on 2026-12-24 and asked for every item to be built, with two rules: stored
+data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
+code before it became a brief. Nothing was built.
+
+- [Task 48](briefs/todo/48-a-refused-trade-names-the-item-as-the-card-does.md), A refused trade names the item as the
+  card does: two trade messages say an item's name in place of its code.
+- [Task 49](briefs/todo/49-the-upload-says-why-it-goes-around-the-library.md), The upload says why it goes around the
+  library: the reason for our own image upload is checked on Node 26 and written down.
+- [Task 50](briefs/blocked/50-a-card-draws-its-emoji.md), waits for its drawing, A card draws its emoji: an emoji in
+  the text of /img is drawn in place of an empty box.
+- [Task 51](briefs/todo/51-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
+  moves to 9.2.2, which reads raw HTML with the forced parse5 8.
+- [Task 52](briefs/todo/52-the-decisions-page-has-room-again.md), The decisions page has room again: the removal of
+  Slack, WhatsApp and dice-activity moves to the removals page, and two stale lines are put right.
