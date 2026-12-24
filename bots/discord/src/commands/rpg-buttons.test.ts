@@ -119,6 +119,25 @@ test("an item is named on the menu and the card, and picking it offers its code"
   assert.deepEqual(world.trades[tradeId]?.aOffer.items, ["wolf-pelt"]);
 });
 
+test("a pick of an item that is gone is refused with the item's name, or its code where the list has no name", async () => {
+  const { tradeId, ana } = await propose("g-gone", { ana: ["wolf-pelt", "iron-sword", "old-thing"], dan: [] });
+  await press("g-gone", ana, `rpg:trade:item:${tradeId}:a`, ["iron-sword"]);
+  await updateWorld("g-gone", (w) => {
+    const char = w.chars[ana];
+    if (char) char.inventory = ["iron-sword"];
+  });
+  for (const [picked, name] of [
+    ["wolf-pelt", "Wolf Pelt"],
+    ["old-thing", "old-thing"],
+  ] as const) {
+    assert.deepEqual(await press("g-gone", ana, `rpg:trade:item:${tradeId}:a`, [picked]), [
+      { how: "reply", message: { content: `You don't have ${name} to offer.`, ephemeral: true } },
+    ]);
+  }
+  const world = await getOrCreateWorld("g-gone");
+  assert.deepEqual(world.trades[tradeId]?.aOffer.items, ["iron-sword"]);
+});
+
 test("a failed trade redraws the card with both sides waiting and tells the presser why", async () => {
   const { tradeId, ana, dan } = await propose("g-failed", { ana: [], dan: [] });
   await press("g-failed", ana, `rpg:trade:coins:${tradeId}:a:10`);

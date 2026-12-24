@@ -58,3 +58,16 @@ place.
   sword." for an item the list doesn't know.
 - In the test of the refused trade, the world's characters are the same before and after it.
 - `npm run check` exits 0.
+
+## Outcome
+
+Built on 2026-12-25, in the commit ending "(brief 48)". Not deployed.
+
+- `itemLabel` stands beside `getItem` in `bots/discord/src/rpg/items.ts`. The card, the menus and the two messages use
+  it.
+- Three new tests, each seen to fail on the code before: a refused trade for side A and for side B says "no longer has
+  Wolf Pelt." and leaves the characters as they were, and a pick of an item that is gone says "You don't have Wolf Pelt
+  to offer." An item that the list doesn't know keeps its code there too. Putting the code back in any one of the
+  messages makes its test fail.
+- The tests that were there pass unchanged.
+- Not tried in Discord.

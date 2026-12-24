@@ -1,13 +1,13 @@
 ---
 summary: Dated snapshot (2026-11-11) of just-a-bot, per area — the Discord-only bot, deployed as a container with its state outside the mirror (2026-10-07); the 2026-09-26 audit fixes (2026-10-02); the Jukebox built (2026-10-09, atrium's own login 2026-10-13) but not heard in Discord or deployed; the docs site on Docusaurus (2026-10-19, not deployed); the eleven briefs of the 2026-10-20 sweep built on 2026-11-02, not deployed; briefs 12-17 built on 2026-11-04 and 2026-11-05 (13-17 not deployed); brief 18, the house style and npm run check, built 2026-11-11 (its flaky RPG test fixed the same day); the image's dev tools as a todo; the local .env's WICKET_URL is not a URL; what is left for the owner.
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Status — 2026-11-11
 
 Production runs the 2026-10-07 container. `npm run check` is the gate since
 brief 18 (2026-11-11): typecheck, lint, format, conventions, and the tests
-through `npm run test:clean` (183 of the bot and 5 of `shared` on 2026-12-24), in a copy without the `.env` (never `npm test`
+through `npm run test:clean` (186 of the bot and 5 of `shared` on 2026-12-25), in a copy without the `.env` (never `npm test`
 in the checkout). Brief numbering restarted at 01 on 2026-11-02 (see
 [`../log.md`](../log.md), "Briefs reset").
 
@@ -108,6 +108,7 @@ signs come out right.
 45, built on 2026-12-24, not deployed: `/slots` pays back 47.2% of the bet, up from 28.4%.
 47, built on 2026-12-24, not deployed: the docs build takes `domutils` 4.1.2 through `vendor/domutils-compat/`, with
 every built file the same ([decisions-removals.md](decisions-removals.md)).
+48, built on 2026-12-25, not deployed: a refused trade and a refused pick say the item's name, not its code.
 
 ## Next (owner)
 

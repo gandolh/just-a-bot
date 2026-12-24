@@ -14,7 +14,7 @@ import {
 import { getOrCreateWorld, updateWorld } from "../rpg/world.ts";
 import { makeCharacter } from "./rpg.ts";
 import { startDuel, declineDuel, isDuelExpired, runDuel, type DuelRunResult } from "../rpg/duel.ts";
-import { getItem } from "../rpg/items.ts";
+import { itemLabel } from "../rpg/items.ts";
 import { startTrade, adjustCoins, confirmSide, cancelTrade, executeTrade } from "../rpg/trade.ts";
 import type { Character, Trade, TradeOffer } from "../rpg/world.ts";
 import { claimProposalSlot, proposalConflict } from "../rpg/proposals.ts";
@@ -536,8 +536,6 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
   }
 }
 
-const itemLabel = (slug: string) => getItem(slug)?.label ?? slug;
-
 type TradeCard = Pick<Trade, "aId" | "bId" | "aOffer" | "bOffer" | "aConfirmed" | "bConfirmed">;
 
 function tradeColumn(side: "A" | "B", userId: string, name: string | undefined, offer: TradeOffer, confirmed: boolean) {
@@ -810,7 +808,7 @@ async function handleTradeSelect(interaction: StringSelectMenuInteraction, parts
     for (const item of selectedItems) {
       const idx = inventory.indexOf(item);
       if (idx < 0) {
-        errorMsg = `You don't have ${item} to offer.`;
+        errorMsg = `You don't have ${itemLabel(item)} to offer.`;
         return;
       }
       inventory.splice(idx, 1);

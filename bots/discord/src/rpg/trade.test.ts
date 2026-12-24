@@ -40,6 +40,21 @@ test("an offer of more copies than the inventory still holds fails and changes n
   assert.equal(JSON.stringify(w.chars), before);
 });
 
+for (const side of ["a", "b"] as const) {
+  test(`a trade refused because side ${side}'s item is gone names it as the card does and changes nothing`, () => {
+    const w = world([["wolf-pelt"], 5], [["wolf-pelt"], 5]);
+    const t = startTrade(w, "A", "B", "msg", "chan");
+    t[`${side}Offer`] = { coins: 1, items: ["wolf-pelt"] };
+    confirmSide(t, "a");
+    confirmSide(t, "b");
+    const name = side.toUpperCase();
+    w.chars[name] = char(name, [], 5);
+    const before = JSON.stringify(w.chars);
+    assert.deepEqual(executeTrade(w, t), { ok: false, reason: `${name} no longer has Wolf Pelt.` });
+    assert.equal(JSON.stringify(w.chars), before);
+  });
+}
+
 test("an unconfirmed trade does not execute", () => {
   const w = world([["sword"], 0], [[], 0]);
   const t = startTrade(w, "A", "B", "msg", "chan");

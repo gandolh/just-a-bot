@@ -112,6 +112,10 @@ export function getItem(slug: string): ItemDef | undefined {
   return ITEMS[slug];
 }
 
+export function itemLabel(slug: string): string {
+  return getItem(slug)?.label ?? slug;
+}
+
 export function shopCatalog(): ItemDef[] {
   return Object.values(ITEMS)
     .filter((i) => i.buy !== undefined)

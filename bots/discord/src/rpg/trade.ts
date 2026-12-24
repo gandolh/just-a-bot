@@ -1,3 +1,4 @@
+import { itemLabel } from "./items.ts";
 import { type Trade, type TradeOffer, type World, nextId, pruneDuelsAndTrades } from "./world.ts";
 
 export function openTradeBetween(world: World, a: string, b: string): Trade | null {
@@ -74,9 +75,9 @@ export function executeTrade(world: World, trade: Trade): ExecuteTradeResult {
   if (b.coins < trade.bOffer.coins) return { ok: false, reason: `${b.name} no longer has enough coins.` };
 
   const shortA = missingItem(a.inventory, trade.aOffer.items);
-  if (shortA !== undefined) return { ok: false, reason: `${a.name} no longer has ${shortA}.` };
+  if (shortA !== undefined) return { ok: false, reason: `${a.name} no longer has ${itemLabel(shortA)}.` };
   const shortB = missingItem(b.inventory, trade.bOffer.items);
-  if (shortB !== undefined) return { ok: false, reason: `${b.name} no longer has ${shortB}.` };
+  if (shortB !== undefined) return { ok: false, reason: `${b.name} no longer has ${itemLabel(shortB)}.` };
 
   a.coins -= trade.aOffer.coins;
   b.coins -= trade.bOffer.coins;

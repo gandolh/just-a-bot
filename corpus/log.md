@@ -1671,7 +1671,7 @@ The owner had the Backlog's open todos read on 2026-12-24 and asked for every it
 data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
 code before it became a brief. Nothing was built.
 
-- [Task 48](briefs/todo/48-a-refused-trade-names-the-item-as-the-card-does.md), A refused trade names the item as the
+- [Task 48](briefs/done/48-a-refused-trade-names-the-item-as-the-card-does.md), A refused trade names the item as the
   card does: two trade messages say an item's name in place of its code.
 - [Task 49](briefs/todo/49-the-upload-says-why-it-goes-around-the-library.md), The upload says why it goes around the
   library: the reason for our own image upload is checked on Node 26 and written down.
@@ -1681,3 +1681,8 @@ code before it became a brief. Nothing was built.
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
 - [Task 52](briefs/todo/52-the-decisions-page-has-room-again.md), The decisions page has room again: the removal of
   Slack, WhatsApp and dice-activity moves to the removals page, and two stale lines are put right.
+
+## [2026-12-25] done | Task 48: A refused trade names the item as the card does
+
+[Task 48](briefs/done/48-a-refused-trade-names-the-item-as-the-card-does.md): a refused trade and a refused pick say
+"Wolf Pelt" where they said `wolf-pelt`. Not deployed.

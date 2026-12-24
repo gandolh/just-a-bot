@@ -4,7 +4,7 @@ created: 2026-12-24
 status: promoted
 ---
 
-Promoted on 2026-12-24 to [task 48](../briefs/todo/48-a-refused-trade-names-the-item-as-the-card-does.md) and [task
+Promoted on 2026-12-24 to [task 48](../briefs/done/48-a-refused-trade-names-the-item-as-the-card-does.md) and [task
 52](../briefs/todo/52-the-decisions-page-has-room-again.md).
 
 Seen by the builder of tasks 40 to 42. None of it was changed.
