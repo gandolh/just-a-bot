@@ -7,10 +7,16 @@ import {
 } from "discord.js";
 import { dropDisc, newC4Game } from "../connect-four/game.ts";
 import { chooseMove } from "../connect-four/ai.ts";
-import { type Match, buildColumnButtons, buildEmbed, currentPlayerId, sideName } from "../connect-four/view.ts";
+import {
+  type Match,
+  TIMEOUT_MS,
+  buildColumnButtons,
+  buildEmbed,
+  challengeLine,
+  currentPlayerId,
+  sideName,
+} from "../connect-four/view.ts";
 import type { Command } from "./types.ts";
-
-const TIMEOUT_MS = 90_000;
 
 const matches = new Map<string, Match>();
 
@@ -98,7 +104,9 @@ async function startMatch(
   };
 
   const embed = buildEmbed(match);
+  const line = challengeLine(match);
   const reply = await interaction.reply({
+    ...(line ? { content: line, allowedMentions: { users: [yellow.id] } } : {}),
     embeds: [embed],
     components: buildColumnButtons(game),
     withResponse: true,

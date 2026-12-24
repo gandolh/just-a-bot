@@ -7,7 +7,7 @@ Button-driven Connect Four on a 7-wide × 6-tall grid, solo against the bot (`/c
 | Command               | Effect                                                                 |
 | --------------------- | ---------------------------------------------------------------------- |
 | `/c4`                 | Play the bot. You are Red and move first; the bot answers each move.   |
-| `/c42 opponent:@user` | Challenge another member. You are Red and move first. You can't challenge yourself or a bot (use `/c4` for that). |
+| `/c42 opponent:@user` | Challenge another member. You are Red and move first. A line above the board notifies them and gives the 90 seconds. You can't challenge yourself or a bot (use `/c4` for that). |
 
 ## How it works
 

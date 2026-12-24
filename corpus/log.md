@@ -1593,7 +1593,7 @@ Four. The code they name was read again before filing. Nothing was built.
 
 - [Task 45](briefs/todo/45-the-slot-machine-pays-back-about-47-percent.md), The slot machine pays back about 47%: the
   slots table was raised, so the machine pays back about 47% of what is bet, up from 28%.
-- [Task 46](briefs/todo/46-a-challenge-to-connect-four-tells-the-other-player.md), waits for its drawing, A
+- [Task 46](briefs/done/46-a-challenge-to-connect-four-tells-the-other-player.md), waits for its drawing, A
   challenge to Connect Four tells the other player: a challenge to Connect Four now notifies the other player with one
   line above the board.
 
@@ -1602,7 +1602,7 @@ Four. The code they name was read again before filing. Nothing was built.
 The owner saw the challenge message today and as proposed on the design board and approved it as drawn, with the line
 "@Mara, @Tudor challenges you to Connect Four. You have 90 seconds for each move." The pictures and their README are in
 `design/46-a-challenge-to-connect-four-tells-the-other-player/`.
-[Task 46](briefs/todo/46-a-challenge-to-connect-four-tells-the-other-player.md) moved from `blocked/` to `todo/` and
+[Task 46](briefs/done/46-a-challenge-to-connect-four-tells-the-other-player.md) moved from `blocked/` to `todo/` and
 names the drawing.
 
 ## [2026-12-24] done | Task 40: /ask keeps waiting when one answer from Wicket breaks off
@@ -1631,3 +1631,8 @@ Three things the builder of tasks 40 to 42 saw and did not change, and what thos
 
 [Task 43](briefs/done/43-names-and-letters-instead-of-codes.md): the footers of Connect Four, trivia and quotes show
 names instead of user ids and stars, and trivia shows accented letters and signs as themselves. Not deployed.
+
+## [2026-12-24] done | Task 46: A challenge to Connect Four tells the other player
+
+[Task 46](briefs/done/46-a-challenge-to-connect-four-tells-the-other-player.md): `/c42` puts one line above the board
+that names both players and notifies the challenged one. Not deployed.

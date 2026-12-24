@@ -5,6 +5,8 @@ export const DISC_R = "🔴";
 export const DISC_Y = "🟡";
 export const DISC_EMPTY = "⚫";
 
+export const TIMEOUT_MS = 90_000;
+
 export interface Match {
   game: C4Game;
   redUserId: string;
@@ -29,6 +31,13 @@ export function sideLabel(match: Match, disc: "R" | "Y"): string {
 export function sideName(match: Match, disc: "R" | "Y"): string {
   if (match.vsBot && disc === "Y") return "🤖 Bot";
   return disc === "R" ? match.redName : match.yellowName;
+}
+
+/** The text above a challenge. Discord notifies nobody for a mention inside an embed. */
+export function challengeLine(match: Match): string | undefined {
+  if (match.vsBot) return undefined;
+  const names = `${userTag(match.yellowUserId)}, ${userTag(match.redUserId)}`;
+  return `${names} challenges you to Connect Four. You have ${TIMEOUT_MS / 1000} seconds for each move.`;
 }
 
 export function currentPlayerId(match: Match): string {

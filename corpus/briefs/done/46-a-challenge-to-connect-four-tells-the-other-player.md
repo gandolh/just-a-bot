@@ -3,7 +3,7 @@
 **Drawing:** design/46-a-challenge-to-connect-four-tells-the-other-player/, approved 2026-12-23. Where a number here and
 the drawing differ, the drawing wins.
 
-**Depends on:** build [task 43](../done/43-names-and-letters-instead-of-codes.md) first: both change the Connect Four view
+**Depends on:** build [task 43](43-names-and-letters-instead-of-codes.md) first: both change the Connect Four view
 and its command.
 
 **Builder:** Sonnet: one line of text, one option and a test.
@@ -76,3 +76,12 @@ All settled. None is open.
 - The message looks like the drawing. The builder's own picture of a real match in a test server lies beside it in the
   outcome note, or the note says that no test server was at hand.
 - The repo's check exits 0. Deploy step: the bot's server, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written and as drawn; the commit's subject ends in `(brief 46)`. `TIMEOUT_MS` moved into `view.ts`, so the
+line and the timer read one number. The `/c42` reply carries the line with `allowedMentions` for the challenged player,
+and neither a move nor the time-out sends `content`, so Discord keeps it. No test server was at hand: there is no
+picture of a real match, and nothing was tried in Discord. Not deployed.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.
