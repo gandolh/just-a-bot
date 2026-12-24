@@ -1657,4 +1657,10 @@ from 28.4%, and a test counts every way a line can fall. Not deployed.
 
 Six advisories name `domutils` up to 4.0.2 and no package above it takes the fix. The owner chose to replace it. A
 29-line layer over the fixed 4.1.2, tried in copies of two docs builds, leaves both audits clean and every built file
-the same. [Task 47](briefs/todo/47-the-docs-build-takes-domutils-through-a-layer-of-our-own.md).
+the same. [Task 47](briefs/done/47-the-docs-build-takes-domutils-through-a-layer-of-our-own.md).
+
+## [2026-12-24] done | Task 47: The docs build takes `domutils` 4.1 through a small layer of our own
+
+[Task 47](briefs/done/47-the-docs-build-takes-domutils-through-a-layer-of-our-own.md): `npm audit` goes from 33 high to
+0 and the built docs are the same byte for byte. The reason, the two steps and the day the layer goes are in
+[decisions-removals.md](wiki/decisions-removals.md). Not deployed: the next deploy carries the new lockfile.

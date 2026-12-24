@@ -95,3 +95,22 @@ All settled. None is open.
   differs is named with its reason, and no page's text differs.
 - A search in the built site opens a hit.
 - `npm run check` exits 0. Nothing deploys on its own.
+
+## Outcome
+
+Built on 2026-12-24, in the commit ending "(brief 47)". Not deployed.
+
+- `npm audit`, with and without dev packages: 33 high before, 0 after. All 33 were the six `domutils` advisories and the
+  packages above it.
+- `npm ls domutils` exits 0 with every user on `./vendor/domutils-compat`. All of them are in `docs-site`: `svgo` (under
+  `cssnano` and `@svgr/webpack`), `html-webpack-plugin`, the blog plugin and the search plugin. The bot uses none.
+- The lockfile, written by npm: `domutils-upstream` 4.1.2 with `dom-serializer` 3.2.0, `domelementtype` 3.0.0 and
+  `domhandler` 6.0.1 added, `domutils` 2.8.0 and `dom-serializer` 1.4.1 under `renderkid` removed. `entities` 9.0.0
+  was there already. The other 1,626 entries are the same. The second `npm install` of step 2 drops one `name` line
+  and the third changes nothing.
+- The docs build exits 0. All 108 files, the search index included, are the same byte for byte. That was compared
+  before the corpus pages of this task were written.
+- A search for "hangman" in the built site opens the Hangman page.
+- knip named `domutils` as unused in the root and got its entry. Prettier and ESLint asked for none.
+- `infrastructure/Dockerfile` copies the folder in before `npm ci`. The same `npm ci --omit=dev` over the same files
+  exits 0 outside an image. No image was built.

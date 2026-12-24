@@ -31,6 +31,7 @@
     "house-style:sync": "node vendor/house-style/bin/sync.mjs"
   },
   "dependencies": {
+    "domutils": "file:./vendor/domutils-compat",
     "tsx": "4.22.3"
   },
   "devDependencies": {
@@ -59,7 +60,8 @@
     },
     "postcss-selector-parser": "^7.1.6",
     "css-what": "^8.1.0",
-    "parse5": "^8.1.1"
+    "parse5": "^8.1.1",
+    "domutils": "$domutils"
   },
   "allowScripts": {
     "@swc/core": false,

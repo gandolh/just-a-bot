@@ -1,6 +1,6 @@
 ---
 summary: Locked tech/design calls with their rejected alternatives and reasons — read before proposing pnpm, a build step, or an ORM-style rewrite.
-updated: 2026-11-11
+updated: 2026-12-24
 ---
 
 # Decisions (locked)
@@ -133,10 +133,10 @@ Consequences worth knowing, since none of them are visible in the diff:
 - The "feature logic free of platform imports" decision above lost its stated
   reason and was formally downgraded rather than quietly kept.
 
-## Removed features
+## Removed features and replaced packages
 
-`/dicetable` (2026-08-27) and `/dnd` + `/post` (2026-10-06) were deleted outright
-rather than shelved. The calls and their follow-ons are in
+`/dicetable` (2026-08-27) and `/dnd` + `/post` (2026-10-06) were deleted outright,
+and `domutils` comes through a layer of our own (2026-12-24). The calls are in
 [decisions-removals.md](decisions-removals.md).
 
 ## `docs/` and `corpus/` both stay, split why vs how

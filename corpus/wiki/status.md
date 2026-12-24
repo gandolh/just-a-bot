@@ -12,7 +12,7 @@ in the checkout). Brief numbering restarted at 01 on 2026-11-02 (see
 [`../log.md`](../log.md), "Briefs reset").
 
 **2026-12-14:** the image runs Node 26.15.0 (brief 28), `satori` 0.64.3 and `zod` 4.6.7 (brief 27, built, not
-deployed yet); `npm audit` reports 0; typedoc dropped on the owner's call, 2026-12-15 (brief 29).
+deployed yet); `npm audit` reports 0 (again since 2026-12-24, brief 47); typedoc dropped on the owner's call, 2026-12-15 (brief 29).
 
 ## By area
 
@@ -106,6 +106,8 @@ signs come out right.
 46, built on 2026-12-24, not deployed: a `/c42` challenge notifies the other player with a line above the board.
 44, built on 2026-12-24, not deployed: `/img card` draws Romanian letters in its own typeface and grows with its text.
 45, built on 2026-12-24, not deployed: `/slots` pays back 47.2% of the bet, up from 28.4%.
+47, built on 2026-12-24, not deployed: the docs build takes `domutils` 4.1.2 through `vendor/domutils-compat/`, with
+every built file the same ([decisions-removals.md](decisions-removals.md)).
 
 ## Next (owner)
 

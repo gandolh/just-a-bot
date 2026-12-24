@@ -17,6 +17,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json ./shared/
 COPY bots/discord/package.json ./bots/discord/
+COPY vendor/domutils-compat ./vendor/domutils-compat
 RUN npm ci --omit=dev
 
 FROM node:26.15.0-alpine AS prod
