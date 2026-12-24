@@ -1621,3 +1621,8 @@ Nothing deploys.
 
 [Task 42](briefs/done/42-the-trade-card-offers-items-from-the-start.md): the first trade card has its item menus, a
 failed trade clears the check marks on the card, and items show their names. Not deployed.
+
+## [2026-12-24] todo | What the ask and trade tasks left
+
+Three things the builder of tasks 40 to 42 saw and did not change, and what those tasks did not try.
+[Todo](todos/what-the-ask-and-trade-tasks-left.md).
