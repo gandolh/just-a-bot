@@ -47,7 +47,7 @@ into a temporary folder without any `.env*` file, `docs-site/` or git-ignored
 state, links the checkout's `node_modules` into it and runs `npm test` there. It
 refuses to run if a `.env*` file reached the copy anyway.
 
-On 2026-11-16 the suites held 119 tests: the game logic (blackjack, Wordle,
+The suites cover the game logic (blackjack, Wordle,
 Connect Four, the hangman word list, RPG trades, the shop, proposals and
 names), reminder parsing and delivery, the shutdown drain, `/ask`'s limits,
 replies and Wicket client, the Jukebox's player, buffer, speaker, formatting

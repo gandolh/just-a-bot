@@ -1679,7 +1679,7 @@ code before it became a brief. Nothing was built.
   the text of /img is drawn in place of an empty box.
 - [Task 51](briefs/done/51-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
-- [Task 52](briefs/todo/52-the-decisions-page-has-room-again.md), The decisions page has room again: the removal of
+- [Task 52](briefs/done/52-the-decisions-page-has-room-again.md), The decisions page has room again: the removal of
   Slack, WhatsApp and dice-activity moves to the removals page, and two stale lines are put right.
 
 ## [2026-12-25] done | Task 48: A refused trade names the item as the card does
@@ -1697,3 +1697,9 @@ stays; its comment and the `/img` manual say what was measured. Not deployed.
 
 [Task 51](briefs/done/51-the-raw-html-parser-moves-to-9-2-2.md): `hast-util-raw` 9.1.0 to 9.2.2, so a raw HTML block
 that ends in text keeps the text in the docs build. The pages read the same. Not deployed.
+
+## [2026-12-25] done | Task 52: The decisions page has room again
+
+[Task 52](briefs/done/52-the-decisions-page-has-room-again.md): "Discord-only" moved word for word from
+[decisions.md](wiki/decisions.md) to [decisions-removals.md](wiki/decisions-removals.md), which leaves 32 free lines.
+The setup page no longer counts the tests, and one `/ask` test says what it tests. Nothing in the bot changed.

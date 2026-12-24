@@ -60,3 +60,17 @@ for the others.
 - `npm run corpus:lint` exits 0, and `corpus/wiki/decisions.md` has at least 25 lines of room.
 - The moved lines are the same lines: `git diff --color-moved` shows them as moved, and none is missing.
 - `npm run check` exits 0.
+
+## Outcome
+
+Built on 2026-12-25, in the commit ending "(brief 52)". Not deployed.
+
+- `corpus/wiki/decisions.md` has 168 body lines of 200, so 32 are free. The section's 33 lines are in
+  `corpus/wiki/decisions-removals.md` as they were: `git diff --color-moved` shows 33 moved out and 33 moved in.
+- The section's last point speaks of a decision "above", which stayed in `decisions.md`. The removals page's opening
+  says so and links to it, since the lines themselves were to stay the same.
+- No link pointed at the heading. Two that sent a reader to `decisions.md` for this removal now go to the removals page:
+  one in `corpus/wiki/overview.md`, one in `docs/common/architecture.md`.
+- The setup page lists what the suites cover, without a number.
+- The test has its new name, and its error is a refusal's: "Wicket answered 401: unknown token". With the withdrawal
+  taken out of `answer.ts` in a copy it fails, and so it does when a refusal is waited out like a lost answer.

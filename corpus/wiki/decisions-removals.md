@@ -1,12 +1,46 @@
 ---
-summary: Features deleted outright rather than shelved — /dicetable (2026-08-27), /dnd and /post (2026-10-06) — with the reasons and the owner's follow-ons, and the one package replaced by a layer of our own, domutils (2026-12-24), with the day the layer goes.
-updated: 2026-12-24
+summary: Bots and features deleted outright rather than shelved — Slack, WhatsApp and dice-activity (2026-08-27, the repo became Discord-only), /dicetable (2026-08-27), /dnd and /post (2026-10-06) — with the reasons and the owner's follow-ons, and the one package replaced by a layer of our own, domutils (2026-12-24), with the day the layer goes.
+updated: 2026-12-25
 ---
 
 # Decisions: removed features and replaced packages
 
 Split out of [decisions.md](decisions.md) on 2026-10-06. Music has its own entry
-in decisions.md.
+in decisions.md. The "Discord-only" section moved here on 2026-12-25, word for word: the decision that its last point
+calls "above" is [in decisions.md](decisions.md#feature-logic-stays-free-of-platform-imports).
+
+## Discord-only — Slack, WhatsApp and dice-activity removed
+
+_2026-08-27_ — `bots/slack`, `bots/whatsapp` and `bots/dice-activity` deleted <!-- stale-ok -->
+(~2,700 lines, 60 tracked files), along with `docs/slack/` <!-- stale-ok --> and
+`shared/src/bot-adapter.ts`. <!-- stale-ok --> Workspaces narrowed to `shared` + `bots/discord`.
+Rejected: keeping Slack (1,209 lines and six docs pages of working features —
+Wordle, Tic-Tac-Toe, reminders, polls, clock), and keeping `dice-activity` on the
+grounds that a Discord voice Activity is arguably part of the Discord surface.
+Reason: only the Discord bot is actually used or maintained, and every other
+workspace was taxing every repo-wide change — the cross-bot abstraction, the
+duplicated game modules, and three sets of docs all had to be kept coherent for
+code nobody ran.
+
+Consequences worth knowing, since none of them are visible in the diff:
+
+- **`shared/src/dice-protocol.ts` stays.** `bots/discord/src/dicetable/` is a <!-- stale-ok -->
+  WebSocket *client* of the Activity app (`link.ts` connects to its `/engine`
+  endpoint), so the wire types are still imported by live code. Deleting the
+  Activity did not make the protocol dead.
+- **`/dicetable` is now a client with no server in this repo.** It degrades
+  cleanly — the command already answers "not configured" when
+  `DICETABLE_ACTIVITY_URL` is unset — so this is a dormant feature, not a broken
+  one. Open thread: [open-questions.md](open-questions.md).
+- **Two workspaces, not one.** `shared/` is kept because it holds code with no <!-- stale-ok -->
+  `discord.js` dependency, including the protocol above. (As of 2026-09-07 there
+  is a third, `docs-site`, and the protocol is gone with `/dicetable`.)
+- **`bots/dice-activity/.env` was deliberately left on disk** — it holds <!-- stale-ok -->
+  `DISCORD_CLIENT_SECRET`, `SESSION_HMAC_KEY` and `ENGINE_AUTH_TOKEN`, is
+  gitignored, and exists nowhere else. Removing it is a manual, irreversible
+  call for the user to make.
+- The "feature logic free of platform imports" decision above lost its stated
+  reason and was formally downgraded rather than quietly kept.
 
 ## `/dicetable` removed — the Activities experiment is concluded
 

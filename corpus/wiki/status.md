@@ -113,6 +113,7 @@ every built file the same ([decisions-removals.md](decisions-removals.md)).
 upload works against a local stand-in; trying it in Discord is open.
 51, built on 2026-12-25, not deployed: `hast-util-raw` 9.2.2 in the docs build, which keeps the text at the end of a raw
 HTML block.
+52, built on 2026-12-25 (docs and one test's name): the decisions page has room for the next decision.
 
 ## Next (owner)
 

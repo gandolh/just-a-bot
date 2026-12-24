@@ -128,11 +128,11 @@ test("an expiring interaction cancels its job, then tells the member", async () 
   ]);
 });
 
-test("Wicket going away mid-wait withdraws the job and answers privately", async () => {
-  const { done, reply, wicket } = run([base, new WicketError("Could not reach Wicket.")]);
+test("a refusal from Wicket mid-wait withdraws the job and answers privately", async () => {
+  const { done, reply, wicket } = run([base, new WicketError("Wicket answered 401: unknown token")]);
   assert.equal((await done).outcome, "failed");
   assert.ok(wicket.log.includes("cancel j1"));
-  assert.deepEqual(reply.calls.slice(1), ["delete", "private: ⚠️ Could not reach Wicket."]);
+  assert.deepEqual(reply.calls.slice(1), ["delete", "private: ⚠️ Wicket answered 401: unknown token"]);
 });
 
 const lost = () => new WicketNoAnswer("Could not reach Wicket.");

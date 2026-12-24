@@ -1,6 +1,6 @@
 ---
 summary: What just-a-bot is: a personal, feature-rich Discord bot in an npm-workspaces repo (bot, shared library, docs site); the orientation page and the map of what lives where.
-updated: 2026-11-05
+updated: 2026-12-25
 ---
 
 # Overview
@@ -14,7 +14,7 @@ and an Instagram `/post` command were hidden for months and deleted on
 
 It *was* a multi-bot monorepo — Slack, WhatsApp and a dice-table voice Activity
 lived here until 2026-08-27, when they were removed to make this a Discord-only
-repo ([decisions.md](decisions.md)). `shared/` stays a separate workspace because
+repo ([decisions-removals.md](decisions-removals.md)). `shared/` stays a separate workspace because
 it holds code with no Discord dependency, and the boundary enforces that.
 
 - **Language/runtime:** TypeScript on Node ≥ 26, run directly via `tsx` (no
