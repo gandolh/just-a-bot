@@ -64,3 +64,12 @@ All settled. None is open.
 - After a failed trade the card shows ⏳ on both sides, and the player who pressed reads the reason.
 - The card and the menus say "Wolf Pelt", and choosing it still offers `wolf-pelt`.
 - `npm run check` exits 0. Deploy step: `server`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written; the commit's subject ends in `(brief 42)`. The first card comes from `buildTradeComponents`, a failed
+trade redraws the card and then tells the presser in private, and the card and menus show item labels. `trade.ts` and
+`world.ts` are unchanged, so two messages still name an item by its code: "no longer has wolf-pelt" after a failed trade,
+and "You don't have wolf-pelt to offer." Not deployed, and not tried in Discord.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.

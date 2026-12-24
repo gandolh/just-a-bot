@@ -1572,7 +1572,7 @@ the tests, the model and the manual say so.
 This repo was read and run on made-up data, and each finding was checked again in the code before it became a brief.
 Nothing was built.
 
-- [Task 42](briefs/todo/42-the-trade-card-offers-items-from-the-start.md), The trade card offers items from the start:
+- [Task 42](briefs/done/42-the-trade-card-offers-items-from-the-start.md), The trade card offers items from the start:
   the first trade card has the item menus, a failed trade redraws the card, and items show by name.
 - [Task 43](briefs/todo/43-names-and-letters-instead-of-codes.md), Names and letters instead of codes in trivia,
   Connect Four and quotes: no raw user ids or stars in embed footers, and trivia shows accented letters.
@@ -1616,3 +1616,8 @@ The owner answered on 2026-12-23: a restart ends the hand and the bet stays gone
 nobody answered. It is play money and restarts are rare. The todo "open bets after a restart" is deleted.
 [Task 41](briefs/done/41-a-restart-keeps-the-bet.md) removed the test and the model config that expected the bet back.
 Nothing deploys.
+
+## [2026-12-24] done | Task 42: The trade card offers items from the start
+
+[Task 42](briefs/done/42-the-trade-card-offers-items-from-the-start.md): the first trade card has its item menus, a
+failed trade clears the check marks on the card, and items show their names. Not deployed.

@@ -99,6 +99,8 @@ done on 2026-11-13, not deployed: `tsx` is a dependency and the image runs
 `Idempotency-Key`, so it gets its first ticket back once Wicket's brief 35 is live.
 40, built on 2026-12-24, not deployed: a waiting `/ask` asks again after a lost answer, five losses in a row end it, and
 no failure leaves the ticket line in the reply.
+42, built on 2026-12-24, not deployed: the first trade card has its item menus, a failed trade clears its check marks,
+and items show their names.
 
 ## Next (owner)
 

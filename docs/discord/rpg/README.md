@@ -269,8 +269,8 @@ Consented, atomic swaps, proposed between two players in the same place.
 3. Any change clears both confirmations.
 4. When both have pressed **✅ Confirm**, the bot checks that each player
    still has the coins and items offered, then swaps everything in one world
-   update. If a check fails, both confirmations clear and the presser is
-   told why.
+   update. If a check fails, both confirmations clear, the check marks on the
+   card go back to waiting, and the presser is told why.
 5. Either player can press **❌ Cancel** at any time.
 
 ## Limits on proposals

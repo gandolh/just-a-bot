@@ -14,6 +14,7 @@ import {
 import { getOrCreateWorld, updateWorld } from "../rpg/world.ts";
 import { makeCharacter } from "./rpg.ts";
 import { startDuel, declineDuel, isDuelExpired, runDuel, type DuelRunResult } from "../rpg/duel.ts";
+import { getItem } from "../rpg/items.ts";
 import { startTrade, adjustCoins, confirmSide, cancelTrade, executeTrade } from "../rpg/trade.ts";
 import type { Character, Trade, TradeOffer } from "../rpg/world.ts";
 import { claimProposalSlot, proposalConflict } from "../rpg/proposals.ts";
@@ -401,42 +402,13 @@ async function postTradeProposal(
   const sent = await interaction.followUp({ embeds: [embed], ephemeral: false });
 
   let tradeId = "";
-  await updateWorld(guildId, (w) => {
+  const world = await updateWorld(guildId, (w) => {
     tradeId = startTrade(w, aId, bId, sent.id, sent.channelId).id;
   });
+  const trade = world.trades[tradeId];
+  if (trade === undefined) throw new Error(`rpg world has no trade ${tradeId}`);
 
-  const rows = [
-    new ActionRowBuilder<ButtonBuilder>().addComponents(
-      new ButtonBuilder()
-        .setCustomId(`rpg:trade:coins:${tradeId}:a:10`)
-        .setLabel("A +10 coins")
-        .setStyle(ButtonStyle.Primary),
-      new ButtonBuilder()
-        .setCustomId(`rpg:trade:coins:${tradeId}:a:-10`)
-        .setLabel("A -10 coins")
-        .setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder()
-        .setCustomId(`rpg:trade:coins:${tradeId}:b:10`)
-        .setLabel("B +10 coins")
-        .setStyle(ButtonStyle.Primary),
-      new ButtonBuilder()
-        .setCustomId(`rpg:trade:coins:${tradeId}:b:-10`)
-        .setLabel("B -10 coins")
-        .setStyle(ButtonStyle.Secondary),
-    ),
-    new ActionRowBuilder<ButtonBuilder>().addComponents(
-      new ButtonBuilder()
-        .setCustomId(`rpg:trade:confirm:${tradeId}:a`)
-        .setLabel("✅ Confirm (A)")
-        .setStyle(ButtonStyle.Success),
-      new ButtonBuilder()
-        .setCustomId(`rpg:trade:confirm:${tradeId}:b`)
-        .setLabel("✅ Confirm (B)")
-        .setStyle(ButtonStyle.Success),
-      new ButtonBuilder().setCustomId(`rpg:trade:cancel:${tradeId}`).setLabel("❌ Cancel").setStyle(ButtonStyle.Danger),
-    ),
-  ];
-  await sent.edit({ embeds: [embed], components: rows });
+  await sent.edit({ embeds: [embed], components: buildTradeComponents(trade, a.inventory, b.inventory) });
 }
 
 async function handleDuelButton(interaction: ButtonInteraction, parts: string[]): Promise<void> {
@@ -564,11 +536,13 @@ async function handleDuelButton(interaction: ButtonInteraction, parts: string[])
   }
 }
 
+const itemLabel = (slug: string) => getItem(slug)?.label ?? slug;
+
 type TradeCard = Pick<Trade, "aId" | "bId" | "aOffer" | "bOffer" | "aConfirmed" | "bConfirmed">;
 
 function tradeColumn(side: "A" | "B", userId: string, name: string | undefined, offer: TradeOffer, confirmed: boolean) {
   const status = confirmed ? "✅" : "⏳";
-  const items = offer.items.length ? offer.items.join(", ") : "none";
+  const items = offer.items.length ? offer.items.map(itemLabel).join(", ") : "none";
   return {
     name: `${status} ${side}${name === undefined ? "" : ` · ${name}`}`,
     value: `<@${userId}>\nCoins: ${offer.coins}\nItems: ${items}`,
@@ -597,7 +571,7 @@ function buildTradeComponents(
 
   if (aItems.length > 0) {
     const options = [...new Set(aItems)].slice(0, 25).map((item) => ({
-      label: item,
+      label: itemLabel(item),
       value: item,
       default: trade.aOffer.items.includes(item),
     }));
@@ -615,7 +589,7 @@ function buildTradeComponents(
 
   if (bItems.length > 0) {
     const options = [...new Set(bItems)].slice(0, 25).map((item) => ({
-      label: item,
+      label: itemLabel(item),
       value: item,
       default: trade.bOffer.items.includes(item),
     }));
@@ -765,14 +739,13 @@ async function handleTradeButton(interaction: ButtonInteraction, parts: string[]
         ],
         components: [],
       });
-    } else if (completionMsg) {
-      await interaction.reply({ content: `Trade failed: ${completionMsg}`, ephemeral: true });
     } else {
       const aChar = updatedWorld.chars[trade.aId];
       const bChar = updatedWorld.chars[trade.bId];
       const embed = buildTradeEmbed(trade, aChar?.name, bChar?.name);
       const components = buildTradeComponents(trade, aChar?.inventory ?? [], bChar?.inventory ?? []);
       await interaction.update({ embeds: [embed], components });
+      if (completionMsg) await interaction.followUp({ content: `Trade failed: ${completionMsg}`, ephemeral: true });
     }
   } else if (action === "cancel") {
     let cancelled = false;
