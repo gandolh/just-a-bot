@@ -61,9 +61,11 @@ Standard rules. Dealer hits on soft 17. Natural blackjack pays 3:2.
 - **Double** — only on first action. Doubles the stake, takes exactly one
   more card, then dealer plays.
 
-Game state lives in an in-memory `Map<messageId, Game>`. **A bot restart
-mid-hand forfeits the bet** — the message remains but its game state is
-gone. Acceptable trade for a hobby bot.
+Game state lives in an in-memory `Map<messageId, Game>`. **A restart ends
+the hand and the bet is gone**: the message remains but its game state does
+not. The same holds for `/blackjack2` and `/dice2`. The ante of an invite
+that nobody answers stays taken until Decline, and a restart loses it too.
+It is play money and restarts are rare, so it stays that way.
 
 Source: [`bots/discord/src/gambling/blackjack.ts`](../../../bots/discord/src/gambling/blackjack.ts).
 

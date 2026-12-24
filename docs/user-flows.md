@@ -42,7 +42,7 @@ stateDiagram-v2
 coins only you see "Not enough coins to double.", and the hand goes on.
 
 **In red, an expired game.** Hands live in the bot's memory, so a restart ends them, and the bet does not come back.
-Whether it should is [an open question for the owner](../corpus/todos/open-bets-after-a-restart.md). What two quick
+It is play money and restarts are rare, so it stays that way. What two quick
 clicks do to a bet is in the [verify-wagers skill](../.claude/skills/verify-wagers/SKILL.md).
 
 Left out: someone else pressing your buttons ("This is not your game."), and a message that Discord refuses.
@@ -85,7 +85,7 @@ stateDiagram-v2
 ```
 
 **Nobody answers.** The invite has no time limit. The challenger's bet stays taken until the opponent presses Accept &
-ante or Decline, and the challenger can't call it off.
+ante or Decline, and the challenger can't call it off. A restart before then loses that bet.
 
 **In red,** a restart takes both bets. Double works as in a hand on your own. The dealer pays each player, and neither
 pays the other.

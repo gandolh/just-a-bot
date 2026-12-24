@@ -1,17 +1,17 @@
 ---
-summary: The genuinely unresolved threads only. One open since 2026-12-22, whether the bets of open hands come back after a restart.
-updated: 2026-12-22
+summary: The genuinely unresolved threads only. None open since 2026-12-23.
+updated: 2026-12-24
 ---
 
 # Open questions
 
-Only genuinely unresolved threads. Delete each the moment it's answered.
+Only genuinely unresolved threads. Delete each the moment it's answered. None is open now.
 
 A question that is **blocked** rather than unanswered does not belong here — it
 is a step in whatever plan unblocks it.
 
-- **Do the bets of open hands come back after a restart?** (2026-12-22, brief 31.) Today they are gone, and the gambling
-  manual calls that acceptable. Both answers are in [the todo](../todos/open-bets-after-a-restart.md).
+The question whether the bets of open hands come back after a restart was answered on 2026-12-23: no. It is play money
+and restarts are rare. A restart ends the hand, and the ante of an invite nobody answers is lost with it.
 
 The `/dnd` and `/post` question was answered on 2026-10-06:
 both are deleted ([decisions.md](decisions.md)).

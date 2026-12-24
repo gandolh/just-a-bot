@@ -59,7 +59,7 @@ deployed yet); `npm audit` reports 0; typedoc dropped on the owner's call, 2026-
   draws a dealt table again from its old Accept and Decline buttons.
 - **The trade card** (2026-12-22, brief 32, not deployed). Each column is headed "A · <name>" and mentions its player
   under the heading. A restart in the middle of a
-  hand waits for the owner ([the todo](../todos/open-bets-after-a-restart.md)).
+  hand loses the bet, and stays that way (the owner, 2026-12-23; brief 41).
   House-style is 1.11.0. The five main flows are drawn in [`docs/user-flows.md`](../../docs/user-flows.md).
 - **Knowledge layers.** Root `CLAUDE.md` points at the corpus; `docs/` is the
   how and ranks last; the code graph is installed for impact queries only
@@ -102,7 +102,6 @@ no failure leaves the ticket line in the reply.
 
 ## Next (owner)
 
-- **Say whether open bets come back after a restart**: [the todo](../todos/open-bets-after-a-restart.md) has both answers.
 - **The Jukebox in production**, in order: seed a `jukebox` user in atrium;
   put `JUKEBOX_ATRIUM_URL`, `JUKEBOX_ATRIUM_USERNAME` and
   `JUKEBOX_ATRIUM_PASSWORD` in the server's `.env` and drop the old

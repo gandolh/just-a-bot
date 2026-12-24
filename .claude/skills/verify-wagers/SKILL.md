@@ -35,10 +35,11 @@ The code of 2026-12-22 broke all of them. Each path was replayed on the real cod
 - **A refused reply (fixed).** The bet was taken, Discord refused the message with the buttons, and there was no hand.
   `execute` of `/blackjack`, `/blackjack2` and `/dice2` now gives the bet back and throws on.
   [Task 37](../../../corpus/briefs/done/37-a-bet-comes-back-when-discord-refuses-the-reply.md).
-- **A restart in the middle of a hand.** The bets are gone. Whether they should come back is the owner's call:
-  [the todo](../../../corpus/todos/open-bets-after-a-restart.md) has both answers.
+- **A restart in the middle of a hand (left as it is).** The bets are gone. The owner said on 2026-12-23 that they stay
+  gone, so `NoBetIsLeftBehind` is no rule for a restart.
 
-`Hand.fixed.cfg`, `Challenge.fixed.cfg` and `Wallet.fixed.cfg` hold with every fix.
+`Hand.fixed.cfg`, `Challenge.fixed.cfg` and `Wallet.fixed.cfg` hold with every fix. Restarts are outside the fixed runs since
+2026-12-24: the first two set `Restarts = FALSE`.
 
 ## Run it
 
@@ -74,15 +75,15 @@ code now gives another wrong number. The test of a fixed finding is a plain test
 
 ## What it covers, and what it doesn't
 
-- `Hand`: one hand, a player with three bets, any order of Hit, Stand and Double, a reply that Discord refuses, a restart
-  at any moment.
+- `Hand`: one hand, a player with three bets, any order of Hit, Stand and Double, a reply that Discord refuses. No run
+  restarts the bot.
 - `Challenge`: one table from the invite on, four bets a player, up to three clicks waiting at once, a dealt 21 for
-  either seat, a restart at any moment.
+  either seat. No run restarts the bot.
 - `Wallet`: two commands that change a balance and one that looks, on a wallet nobody has read yet.
 - A restart is `shutdown()` in `index.ts`: the queued writes land first. A killed process can also lose the last write.
   That is left out.
 - **Payouts are not checked here,** only the bets that are taken. Rules 1 and 3 of brief 31 about payouts were checked
   outside this repo, and the owner has the answer.
 - Left out: `/slots` and `/dice`, where every click is a bet of its own; `/dice2`, whose invite works like the one of `/blackjack2`
-  and has no model; an invite nobody answers, which keeps the challenger's ante (in the todo above); two bots on one
+  and has no model; an invite nobody answers, which keeps the challenger's ante until Decline or a restart; two bots on one
   wallet file.

@@ -1496,7 +1496,7 @@ ways, each replayed in `wagers.replay.test.ts` as an expected failure. Filed: ta
 [35](briefs/done/35-a-blackjack2-table-takes-one-click-at-a-time.md),
 [36](briefs/done/36-the-wallet-keeps-the-copy-that-is-already-in-memory.md) and
 [37](briefs/done/37-a-bet-comes-back-when-discord-refuses-the-reply.md), and
-[a question for the owner](todos/open-bets-after-a-restart.md) about restarts. `docs/user-flows.md` draws the five main
+[a question for the owner](wiki/open-questions.md) about restarts. `docs/user-flows.md` draws the five main
 flows. House-style is 1.11.0. The check runs 5 + 138 tests. Nothing deploys. See
 [briefs/done/31-a-checked-model-of-the-coins-in-a-bet.md](briefs/done/31-a-checked-model-of-the-coins-in-a-bet.md).
 
@@ -1564,7 +1564,7 @@ already gave is picked up. Not deployed. See
 ## [2026-12-23] todo | Tasks 40 and 41, from the owner's answers
 
 [Task 40](briefs/done/40-ask-keeps-waiting-when-one-answer-breaks-off.md): one lost answer from Wicket no longer ends a
-question that waits. [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): a restart in the middle of a hand keeps the bet, and
+question that waits. [Task 41](briefs/done/41-a-restart-keeps-the-bet.md): a restart in the middle of a hand keeps the bet, and
 the tests, the model and the manual say so.
 
 ## [2026-12-23] todo | Tasks 42 to 44 filed: the third improvements sweep
@@ -1583,7 +1583,7 @@ Nothing was built.
 
 - [Task 40](briefs/done/40-ask-keeps-waiting-when-one-answer-breaks-off.md): its line range was past the end of the file,
   and its last rule would have deleted an answer whose second part failed to send. A shown answer now stays.
-- [Task 41](briefs/todo/41-a-restart-keeps-the-bet.md): `Challenge.fixed.cfg` has the same restart lines as
+- [Task 41](briefs/done/41-a-restart-keeps-the-bet.md): `Challenge.fixed.cfg` has the same restart lines as
   `Hand.fixed.cfg`, and both need restarts off, or `NoBetIsLeftBehind` fails.
 
 ## [2026-12-23] todo | Tasks 45 to 46 filed: the third improvements sweep
@@ -1609,3 +1609,10 @@ names the drawing.
 
 [Task 40](briefs/done/40-ask-keeps-waiting-when-one-answer-breaks-off.md): one lost answer no longer ends a question
 that waits, and every way to fail takes the ticket line out of the reply. Not deployed.
+
+## [2026-12-24] done | Task 41: A restart in the middle of a hand keeps the bet
+
+The owner answered on 2026-12-23: a restart ends the hand and the bet stays gone, and so does the ante of an invite
+nobody answered. It is play money and restarts are rare. The todo "open bets after a restart" is deleted.
+[Task 41](briefs/done/41-a-restart-keeps-the-bet.md) removed the test and the model config that expected the bet back.
+Nothing deploys.

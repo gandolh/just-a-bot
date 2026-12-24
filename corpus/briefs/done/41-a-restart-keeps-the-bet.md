@@ -8,7 +8,7 @@
 
 Filed 2026-12-23. The owner's answer, 2026-12-23, to "should a player get their bet back when the bot restarts in the middle
 of a hand?": no, leave it. It is play money and restarts are rare. This is answer A of
-[the todo](../../todos/open-bets-after-a-restart.md).
+a todo, since deleted; the answer is in [open questions](../../wiki/open-questions.md).
 
 ## Decisions
 
@@ -41,3 +41,11 @@ All settled. None is open.
 - No test expects a bet back after a restart, and no page calls it an open question.
 - The skill's runs give the results that `model.json` names, and it is synced as the skill says.
 - `npm run check` exits 0. Deploy step: none.
+
+## Outcome (2026-12-24)
+
+Built; the commit's subject ends in `(brief 41)`. The replay test of a restart and `Hand.today-restart.cfg` are gone, and
+`Hand.fixed.cfg` and `Challenge.fixed.cfg` have `Restarts = FALSE`. `/blackjack2` and `/dice2` had no restart test or
+config of their own. All 16 runs gave the results in `model.json`, and the skill is synced. The corpus has no folder for
+answered todos, so the todo is deleted and the answer is in [open questions](../../wiki/open-questions.md) and the log.
+No decision entry: `decisions.md` is at its page limit. No bot code changed. Deploy step: none.
