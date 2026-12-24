@@ -111,6 +111,8 @@ every built file the same ([decisions-removals.md](decisions-removals.md)).
 48, built on 2026-12-25, not deployed: a refused trade and a refused pick say the item's name, not its code.
 49, built on 2026-12-25, not deployed: the `/img` upload's comment and manual say what was measured. The library's own
 upload works against a local stand-in; trying it in Discord is open.
+51, built on 2026-12-25, not deployed: `hast-util-raw` 9.2.2 in the docs build, which keeps the text at the end of a raw
+HTML block.
 
 ## Next (owner)
 

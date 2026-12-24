@@ -46,3 +46,20 @@ All settled. None is open.
 - A scratch Markdown file with `<div>y` built through the site's own pipeline keeps the `y`. The file isn't committed.
 - The built pages are the same before and after, apart from hashed file names.
 - `npm run check` exits 0.
+
+## Outcome
+
+Built on 2026-12-25, in the commit ending "(brief 51)". Not deployed.
+
+- The corpus pins neither package. The root override of `parse5` to 8 stays, for the others that still ask for 7.
+- `npm update hast-util-raw` moved one entry of the lockfile, 9.1.0 to 9.2.2, and one package on disk. `npm ls
+  hast-util-raw` exits 0 and `npm audit` is still at 0.
+- A page that ends in `<div>y`, built through the site's own pipeline: an empty `div` before, `<div>y` after. The page
+  wasn't committed.
+- **The built pages are not the same byte for byte, and they read the same.** Both builds from a clean cache, 108 files
+  each: 41 are the same, the search index among them, and 18 differ in the hashes of script names only. The runtime
+  script differs in its table of those hashes. The other 48 are 24 pages with a table and their 24 scripts: the old
+  parser put a run of blank lines in front of each table, and 9.2.2 doesn't. Without those blank lines (and the
+  minifier's one-letter names) they are the same.
+- In a browser at 1280 and 390 pixels wide, all 24 pages have the same words, the same height and the same picture
+  before and after.

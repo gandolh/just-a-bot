@@ -1677,7 +1677,7 @@ code before it became a brief. Nothing was built.
   library: the reason for our own image upload is checked on Node 26 and written down.
 - [Task 50](briefs/blocked/50-a-card-draws-its-emoji.md), waits for its drawing, A card draws its emoji: an emoji in
   the text of /img is drawn in place of an empty box.
-- [Task 51](briefs/todo/51-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
+- [Task 51](briefs/done/51-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
 - [Task 52](briefs/todo/52-the-decisions-page-has-room-again.md), The decisions page has room again: the removal of
   Slack, WhatsApp and dice-activity moves to the removals page, and two stale lines are put right.
@@ -1692,3 +1692,8 @@ code before it became a brief. Nothing was built.
 [Task 49](briefs/done/49-the-upload-says-why-it-goes-around-the-library.md): against a local stand-in, the library's
 upload was answered on Node 24 and on Node 26, so the hang behind our own upload wasn't seen again. Our own upload
 stays; its comment and the `/img` manual say what was measured. Not deployed.
+
+## [2026-12-25] done | Task 51: The raw HTML parser moves to 9.2.2
+
+[Task 51](briefs/done/51-the-raw-html-parser-moves-to-9-2-2.md): `hast-util-raw` 9.1.0 to 9.2.2, so a raw HTML block
+that ends in text keeps the text in the docs build. The pages read the same. Not deployed.
