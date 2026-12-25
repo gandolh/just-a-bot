@@ -3,6 +3,7 @@
 A Discord bot with gambling games, a shared multiplayer RPG world, and a
 steady drip of smaller features.
 
+- [Every command](commands.md), with its options.
 - [Architecture](architecture.md) — interaction routing, button prefixes,
   Discord-specific data paths.
 - [Setup](setup.md) — env vars, gateway intents, registering slash commands, running the bot, data dirs.

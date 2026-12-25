@@ -9,12 +9,9 @@ How each image and sample in the main README was made, so the next refresh is a 
 
 The `/slots` reply in the README is text, made the same way.
 
-All three were checked against the code on 2026-11-16 and still match it: the routing and the two timers in `index.ts` are as drawn, and since 2026-10-09 the card template, `/coins` and `/slots` have changed only in formatting.
-
-Checked again on 2026-12-07, and kept. Since 2026-11-16, `index.ts` gained only the bounded cache options on the `Client` (brief 21), and the other files lost their comments. The routing, the timers, the card template, `/coins` and `/slots` are unchanged, and the README's command table still matches every name and description in `commands/`.
-
-`img-card.webp` checked on 2026-12-24 against the card drawn with the fuller Inter files, and kept: the same text in the
-same two lines and the same size, with letters a pixel apart at most.
+Checked on 2026-12-25 against `main`: the routing and the timers are as drawn, the card's text sits in the same two lines,
+and the `/slots` reply in the README is a new run, because its first line's wording had changed. The table in
+[discord/commands.md](../discord/commands.md) was compared with every name, option and description in the registry.
 
 ## Running a handler outside Discord
 
@@ -36,7 +33,7 @@ await coins.execute(stub('add', { amount: 1000 }));
 await slots.execute(stub(null, { bet: 50 }));
 ```
 
-Each run spins anew. The README shows one real run that hit a winning line.
+Both sit in the `commands` map of `commands/index.ts`. Each run spins anew. The README shows the sixth spin of one run, the first that won more than its bet.
 
 For the card, render it the way `commands/img.ts` does before uploading:
 

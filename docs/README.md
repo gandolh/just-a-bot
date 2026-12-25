@@ -16,6 +16,7 @@ If you are an agent orienting in this repo, start at [corpus/index.md](../corpus
 | [common/architecture.md](common/architecture.md) | The three workspaces, the no-build runtime, the source layout, JSON persistence |
 | [user-flows.md](user-flows.md) | Five charts: a hand of blackjack, a challenge, a Mafia game, the RPG's day, a song on the jukebox |
 | [discord/README.md](discord/README.md) | The bot's feature index |
+| [discord/commands.md](discord/commands.md) | Every slash command with its options, and a link to its guide |
 | [discord/setup.md](discord/setup.md) | Token and env vars, the Jukebox's variables, registering commands, running, the data files |
 | [discord/architecture.md](discord/architecture.md) | Interaction routing, button prefixes, where each feature keeps its state |
 | [images/](images/shots.md) | The images used in the main README, and how each was made |
@@ -45,5 +46,5 @@ The split mirrors the source tree. Anything Discord-specific lives under `discor
 
 ## Going deeper
 
-- Docs site: renders these pages under "Manual" and the corpus wiki beside them. It is built from [`docs-site/`](../docs-site/) with `npm run docs -w @bots/docs-site` into `docs-site/dist/`, and is set up for `/just-a-bot/docs/` on the owner's server but not deployed yet.
+- Docs site: renders these pages under "Manual" and the corpus wiki beside them. It is built from [`docs-site/`](../docs-site/) with `npm run docs -w @bots/docs-site` into `docs-site/dist/` and is served at `/just-a-bot/docs/`.
 - Project wiki: [corpus/index.md](../corpus/index.md), with decisions, status, the glossary and the work log.
