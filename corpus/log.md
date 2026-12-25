@@ -1714,3 +1714,7 @@ The setup page no longer counts the tests, and one `/ask` test says what it test
 [Task 50](briefs/done/50-a-card-draws-its-emoji.md): `/img card` and `/img meme` draw an emoji as Discord's Twemoji
 picture, read from the installed package. A picture without emoji is the same byte for byte. The image grows by 19 MB;
 the reason is in [decisions.md](wiki/decisions.md). Not deployed.
+
+## [2026-12-25] todo | What the emoji task left
+
+Three small things noticed while task 50 was built. See [the todo](todos/what-the-emoji-task-left.md).
