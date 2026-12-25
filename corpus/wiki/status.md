@@ -7,7 +7,7 @@ updated: 2026-12-25
 
 Production runs the 2026-10-07 container. `npm run check` is the gate since
 brief 18 (2026-11-11): typecheck, lint, format, conventions, and the tests
-through `npm run test:clean` (186 of the bot and 5 of `shared` on 2026-12-25), in a copy without the `.env` (never `npm test`
+through `npm run test:clean` (203 of the bot and 5 of `shared` on 2026-12-25), in a copy without the `.env` (never `npm test`
 in the checkout). Brief numbering restarted at 01 on 2026-11-02 (see
 [`../log.md`](../log.md), "Briefs reset").
 
@@ -114,6 +114,8 @@ upload works against a local stand-in; trying it in Discord is open.
 51, built on 2026-12-25, not deployed: `hast-util-raw` 9.2.2 in the docs build, which keeps the text at the end of a raw
 HTML block.
 52, built on 2026-12-25 (docs and one test's name): the decisions page has room for the next decision.
+50, built on 2026-12-25, not deployed: `/img card` and `/img meme` draw emoji as Discord's Twemoji pictures, which adds
+19 MB to the image ([decisions.md](decisions.md)).
 
 ## Next (owner)
 

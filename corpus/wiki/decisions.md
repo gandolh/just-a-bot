@@ -153,6 +153,14 @@ hit by two callers at once. _2026-11-05_: built (brief 14). Wicket asks Ollama
 Cloud only since the owner's call of 2026-11-04, so there is no small model to
 fall back on: a cloud failure fails the question.
 
+## Emoji on `/img` pictures are Twemoji files, not a font
+
+_2026-12-25_ — `/img` draws an emoji from the SVG files of `@discordapp/twemoji`, read from the installed package.
+Rejected: an emoji font, which gives outlines in one colour and splits flags and families into their parts, and
+fetching each picture when it is needed, which would make a card wait on another server.
+Reason: Discord shows the same drawings in the chat, so the card matches the message above it.
+Cost accepted: 19 MB more in the image.
+
 ## The house style, formatted and checked
 
 _2026-11-10, owner; built 2026-11-11_ — The code follows the estate's house

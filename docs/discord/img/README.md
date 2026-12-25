@@ -31,7 +31,8 @@ require a DOM, a browser, or a build step.
 [@resvg/resvg-js](https://github.com/yisibl/resvg-js) rasterizes the SVG
 to a PNG buffer using Rust's `resvg` library via a native Node.js addon.
 
-Total footprint: ~10 MB of dependencies. Render time: ~100 ms. No Chromium
+Total footprint: ~10 MB of dependencies, and 19 MB on disk for the
+[emoji pictures](#emoji). Render time: ~100 ms. No Chromium
 download required. Ships a prebuilt native binary for `linux-x64-gnu`
 (the target platform for the bot).
 
@@ -51,7 +52,7 @@ no-build-step rationale.
 memeTemplate(props) → plain object tree
   ↓
 renderToPng(tree, { width, height })
-  ↓  satori → SVG string
+  ↓  satori → SVG string, with a Twemoji picture for each emoji
   ↓  Resvg  → PNG buffer
 editReplyWithImage(interaction, buf, 'meme.png')
   ↓  PATCH the deferred reply with global fetch, one retry
@@ -77,6 +78,7 @@ until someone tries the library's in Discord.
 | PNG renderer | [`bots/discord/src/img/render.ts`](../../../bots/discord/src/img/render.ts) |
 | Font loading | [`bots/discord/src/img/fonts.ts`](../../../bots/discord/src/img/fonts.ts) |
 | Bundled fonts | [`bots/discord/src/img/fonts/`](../../../bots/discord/src/img/fonts/) |
+| Emoji pictures | [`bots/discord/src/img/emoji.ts`](../../../bots/discord/src/img/emoji.ts) |
 | Upload to the deferred reply | [`bots/discord/src/img/upload.ts`](../../../bots/discord/src/img/upload.ts) |
 | Meme template | [`bots/discord/src/img/templates/meme.ts`](../../../bots/discord/src/img/templates/meme.ts) |
 | Card template | [`bots/discord/src/img/templates/card.ts`](../../../bots/discord/src/img/templates/card.ts) |
@@ -124,11 +126,29 @@ python3 -m fontTools.subset Inter-Regular.ttf --output-file=out.ttf \
   --unicodes="U+0020-024F,U+02B0-036F,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-2199,U+2212,U+FEFF"
 ```
 
-That covers the Latin alphabets of Europe, Romanian among them. No font here has emoji: one in a title or body is
-drawn as an empty box. `Anton-Regular.ttf` comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/anton).
+That covers the Latin alphabets of Europe, Romanian among them. No font here has emoji: those are
+[pictures](#emoji). `Anton-Regular.ttf` comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/anton).
 
 License texts, beside the files: [Inter](../../../bots/discord/src/img/fonts/LICENSE-Inter.txt),
 [Anton](../../../bots/discord/src/img/fonts/OFL-Anton.txt).
+
+## Emoji
+
+Satori asks for each emoji that no font has, and `emoji.ts` answers with its drawing from
+[Twemoji](https://github.com/discord/twemoji), the set Discord shows in the chat. The drawings are the SVG files of the
+package `@discordapp/twemoji`, pinned to 17.0.3 and read from the disk. No request leaves the bot for one.
+
+| Pictures | License |
+| --- | --- |
+| Twemoji graphics, by Twitter, Inc. and other contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+- A flag, a family and an emoji with a skin tone are one picture each. An emoji looks the same with and without its
+  variation selector (U+FE0F).
+- An emoji that the set doesn't have stays an empty box. So do single flag letters such as 🇱 🇴 🇱: satori puts them
+  together before it asks, and gets no flag. A single one can also turn a flag after it into a box.
+- ©, ® and ™ come from the fonts even when a phone sends them as emoji. Twemoji draws them in a dark grey that a card's
+  background hides. Other dark ones (✔️, ✖️, 🖤) are drawn as they are and are hard to see there.
+- A text full of emoji takes longer: 40 of them about 100 ms, 420 (every character that `/img card` accepts) about 2 s.
 
 ## Cross-feature hooks
 

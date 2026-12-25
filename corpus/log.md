@@ -1675,7 +1675,7 @@ code before it became a brief. Nothing was built.
   card does: two trade messages say an item's name in place of its code.
 - [Task 49](briefs/done/49-the-upload-says-why-it-goes-around-the-library.md), The upload says why it goes around the
   library: the reason for our own image upload is checked on Node 26 and written down.
-- [Task 50](briefs/todo/50-a-card-draws-its-emoji.md), waits for its drawing, A card draws its emoji: an emoji in
+- [Task 50](briefs/done/50-a-card-draws-its-emoji.md), waits for its drawing, A card draws its emoji: an emoji in
   the text of /img is drawn in place of an empty box.
 - [Task 51](briefs/done/51-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
@@ -1706,5 +1706,11 @@ The setup page no longer counts the tests, and one `/ask` test says what it test
 
 ## [2026-12-25] unblocked | Task 50: the owner's yes to the drawing
 
-[Task 50](briefs/todo/50-a-card-draws-its-emoji.md) is free to build. The pictures and their README are in
+[Task 50](briefs/done/50-a-card-draws-its-emoji.md) is free to build. The pictures and their README are in
 `design/50-a-card-draws-its-emoji/`. Moved from `blocked/` to `todo/`.
+
+## [2026-12-25] done | Task 50: A card draws its emoji
+
+[Task 50](briefs/done/50-a-card-draws-its-emoji.md): `/img card` and `/img meme` draw an emoji as Discord's Twemoji
+picture, read from the installed package. A picture without emoji is the same byte for byte. The image grows by 19 MB;
+the reason is in [decisions.md](wiki/decisions.md). Not deployed.
