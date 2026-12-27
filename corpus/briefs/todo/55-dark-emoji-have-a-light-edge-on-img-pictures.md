@@ -1,6 +1,7 @@
 # Task 55: Dark emoji have a light edge on the pictures of /img
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/55-dark-emoji-have-a-light-edge-on-img-pictures/, approved 2026-12-27. Where a number here and the
+drawing differ, the drawing wins.
 
 **Depends on:** 54, which changes the same file.
 
@@ -61,13 +62,19 @@ All settled. None is open.
 
 ## What to do
 
-1. A failing test: a card with ✔️ alone in its body has pixels of the edge's colour, which the body's own text doesn't
-   have.
-2. The list and the edge.
+1. A failing test: a card with an empty title and ✔️ in its body has pixels of the edge's colour, and none today. The
+   edge has the title's own colour, so a card with a title has such pixels already. ✔️ at body size gives only about 14
+   exact pixels: test for more than 0.
+2. The list and the edge. The rule that made the list counts on every colour of the card's background: on `#0f3460`
+   alone, 💯 and 65 emoji with the darkest skin tone would pass it too. 🪮 has a part with a line colour of its own and
+   no fill: the copy underneath drops the drawing's own fill and line colours but keeps `fill="none"`, or that part gets
+   no edge.
 3. Draw the three pictures of the drawing and look at them at the size Discord shows them.
 
 ## Acceptance
 
+- The built page or picture is captured beside the pictures in
+  `design/55-dark-emoji-have-a-light-edge-on-img-pictures/`, and the outcome names every difference.
 - The built pictures are captured beside the drawing's, and the outcome names every difference.
 - A card with ❤️, 🎉 and a flag is the same picture before and after, byte for byte.
 - `bots/discord/src/img/render.test.ts` and the tests that exist in `bots/discord/src/img/emoji.test.ts` pass

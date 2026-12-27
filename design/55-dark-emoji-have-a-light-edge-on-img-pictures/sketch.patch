@@ -1,0 +1,29 @@
+diff --git a/bots/discord/src/img/emoji.ts b/bots/discord/src/img/emoji.ts
+index 3cc35f9..86819c5 100644
+--- a/bots/discord/src/img/emoji.ts
++++ b/bots/discord/src/img/emoji.ts
+@@ -16,7 +16,23 @@ for (const sign of ["a9", "ae", "2122"]) files.delete(sign);
+ export async function emojiPicture(emoji: string): Promise<string | undefined> {
+   const file = files.get(keyOf(Array.from(emoji, (character) => character.codePointAt(0)?.toString(16) ?? "")));
+   if (!file) return undefined;
+-  return `data:image/svg+xml;base64,${await readFile(new URL(file, dir), "base64")}`;
++  const svg = await readFile(new URL(file, dir), "utf8");
++  return `data:image/svg+xml;base64,${Buffer.from(dark.has(file) ? withEdge(svg) : svg).toString("base64")}`;
++}
++
++// Nine tenths of each of these is below 2:1 on a card's background. Flags and people's skin tones stay out.
++const dark = new Set(
++  "🐃 🐈‍⬛ 🐜 🐦‍⬛ 🐾 👣 👾 💣 💲 📞 📿 🔙 🔚 🔛 🔜 🔝 🕶 🕷 🖤 🟰 🪮 🪾 ▪ ◼ ◾ ♟ ♠ ♣ ⚫ ✔ ✖ ✴ ➕ ➖ ➗ ➰ ⬛ 〰"
++    .split(" ")
++    .map((emoji) => files.get(keyOf(Array.from(emoji, (character) => character.codePointAt(0)?.toString(16) ?? "")))),
++);
++
++/** The drawing with a light edge: its own shapes once more underneath, in a line that shows 2 units around them. */
++function withEdge(svg: string): string {
++  const shapes = svg.slice(svg.indexOf(">") + 1, svg.lastIndexOf("</svg>"));
++  const under = shapes.replace(/ (fill|stroke)="(?!none)[^"]*"/g, "");
++  const line = 'fill="#e2e8f0" stroke="#e2e8f0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
++  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 40 40"><g ${line}>${under}</g>${shapes}</svg>`;
+ }
+ 
+ const characters = new Intl.Segmenter(undefined, { granularity: "grapheme" });

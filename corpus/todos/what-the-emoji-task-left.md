@@ -8,7 +8,7 @@ status: promoted
 
 Promoted on 2026-12-27 to [task 53](../briefs/done/53-a-card-full-of-emoji-doesnt-hold-the-bot-up.md), [task
 54](../briefs/done/54-a-flag-letter-on-its-own-is-always-drawn.md) and [task
-55](../briefs/blocked/55-dark-emoji-have-a-light-edge-on-img-pictures.md) (waits for its drawing).
+55](../briefs/todo/55-dark-emoji-have-a-light-edge-on-img-pictures.md).
 
 Noticed by the builder of [task 50](../briefs/done/50-a-card-draws-its-emoji.md). The first was measured, the second drawn, the
 third seen in pictures.
