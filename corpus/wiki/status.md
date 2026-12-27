@@ -118,6 +118,8 @@ HTML block.
 19 MB to the image ([decisions.md](decisions.md)).
 53, built on 2026-12-27, not deployed: `/img` draws its picture beside the bot's own thread, so a card full of emoji
 holds nothing up.
+54, built on 2026-12-27, not deployed: single flag letters are always drawn on `/img` pictures, and no longer spoil the
+flag after them.
 
 ## Next (owner)
 

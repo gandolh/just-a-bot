@@ -57,3 +57,25 @@ All settled. None is open.
 - A card without emoji, one with three emoji and one with a flag are the same picture before and after, byte for byte.
 - The tests that exist in `bots/discord/src/img/emoji.test.ts` pass unchanged, the flag of no country among them.
 - `npm run check` exits 0.
+
+## Outcome
+
+Built on 2026-12-27, in the commit ending "(brief 54)". Not deployed, and not tried in Discord.
+
+- **The mixed card** (title "🇱 🇴 🇱 🇮🇹 pizza 🍕", body "🇦 or 🇧? 🇷🇴 and 🇫🇷 🎉 say 🇨, 🇽🇽 says 👍🏽 ↔ 🇱🇮🇹 🇿"): L, O and L as
+  white letters on blue, the flag of Italy and the pizza in the title. In the body A, B, the flags of Romania and
+  France, the party popper, C, the box of 🇽🇽, the thumb with its skin tone, the font's arrow, the flag of Liechtenstein
+  (🇱🇮🇹 without spaces is that flag and a T, before and after), T and Z. Before, L, O, L, A, B, C and Z were boxes, and
+  Italy was a box and a T.
+- **The mixed meme** (top "🇴 🇰 😂 🇯🇵", bottom "🇬 🇩🇪 🚀 ship 🇮 🇹"): O, K, the laughing face and the flag of Japan
+  above, G, the flag of Germany, the rocket, SHIP, I and T below. Before, the five letters were boxes, and Germany was a
+  box and an E.
+- **Handing over the pictures wasn't enough for a letter in front of a flag.** Satori breaks lines with a library that
+  counts flag letters across a space, so in 🇱 🇮🇹 it takes L and I for a pair and cuts the flag between I and T.
+  `withFlags` in `emoji.ts` puts a zero-width space in front of such a flag, which starts the count again; all three
+  fonts have it, with no width. Of 4,000 invented texts of letters, flags, words and signs, 26 had a flag cut in two
+  before and none has now.
+- **Ten pictures are the same byte for byte** before and after, the card without emoji, the one with three and the one
+  with a flag among them.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.

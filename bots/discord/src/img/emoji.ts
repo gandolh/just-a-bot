@@ -18,3 +18,39 @@ export async function emojiPicture(emoji: string): Promise<string | undefined> {
   if (!file) return undefined;
   return `data:image/svg+xml;base64,${await readFile(new URL(file, dir), "base64")}`;
 }
+
+const characters = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+const startsWithFlagLetter = /^\p{Regional_Indicator}/u;
+const loneLetterBeforeFlag =
+  /(?<!\p{Regional_Indicator})((?:\p{Regional_Indicator}{2})*\p{Regional_Indicator}\s+)(?=\p{Regional_Indicator}{2})/gu;
+
+const isElement = (part: unknown): part is { props?: { children?: unknown } } =>
+  typeof part === "object" && part !== null;
+
+function mapTexts(part: unknown, change: (text: string) => string): unknown {
+  if (typeof part === "string") return change(part);
+  if (Array.isArray(part)) return part.map((child) => mapTexts(child, change));
+  if (!isElement(part)) return part;
+  return { ...part, props: { ...part.props, children: mapTexts(part.props?.children, change) } };
+}
+
+/**
+ * The drawings of a tree's flags and single flag letters, by the piece of text each one stands for, and the tree to
+ * draw them in. Satori pairs up letters that stand apart, so it can't be left to ask for them.
+ */
+export async function withFlags(tree: unknown): Promise<{ tree: unknown; pictures: Record<string, string> }> {
+  const flags = new Set<string>();
+  const ready = mapTexts(tree, (text) => {
+    for (const { segment } of characters.segment(text)) if (startsWithFlagLetter.test(segment)) flags.add(segment);
+    // Satori's line breaker counts the letters across a space too, and would cut the flag in two. A zero-width space
+    // starts the count again.
+    return text.replace(loneLetterBeforeFlag, "$1\u200B");
+  });
+
+  const pictures: Record<string, string> = {};
+  for (const flag of flags) {
+    const picture = await emojiPicture(flag);
+    if (picture) pictures[flag] = picture;
+  }
+  return { tree: ready, pictures };
+}

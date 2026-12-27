@@ -78,3 +78,37 @@ for (const { name, emoji } of missing) {
     assert.ok((beside.get("#da2f47") ?? 0) > 20, "the popcorn is drawn");
   });
 }
+
+const LETTER = "#3b88c3";
+const BODY = "#94a3b8";
+
+/** How many pixels of a card with nothing but these two texts have each colour. */
+const cardOf = (title: string, body: string) => coloursOf(renderToPng(cardTemplate({ title, body }), { width: 600 }));
+
+test("flag letters that stand apart are all drawn", async () => {
+  const [l, o, lol] = [await cardOf("🇱", ""), await cardOf("🇴", ""), await cardOf("🇱 🇴 🇱", "")];
+  assert.equal(lol.get(TITLE) ?? 0, 0, "no box");
+  const [drawn, wanted] = [lol.get(LETTER) ?? 0, 2 * (l.get(LETTER) ?? 0) + (o.get(LETTER) ?? 0)];
+  assert.ok(Math.abs(drawn - wanted) < wanted * 0.05, `${drawn} pixels of letters, three alone have ${wanted}`);
+});
+
+test("a flag letter leaves the flag after it whole", async () => {
+  const found = await cardOf("🇱 🇮🇹", "");
+  for (const colour of [LETTER, "#009246", "#ce2b37"]) assert.ok((found.get(colour) ?? 0) > 20, `${colour} is there`);
+  assert.equal(found.get(TITLE) ?? 0, 0, "no box");
+
+  const twice = await cardOf("🇱 🇮🇹 🇴 🇫🇷", "");
+  assert.equal(twice.get(TITLE) ?? 0, 0, "no box with two letters and two flags either");
+});
+
+test("a flag letter in the title and another in the body are both drawn", async () => {
+  const [alone, both] = [await cardOf("🇨", ""), await cardOf("🇨", "🇩")];
+  assert.equal(both.get(TITLE) ?? 0, 0, "no box in the title");
+  assert.equal(both.get(BODY) ?? 0, 0, "no box in the body");
+  assert.ok((both.get(LETTER) ?? 0) > (alone.get(LETTER) ?? 0) + 20, "the body's letter is there");
+});
+
+test("an arrow that a font has stays with the font, beside a flag letter too", async () => {
+  const found = await cardOf("↔", "🇩 🇪");
+  assert.ok((found.get(TITLE) ?? 0) > 20, "the arrow has the title's colour");
+});

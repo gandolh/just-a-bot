@@ -141,14 +141,16 @@ Satori asks for each emoji that no font has, and `emoji.ts` answers with its dra
 [Twemoji](https://github.com/discord/twemoji), the set Discord shows in the chat. The drawings are the SVG files of the
 package `@discordapp/twemoji`, pinned to 17.0.3 and read from the disk. No request leaves the bot for one.
 
+Flags and single flag letters (🇱 🇴 🇱) are handed to satori before it asks. It joins all missing emoji of a picture into
+one text first, so letters that stand apart would become a flag.
+
 | Pictures | License |
 | --- | --- |
 | Twemoji graphics, by Twitter, Inc. and other contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 - A flag, a family and an emoji with a skin tone are one picture each. An emoji looks the same with and without its
   variation selector (U+FE0F).
-- An emoji that the set doesn't have stays an empty box. So do single flag letters such as 🇱 🇴 🇱: satori puts them
-  together before it asks, and gets no flag. A single one can also turn a flag after it into a box.
+- An emoji that the set doesn't have stays an empty box. So do two flag letters side by side that name no country.
 - ©, ® and ™ come from the fonts even when a phone sends them as emoji. Twemoji draws them in a dark grey that a card's
   background hides. Other dark ones (✔️, ✖️, 🖤) are drawn as they are and are hard to see there.
 - A text full of emoji takes longer: 40 of them about 100 ms, 420 (every character that `/img card` accepts) about 2 s.
