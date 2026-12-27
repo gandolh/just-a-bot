@@ -80,3 +80,26 @@ All settled. None is open.
 - `bots/discord/src/img/render.test.ts` and the tests that exist in `bots/discord/src/img/emoji.test.ts` pass
   unchanged.
 - `npm run check` exits 0.
+
+## Outcome
+
+Built on 2026-12-27, in the commit ending "(brief 55)". Not deployed, and not tried in Discord.
+
+- **The pictures beside the drawing's.** The card, the classic meme and the sheet of all 38 were drawn again and laid
+  beside the three proposed pictures. No difference can be seen. The approved sketch, run on the same three, gives the same
+  files as the built code, byte for byte. The drawing's own files are WebP, which rounds
+  colours: once the built pictures are saved as WebP too, no colour value is more than 20 steps of 255 away. The brown
+  and the dark red meme, which the drawing doesn't show, were looked at too: ✖️ and 🐈‍⬛ stand out on both.
+- **Only the 38 changed.** Of the set's 4,009 drawings, `emojiPicture` gives another picture for exactly these 38. Six
+  pictures without one of them are the same byte for byte before and after: a card with ❤️, 🎉 and the flag of Italy, one
+  without emoji, one with thirty emoji, one with dark skin tones, flags and flag letters, one with signs and boxes, and a
+  meme.
+- **The rule makes this list.** A script went through the whole set again, with 21 colours along the card's background.
+  Besides the 38, only the flag of Europe, ©, ® and ™ pass it. On `#0f3460` alone, 68 more would.
+- **The comb.** Its shine is a line with a colour of its own. With that colour left in the copy underneath, a part of the
+  edge would be grey, and a test holds that it isn't. Keeping `fill="none"` makes no difference in the picture today,
+  because the line lies on the comb's dark body. It is kept as decided.
+- **A card full of dark emoji takes longer to draw:** 420 of them 2.3 to 3.4 seconds, against 2.2 to 2.6 before, on a busy
+  laptop. Since task 53 that happens on a thread of the library's own.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.

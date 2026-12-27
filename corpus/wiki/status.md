@@ -120,6 +120,7 @@ HTML block.
 holds nothing up.
 54, built on 2026-12-27, not deployed: single flag letters are always drawn on `/img` pictures, and no longer spoil the
 flag after them.
+55, built on 2026-12-27, not deployed: 38 nearly black emoji, such as ✔️ and 🖤, have a light edge on `/img` pictures.
 
 ## Next (owner)
 

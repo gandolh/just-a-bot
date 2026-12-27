@@ -152,7 +152,10 @@ one text first, so letters that stand apart would become a flag.
   variation selector (U+FE0F).
 - An emoji that the set doesn't have stays an empty box. So do two flag letters side by side that name no country.
 - ©, ® and ™ come from the fonts even when a phone sends them as emoji. Twemoji draws them in a dark grey that a card's
-  background hides. Other dark ones (✔️, ✖️, 🖤) are drawn as they are and are hard to see there.
+  background hides.
+- 38 nearly black emoji, such as ✔️, ✖️ and 🖤, have a thin light edge in the title's colour, on a card and on every
+  meme. The list is in `emoji.ts`, with the rule that made it. Every other emoji is drawn as it is, dark flags and dark
+  skin tones too.
 - A text full of emoji takes longer: 40 of them about 100 ms, 420 (every character that `/img card` accepts) about 2 s.
   The bot itself is held up for about 30 ms of that.
 

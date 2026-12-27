@@ -1729,7 +1729,7 @@ code before it became a brief. Nothing was built.
   up: /img draws its picture beside the bot's own thread, so nothing waits for it.
 - [Task 54](briefs/done/54-a-flag-letter-on-its-own-is-always-drawn.md), A flag letter on its own is always drawn: a
   single flag letter on a card is drawn whatever stands beside it, and no longer spoils a flag after it.
-- [Task 55](briefs/todo/55-dark-emoji-have-a-light-edge-on-img-pictures.md), waits for its drawing, Dark emoji have
+- [Task 55](briefs/done/55-dark-emoji-have-a-light-edge-on-img-pictures.md), waits for its drawing, Dark emoji have
   a light edge on the pictures of /img: ✔️, ✖️, 🖤 and 35 other dark emoji have a light edge on a card and a meme.
 
 ## [2026-12-27] done | Task 53: A card full of emoji doesn't hold the bot up
@@ -1746,5 +1746,11 @@ keeps satori's line breaker from cutting it in two. Other pictures are the same 
 
 ## [2026-12-27] unblocked | Task 55: the owner's yes to the drawing
 
-[Task 55](briefs/todo/55-dark-emoji-have-a-light-edge-on-img-pictures.md) is free to build. The pictures, their README
+[Task 55](briefs/done/55-dark-emoji-have-a-light-edge-on-img-pictures.md) is free to build. The pictures, their README
 and the sketch are in `design/55-dark-emoji-have-a-light-edge-on-img-pictures/`. Moved from `blocked/` to `todo/`.
+
+## [2026-12-27] done | Task 55: Dark emoji have a light edge on the pictures of /img
+
+[Task 55](briefs/done/55-dark-emoji-have-a-light-edge-on-img-pictures.md): 38 nearly black emoji, ✔️, ✖️ and 🖤 among
+them, have a thin light edge on a card and on the three memes. It is made from the drawing itself when the picture is
+drawn. The other drawings of the set are the same byte for byte. Not deployed.

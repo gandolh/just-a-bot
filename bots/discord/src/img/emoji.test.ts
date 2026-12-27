@@ -112,3 +112,48 @@ test("an arrow that a font has stays with the font, beside a flag letter too", a
   const found = await cardOf("↔", "🇩 🇪");
   assert.ok((found.get(TITLE) ?? 0) > 20, "the arrow has the title's colour");
 });
+
+// An edge has the title's colour, so these pictures have no other text in it.
+test("a dark emoji in a card's body has a light edge", async () => {
+  const found = await cardOf("", "✔️");
+  assert.ok((found.get(TITLE) ?? 0) > 0, "the edge is there");
+  assert.ok((found.get("#31373d") ?? 0) > 20, "the check mark inside is still dark");
+});
+
+test("each of the 38 dark emoji has the edge", async () => {
+  const dark =
+    "🐃 🐈‍⬛ 🐜 🐦‍⬛ 🐾 👣 👾 💣 💲 📞 📿 🔙 🔚 🔛 🔜 🔝 🕶 🕷 🖤 🟰 🪮 🪾 ▪ ◼ ◾ ♟ ♠ ♣ ⚫ ✔ ✖ ✴ ➕ ➖ ➗ ➰ ⬛ 〰".split(
+      " ",
+    );
+  assert.equal(dark.length, 38);
+  for (const emoji of dark) assert.ok(((await cardOf(emoji, "")).get(TITLE) ?? 0) > 50, `${emoji} has an edge`);
+});
+
+test("no other emoji has one", async () => {
+  // A black flag, the darkest skin tone, a brown heart, and the animals whose black forms have an edge.
+  for (const emoji of ["🏴", "👍🏿", "💯", "🤎", "🐈", "🐦", "🎉"])
+    assert.equal((await cardOf(emoji, "")).get(TITLE) ?? 0, 0, `${emoji} has none`);
+});
+
+test("the edge is 2 units wide and stays inside the emoji's place", async () => {
+  // At the title's 40 pixels, a unit of the wider view box is one pixel. The large square is 36 units wide with corners
+  // of 4, the small one 14 with corners of 1. The library blends the pixels of a corner, so a few are missing.
+  const squares = [
+    { emoji: "⬛", inside: 1282, edge: 287 },
+    { emoji: "▪", inside: 195, edge: 121 },
+  ];
+  for (const { emoji, inside, edge } of squares) {
+    const found = await cardOf(emoji, "");
+    const [dark, light] = [found.get("#31373d") ?? 0, found.get(TITLE) ?? 0];
+    assert.ok(dark <= inside && dark > inside * 0.85, `${emoji}: ${dark} dark pixels of ${inside}`);
+    assert.ok(light <= edge && light > edge * 0.85, `${emoji}: ${light} pixels of edge of ${edge}`);
+  }
+});
+
+test("a line in a drawing doesn't colour the edge", async () => {
+  const style = { display: "flex", fontFamily: "Inter", fontSize: 160 };
+  const comb = await coloursOf(renderToPng({ type: "div", props: { style, children: "🪮" } }, { width: 200 }));
+  // The comb's grey line is about 16 square units, of 16 pixels each here.
+  assert.ok((comb.get("#7a8891") ?? 0) < 256, "no more grey than the line itself has");
+  assert.ok((comb.get(TITLE) ?? 0) > 1000, "the edge is light");
+});
