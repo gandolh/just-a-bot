@@ -1,6 +1,6 @@
 ---
 summary: Dated snapshot (2026-11-11) of just-a-bot, per area — the Discord-only bot, deployed as a container with its state outside the mirror (2026-10-07); the 2026-09-26 audit fixes (2026-10-02); the Jukebox built (2026-10-09, atrium's own login 2026-10-13) but not heard in Discord or deployed; the docs site on Docusaurus (2026-10-19, not deployed); the eleven briefs of the 2026-10-20 sweep built on 2026-11-02, not deployed; briefs 12-17 built on 2026-11-04 and 2026-11-05 (13-17 not deployed); brief 18, the house style and npm run check, built 2026-11-11 (its flaky RPG test fixed the same day); the image's dev tools as a todo; the local .env's WICKET_URL is not a URL; what is left for the owner.
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Status — 2026-11-11
@@ -116,6 +116,8 @@ HTML block.
 52, built on 2026-12-25 (docs and one test's name): the decisions page has room for the next decision.
 50, built on 2026-12-25, not deployed: `/img card` and `/img meme` draw emoji as Discord's Twemoji pictures, which adds
 19 MB to the image ([decisions.md](decisions.md)).
+53, built on 2026-12-27, not deployed: `/img` draws its picture beside the bot's own thread, so a card full of emoji
+holds nothing up.
 
 ## Next (owner)
 

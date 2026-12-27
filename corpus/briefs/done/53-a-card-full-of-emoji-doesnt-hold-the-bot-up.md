@@ -64,3 +64,19 @@ All settled. None is open.
 - `bots/discord/src/img/emoji.test.ts` and `bots/discord/src/img/render.test.ts` pass unchanged.
 - A production install in a scratch copy (`npm ci --omit=dev`) draws the card with 420 emoji.
 - `npm run check` exits 0.
+
+## Outcome
+
+Built on 2026-12-27, in the commit ending "(brief 53)". Not deployed, and not tried in Discord.
+
+- **How long the thread is held up**, measured three times each in a run of its own, on a busy laptop: the card with 420
+  emoji took 2.64 to 2.70 seconds before, all but 10 ms of it in one piece. Now it takes 2.74 to 2.95 seconds, and the
+  longest piece is 29 to 35 ms. A timer of 1 ms went off once before and about 2,400 times now.
+- **Ten pictures are the same byte for byte** before and after: cards without emoji, with three, with 420 of one kind,
+  with 420 of thirty kinds, with a flag, with a flag of no country, with a single flag letter and with signs, and two
+  memes.
+- **A production install** (`npm ci --omit=dev` in a scratch copy) draws the same ten pictures.
+- **The test** draws 120 emoji and counts how often a timer of 1 ms goes off. It went off twice with the old call. A
+  second test holds that a picture that can't be drawn is an error, which `/img` answers with its apology.
+
+Owner step: `node cli.ts just-a-bot server` from vps-deploy.

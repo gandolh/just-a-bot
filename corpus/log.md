@@ -1725,9 +1725,15 @@ The owner had the Backlog's open todos read on 2026-12-27 and asked for every it
 data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
 code before it became a brief. Nothing was built.
 
-- [Task 53](briefs/todo/53-a-card-full-of-emoji-doesnt-hold-the-bot-up.md), A card full of emoji doesn't hold the bot
+- [Task 53](briefs/done/53-a-card-full-of-emoji-doesnt-hold-the-bot-up.md), A card full of emoji doesn't hold the bot
   up: /img draws its picture beside the bot's own thread, so nothing waits for it.
 - [Task 54](briefs/todo/54-a-flag-letter-on-its-own-is-always-drawn.md), A flag letter on its own is always drawn: a
   single flag letter on a card is drawn whatever stands beside it, and no longer spoils a flag after it.
 - [Task 55](briefs/blocked/55-dark-emoji-have-a-light-edge-on-img-pictures.md), waits for its drawing, Dark emoji have
   a light edge on the pictures of /img: ✔️, ✖️, 🖤 and 35 other dark emoji have a light edge on a card and a meme.
+
+## [2026-12-27] done | Task 53: A card full of emoji doesn't hold the bot up
+
+[Task 53](briefs/done/53-a-card-full-of-emoji-doesnt-hold-the-bot-up.md): `/img` draws its picture on a thread of the
+drawing library's own. The fullest card held the bot up for more than two seconds, and now for about 30 ms. The pictures
+are the same byte for byte. Not deployed.

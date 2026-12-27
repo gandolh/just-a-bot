@@ -53,10 +53,13 @@ memeTemplate(props) → plain object tree
   ↓
 renderToPng(tree, { width, height })
   ↓  satori → SVG string, with a Twemoji picture for each emoji
-  ↓  Resvg  → PNG buffer
+  ↓  resvg, on a thread of its own → PNG buffer
 editReplyWithImage(interaction, buf, 'meme.png')
   ↓  PATCH the deferred reply with global fetch, one retry
 ```
+
+resvg draws on a thread of its own (`renderAsync`), so the bot answers other commands and the Jukebox plays on while a
+card full of emoji is drawn.
 
 The upload skips discord.js: `@discordjs/rest` 2.6.1 hung on multipart file
 uploads to Discord under Node 24, so `img/upload.ts` sends the same edit that
@@ -149,6 +152,7 @@ package `@discordapp/twemoji`, pinned to 17.0.3 and read from the disk. No reque
 - ©, ® and ™ come from the fonts even when a phone sends them as emoji. Twemoji draws them in a dark grey that a card's
   background hides. Other dark ones (✔️, ✖️, 🖤) are drawn as they are and are hard to see there.
 - A text full of emoji takes longer: 40 of them about 100 ms, 420 (every character that `/img card` accepts) about 2 s.
+  The bot itself is held up for about 30 ms of that.
 
 ## Cross-feature hooks
 

@@ -6,7 +6,7 @@ status: promoted
 
 # What the emoji task left
 
-Promoted on 2026-12-27 to [task 53](../briefs/todo/53-a-card-full-of-emoji-doesnt-hold-the-bot-up.md), [task
+Promoted on 2026-12-27 to [task 53](../briefs/done/53-a-card-full-of-emoji-doesnt-hold-the-bot-up.md), [task
 54](../briefs/todo/54-a-flag-letter-on-its-own-is-always-drawn.md) and [task
 55](../briefs/blocked/55-dark-emoji-have-a-light-edge-on-img-pictures.md) (waits for its drawing).
 
