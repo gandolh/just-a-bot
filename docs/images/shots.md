@@ -5,13 +5,14 @@ How each image and sample in the main README was made, so the next refresh is a 
 | File | Shows | How it was made | Size | Data | Made |
 |---|---|---|---|---|---|
 | command-flow.svg | How a slash command moves through the bot, and the other ways in | Hand-written SVG; the file is its own source. Check it against `bots/discord/src/index.ts` when routing or timers change | 1200×720 viewBox | none | 2026-10-09 |
-| img-card.webp | What `/img card` posts | The bot's own renderer, run outside Discord (see below), then `ffmpeg -i card.png -c:v libwebp -quality 90 img-card.webp` | 600×340, the size the bot posts for a text this short | made-up title and body | 2026-10-09 |
+| img-card.webp | What `/img card` posts | The bot's own renderer, run outside Discord (see below), then `ffmpeg -i card.png -c:v libwebp -quality 90 img-card.webp` | 600×340, the size the bot posts for a text this short | made-up title with an emoji, made-up body | 2026-12-29 |
 
 The `/slots` reply in the README is text, made the same way.
 
-Checked on 2026-12-25 against `main`: the routing and the timers are as drawn, the card's text sits in the same two lines,
-and the `/slots` reply in the README is a new run, because its first line's wording had changed. The table in
-[discord/commands.md](../discord/commands.md) was compared with every name, option and description in the registry.
+The card was made again on 2026-12-29, because `/img` draws emoji since brief 50. Checked on 2026-12-25 against `main`:
+the routing and the timers are as drawn, and the `/slots` reply in the README is a new run, because its first line's
+wording had changed. The table in [discord/commands.md](../discord/commands.md) was compared with every name, option and
+description in the registry.
 
 ## Running a handler outside Discord
 
@@ -40,6 +41,8 @@ For the card, render it the way `commands/img.ts` does before uploading:
 ```ts
 const buf = await renderToPng(cardTemplate({ title, body }), { width: 600 });
 ```
+
+The title is `Game night on Friday 🎲`. The emoji's picture is in the repo's packages, so nothing is fetched.
 
 ## Checking at phone width
 

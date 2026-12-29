@@ -42,7 +42,7 @@ Net: **+100** • Balance: **899**
 Discord shows the `**` as bold and puts a "Spin again (50)" button under it. `/img card` draws this:
 
 <p align="center">
-  <img src="docs/images/img-card.webp" width="480" alt="A card on dark blue. Title: Game night on Friday. Text: Mafia lobby opens at 8 pm. Bring a friend, the game needs five players.">
+  <img src="docs/images/img-card.webp" width="480" alt="A card on dark blue. Title: Game night on Friday, with a red die after it. Text: Mafia lobby opens at 8 pm. Bring a friend, the game needs five players.">
 </p>
 
 Both come from the bot's own code, run without Discord. [docs/images/shots.md](docs/images/shots.md) says how.
