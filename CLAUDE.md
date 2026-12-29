@@ -1,7 +1,7 @@
 # just-a-bot
 
 Hobby **Discord bot** — npm workspaces `shared` and `bots/discord`, plus a `docs-site` workspace,
-TypeScript run directly via `tsx`, a container on a small shared VPS (pm2 locally).
+TypeScript run directly via `tsx`, deployed as a container (pm2 locally).
 
 ## Read this first
 
@@ -60,14 +60,14 @@ that will be relitigated.
 - **Run a bot:** `npm run discord:dev` (tsx watch) / `discord:start` (pm2 path).
   `npm run discord:register` pushes slash-command definitions to Discord.
 - **One running instance per bot token.** Discord delivers every interaction to
-  every live gateway session, so a local `discord:dev` while the VPS is up makes
+  every live gateway session, so a local `discord:dev` while the deployed bot is up makes
   both instances answer and the loser throws `DiscordAPIError 40060`. Use a
   separate dev application + token locally.
 - **State is gitignored JSON** under `bots/data/` (shared) and
   `bots/discord/data/` (bot-local). No database, deliberately — see
   `decisions.md`.
 - **`npm run corpus:lint`** before committing corpus changes.
-- **Commit only when asked.** Committing straight to `main` is fine (owner, 2026-10-07).
+- **Commit only when asked**, except during a brief run, where each brief is committed with its corpus record. Committing straight to `main` is fine (owner, 2026-10-07).
 
 ## brief-board
 

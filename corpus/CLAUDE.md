@@ -128,4 +128,5 @@ commit, open decisions).
   frontmatter, broken links, oversized pages, stale repo paths, and orphans.
 - **`TodoWrite` is the in-session list; `corpus/` is durable.** Don't conflate
   them, and prefer the corpus over personal memory for project knowledge.
-- **Commit only when the user asks.** One commit per meaningful corpus change.
+- **Commit only when the user asks**, except during a brief run, where each brief is
+  committed with its corpus record. Otherwise one commit per meaningful corpus change.
