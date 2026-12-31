@@ -1754,3 +1754,8 @@ and the sketch are in `design/55-dark-emoji-have-a-light-edge-on-img-pictures/`.
 [Task 55](briefs/done/55-dark-emoji-have-a-light-edge-on-img-pictures.md): 38 nearly black emoji, ✔️, ✖️ and 🖤 among
 them, have a thin light edge on a card and on the three memes. It is made from the drawing itself when the picture is
 drawn. The other drawings of the set are the same byte for byte. Not deployed.
+
+## [2026-12-31] maintenance | mise.toml beside .nvmrc
+
+`mise.toml` names Node 26.15.0 beside `.nvmrc`, because mise doesn't read that file by itself. `mise install` and
+`nvm install` now give the same Node, and a change of the version changes both files.
